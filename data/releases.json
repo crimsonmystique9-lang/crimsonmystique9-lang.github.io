@@ -1,0 +1,202 @@
+[
+ {
+  "tag": "v20.0",
+  "name": "FortFlix.io v20.0",
+  "date": "2026-12-14T10:19:40Z",
+  "body": "## FortFlix.io v20.0: MAXCOM x FortFlix collab\n\n- NEW: MAXCOM x FORTFLIX COLLAB EVENT. It's a side event for a limited time and ends when Season 2 ends (Feb 1, 2027 12:00 AM ET). Anything you buy or earn stays yours for good.\n- NEW LIMITED MODE: BRAIN-DEAD REALM. Break out of Superior Robo-Girl's space-station asylum with MAXCOM Menace and the MAXCOM Nightmares, then face her at the end.\n- NEW RAID BOSS: SUPERIOR ROBO-GIRL. She has 3 phases, and every attack is telegraphed first.\n- NEW OUTFIT: Superior Robo-Girl (dark chrome and crimson). Beat her to unlock it, or get it in the Item Shop during the collab.\n- NEW IN BATTLE ROYALE: MAXCOM INITIATIVE RIFTS open during matches and drop rare loot. Sometimes an alt-verse hero steps out.\n- NEW: 6 free event quests that give sprays, an emote, a back bling, a glider and a pickaxe.\n- NEW: 8 MAXCOM GENERATION 1 HEROES: Captain Honor, Mirror Menace, Robo-Girl, Mistress Mayhem, Knockout, Blackout, Iron Golem and Crashout, plus the MAXCOM Gen 1 Bundle.\n- Ivy can play online now. She joins online parties and public matchmaking, and real friends always come first.\n",
+  "assets": {
+   "FortFlix-io-v20.0.apk": "https://drive.google.com/file/d/1_ndPxB8rFrwYFUMqD7WnXPefXAW9EXLh/view?usp=sharing",
+   "FortFlix-io-Windows-v20.0.zip": "https://drive.google.com/file/d/13qLB6L97rxnREeXWdfjv0wN8aUSWtKS6/view?usp=sharing",
+   "FortFlix-io-iOS-Web-v20.0.zip": "https://drive.google.com/file/d/1lQ6LEra-cpkreAvcQvzvFyYuCc0QX3nq/view?usp=sharing"
+  }
+ },
+ {
+  "tag": "v19.74",
+  "name": "FortFlix.io v19.74",
+  "date": "2026-12-14T07:40:12Z",
+  "body": "## FortFlix.io v19.74: Dimension Defenders and the Vanguard Shield\n\n- NEW MAXCOM MODE: Dimension Defenders. It's a 5 v 5 arena where only MaxCom mythics are allowed. Defenders get a random hero class with that hero's mythic. Titans fly in with Pulse Rifles and jetpacks. One player each match is THE TITAN, and it could be you.\n- Everyone gets 2 Mini Shield Vials, 1 Med Case and 1 Splash Set. The last team standing wins.\n- NEW MYTHIC: the Vanguard Shield. Find it leaning on a tree in Whisperbark Wilds and claim it to become Aegis Vanguard for the match. The shield gives you 2x run speed plus DASH and SLAM. Use it to bash, to block (blocked shots bounce back) and to throw it (it bounces up to 3 times and always comes back).\n- Claiming the shield unlocks the Aegis Vanguard outfit in your Locker forever. It is never sold in the Item Shop.\n- NEW DISCOVER: a big preview with real gameplay pictures, plus a scrolling row of every mode. The top tabs stay the same.\n- The Tycoon modes have been removed.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.73",
+  "name": "FortFlix.io v19.73 - Small fixes and polish",
+  "date": "2026-12-13T21:58:01Z",
+  "body": "## FortFlix.io v19.73 \u2014 Small fixes and polish\n\n- Small behind-the-scenes fixes and polish.\n- Everything from v19.72 stays the same, including the Crystal Wheel limit of 5 spins per day.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.72",
+  "name": "FortFlix.io v19.72 - Crystal Wheel daily limit + balanced prizes",
+  "date": "2026-12-13T20:29:00Z",
+  "body": "## FortFlix.io v19.72 \u2014 Crystal Wheel daily limit & balanced prizes\n\n- **Crystal Wheel: up to 5 spins per day.** Single, 5x and Instant spins all count, and a 5x spin uses all 5 spins for the day. The wheel shows \"Spins left today: X/5\" and a countdown to the midnight reset. When no spins are left, the spin buttons are disabled.\n- **Balanced prizes:** the XP prize is now +500 XP (was +5,000). Crystal prizes are 25 or a 75 JACKPOT (was 250 / 2,500), so a spin never pays back more crystals than it costs. Battle Bucks prizes are 75 or 150 (was 500 / 1,000), Voucher prizes are 2 or 3 (was 5 / 10), and a duplicate cosmetic refunds 25 crystals (was 300). MAXCOM cosmetics are a bit rarer.\n- **Nothing you already earned is changed:** your level, XP, crystals, Battle Bucks, Vouchers and Locker items all stay as they are.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.71",
+  "name": "FortFlix.io v19.71 - Menace quest + Battle Pass, hero team bundles, katana combo, solid landmarks",
+  "date": "2026-12-13T18:55:48Z",
+  "body": "## FortFlix.io v19.71\n\n- **MAXCOM Menace quest now comes with the Season 2 Battle Pass.** The Quests tab shows the quest card with live progress and a clear status: Requires Season 2 Battle Pass, X / 7 Objectives, or UNLOCKED / EARNED. When you finish it, the skin goes to your Locker.\n- **New hero team bundles in the Store:** Cosmic Quartet, Galaxy Outlaws and Nova Vanguard. Each has 4 outfits plus a pickaxe, back bling and glider, and a PREVIEW button. The old Battle Bucks bundles are gone.\n- **Dual Katanas combo:** right-hand slash, then left-hand slash, then a 360 body spin and jab (your camera stays still). The dash thrusts both blades forward.\n- **Dual Pistols:** one pistol in each hand, pointing forward, with recoil.\n- **Tougher bots:** more build fights across the island, leftover builds from past fights, and bots that go for the Thunder Hammer.\n- **Storm damage goes up each circle:** storm 1 = 1 damage per tick, storm 2 = 2, storm 3 = 3, storm 4 = 4, storm 5 = 5. Healing Factor still regenerates health and shield.\n- **Teammates see your suit-up:** the armour assembles on you in 3D while they keep playing. You still see the cutscene.\n- **Controller Mode HUD:** your health and shield, your squad's health, the hotbar, the minimap and a MENU button always stay on screen. Only the touch buttons hide.\n- **Solid landmarks:** you can stand and walk on top of the floating island and round landmark tops. Heroes Plaza has walkable steps, 3 chests and breakable urns and benches.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.70",
+  "name": "FortFlix.io v19.70 - Reflux Watcher Clan Pass, Infinite Crystals Wheel, Season 2 codes",
+  "date": "2026-12-13T16:30:15Z",
+  "body": "## FortFlix.io v19.70 \u2014 Reflux Watcher, Infinite Crystals & Season 2 codes\n\n- **New OG Clan Pass bundle: Reflux Watcher** (replaces the old Clan Pass, 50 vouchers). She's the female Reflux take on The Watcher and comes with the two-handed Reflux Crescent Scythe, the Reflux Prism Core back bling, Astral Reflux Wings and 1,000 Infinite Crystals. If you already owned the old Clan Pass, you get the new one free.\n- **New currency: Infinite Crystals.** You start with 500 and get 100 more each day. Matches pay crystals: kills give extra, wins give a big bonus, and every 5 matches adds a streak bonus.\n- **MAXCOM Crystal Wheel.** 100 crystals per spin, or 450 for 5 spins, with an optional Instant mode. Prizes: rare MAXCOM skins, pickaxes, back blings, gliders and wraps, vouchers, Battle Bucks, Bonus XP and a 2,500-crystal JACKPOT. If you win something you already own, you get crystals back.\n- **Pickaxes:** many pickaxes were redesigned so no two look the same, each with its own pommel and band. Small tools are held one-handed and big ones two-handed.\n- **Back blings and gliders:** duplicate back blings got new designs. Every older basic glider was rebuilt with the new detailed models.\n- **16 new Season 2 codes:** cosmetics, crystals, vouchers and Battle Bucks. Codes ignore capitals and spaces.\n\nDownloads: APK (Android), Windows (240 FPS, low-graphics defaults for weak PCs), iOS/Web.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.69",
+  "name": "FortFlix.io v19.69 - Smarter bots, OG reactions, levels, Reputation, Dual Katanas, controller HUD fix",
+  "date": "2026-12-13T14:33:36Z",
+  "body": "FortFlix.io v19.69\n\n- Season Level keeps counting past Tier 50, with Account Level in the Lobby and Battle Pass and a tracker to the next Super Style.\n- Career Reputation: tier, score, Fair Play and OG Lobby Respect.\n- Bots wear the full skin catalog with realistic rarity (including rare OG skins) and react to OG skins: crowd + spam-crouch on Spawn Island, scared / friendly / sweaty in matches.\n- Smarter human-like bots: instant cover builds, healing in boxes, third-partying, double / triple / cone-to-ramp edits, box-ups and no more wall-sticking. Bots use Thunder Hammer, Dual Katanas, Sky-Dash, Pulse Grapple and the bow, hunt Titan Stones and drive vehicles (Hoverboards now work for bots).\n- FFWC and Skin Cups: no mythics and no Skyhawk Bow.\n- Menace Dual Katanas: a blade in each hand, pullout, alternating swings and a glowing trail. Healing Factor heals health and shield.\n- Spawn Island: spread-out build and edit courses, a no-build bus corridor, and a smooth Sky Rift bus transition.\n- Small username above teammates' heads.\n- Controller Mode hides only the touch buttons; minimap, pings, teammate health and the rest of the HUD stay visible.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.68",
+  "name": "FortFlix.io v19.68 - Zero-lag update + Locker styles fix",
+  "date": "2026-12-13T13:07:51Z",
+  "body": "FortFlix.io v19.68\n\n- Zero-lag update: smoother matches and no freeze when you drop from the bus.\n- Apex Tech Tower, B3 and Menace's cave lights are baked in, so they render with far fewer draw calls (Tech Tower about 568 down to 259).\n- Shaders and all weapon and vehicle models warm up while you ride the bus, so there is no hitch on landing or first pickup.\n- Gentler auto-resolution: it changes only in small steps, at most every 8 seconds, so no more stutter spikes.\n- Lighter HUD updates (less layout work every frame) and high render priority on Android.\n- Locker: tap a skin to wear it. MaxCom edit styles show under the showcase from the very first launch, and skins without styles say \"No edit styles available\".\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.67",
+  "name": "FortFlix.io v19.67 - MaxCom Menace NPC, Apex Tech Tower, Hammer auto-fly, Kick Ivy, OG style fix",
+  "date": "2026-12-13T06:57:43Z",
+  "body": "FortFlix.io v19.67\n\n- Gold & Black OG edit style fixed for Rebel Raider and Sky Assault Trooper: it equips as a style (not a separate skin), and the Locker preview shows the style you have on.\n- Kick or leave Ivy: kick her from the party with the lobby button or the Friends list. She stays out until you invite her again.\n- Thunder Hammer auto-fly on mobile: double-tap JUMP to fly hands-free and steer with the camera. Tap JUMP or FIRE to slam, and it slams on its own when fuel runs out.\n- Team Rumble: a win now shows #1 VICTORY ROYALE and counts as a win. The Superhero season gear is in Team Rumble too.\n- Golf carts are vaulted. New movement items: Sky-Dash Gauntlets and the Pulse Grapple.\n- MaxCom Menace is now a live NPC in his cave. Hire him for free, or challenge him. Beat him to get his Healing Factor and his Dual Katanas (twin slash plus Double-Dash).\n- New POI: Apex Tech Tower, with a lobby, a ramp to floor 2, and an elevator down to the Secret Base (B3). Visit B3 to unlock Apex Vanguard and its Overdrive edit style.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.66",
+  "name": "FortFlix.io v19.66 - Duo buddy follows you, teammate drop pins, toxic pro bots, free phone voice + live AI",
+  "date": "2026-12-13T05:18:48Z",
+  "body": "## FortFlix.io v19.66\n\n- **Duo buddy follows you:** she jumps out of the Sky Bus with you, skydives and glides toward you, lands next to you, and runs after you on the ground. She sprints when you get far and jumps over bumps. Works in Duos, Trios, Squads and Mic Up.\n- **Teammate drop pins:** on the Sky Bus your duo buddy and every teammate bot pin a place they want to land. Each pin shows on the minimap and full map, with a sky beam and a callout. If you jump somewhere else or set your own marker, they follow you instead.\n- **Squad colors:** You are blue, teammate 1 (duo buddy) is green, teammate 2 is yellow and teammate 3 is red.\n- **Toxic pro bots:** about 4 in 10 sweaty pro bots emote on you after they eliminate you, while the camera spectates them. Any hit stops the emote.\n- **Speak Every Word:** a free phone voice reads every one of her replies out loud. No ElevenLabs credits needed.\n- **Optional free Groq live AI:** paste a free Groq key in her EDIT menu if you want her to answer anything live. Without a key, her offline brain still works.\n- **Smarter replies:** she knows Thunder Hammer, Infinity Blade, Sentinel, heals, loot, storm, revives and pushes, and she no longer says \"tell me more\" to things she doesn't know.\n- **DMs:** her replies always arrive, even offline, and the chat is saved.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.65",
+  "name": "FortFlix.io v19.65 - Duo buddy hears your normal mic, 4 voices, smarter replies, 3D mic icon",
+  "date": "2026-12-13T04:25:43Z",
+  "body": "## FortFlix.io v19.65\n\n- **Talk using the normal mic:** the separate pink TALK button is gone. Unmute the normal game mic and your duo buddy listens and answers out loud in the lobby party, Duos, Trios, Squads and Mic Up. Mute it and she stops listening. A small bar at the top shows what she heard.\n- **Android mic fix:** the app asks for microphone permission when you need it, then starts listening right away. She pauses while she talks and starts listening again right after, so she doesn't stop working.\n- **Replies that fit what you said:** \"hey, I'm gonna go for a bit\" now gets a goodbye instead of a hello. Short replies like \"yeah\", \"nah\" and \"lol\" get an answer about whatever you were just talking about.\n- **Less repeating:** she doesn't repeat recent lines. Knocks and elims have their own lines, and she waits 8 seconds between fight callouts.\n- **4 voices:** pick Ivy (ASMR), Ivy (Normal), Mini (Hindi accent) or Mina (Gentle) in EDIT, and tap PREVIEW to hear one. They all speak English.\n- **ElevenLabs key:** your key stays saved on your phone. EDIT shows whether it's working or what went wrong.\n- **Art talk:** she talks about drawing, digital art, OCs, painting, comics and animation.\n- **3D mic icon:** a glowing mic floats above her head while she talks. Regular bots never get one.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.64",
+  "name": "FortFlix.io v19.64 - Secret duo buddy with a real voice, Gold & Black OG fix, DMs online + offline",
+  "date": "2026-12-13T03:54:07Z",
+  "body": "## FortFlix.io v19.64\n\n- **Secret duo buddy:** redeem the secret code to add one duo buddy bot to your Friends List. Tap EDIT to change her name, level (1-999) and female skin.\n- **She talks:** she chats in DMs, party chat and match chat with a real ElevenLabs Ivy voice. The voice is built into the game, so it works free and offline. She knows about Pok\u00e9mon cards, TikTok Lives, Roblox, Fortnite, Minecraft, YouTube, memes, music, anime and snacks, and she trash-talks back in a friendly way. Everything stays PG.\n- **Talk back:** tap the pink TALK mic and speak, and she answers out loud. Regular bots still have no mics.\n- **Play together:** invite her to your party and she readies up. She's your teammate in Duos, Trios and Squads and hangs out with you in Mic Up. She's bad at the game on purpose, so you get to carry.\n- **Gold & Black OG fix:** owners of Rebel Raider and Sky Assault Trooper now see the OG style on their own phone too.\n- **DMs online + offline:** messages wait safely while you're offline and go phone to phone when you're both online.\n- **StashX:** the in-game StashX shop is gone. StashX accounts still log in here with all their items and perks.\n\nDownloads: APK (Android), Windows zip, iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.63",
+  "name": "FortFlix.io v19.63 - Season 2 bundles, StashX Account Shop, Titan, real AR recoil",
+  "date": "2026-12-13T02:22:19Z",
+  "body": "# FortFlix.io v19.63: Season 2 bundles, StashX Account Shop, Titan, real AR recoil\n\n- Season Shop is now Season 2: the Skyhawk Bundle (Tier 10) and the Nightshade Bundle (Tier 20). Each comes with an outfit, back bling, pickaxe and glider. The Season 1 OG items are retired, and owners keep them.\n- Season 1 OG: Rebel Raider and Sky Assault Trooper owners get a Gold & Black OG style, unlocked from a claim screen.\n- StashX Account Shop: buy bot accounts with pretend StashBucks only. Listings are Normal, Stacked, Over-Stacked, HACKED (perks work in offline matches only) and super-rare OG accounts.\n- Locker: every item shows the season it came from. A new Series sort shows MaxCom, Icon, Ice, Lava, Shadow and Cosmic first. Back blings now sit flush on the back.\n- Every tab has its own themed backdrop, and the Locker preview no longer shows lobby mountains behind it.\n- Titan: 500 HP + 500 Shield with no guns or building. The 6 stone buttons replace the build HUD. Easter egg: use the Time Stone near the Infinity Blade to pull it free.\n- AR recoil: each shot kicks the aim up with a little sway, the kick grows over a long spray, and the aim settles back when you stop. AR aim assist is milder and AR damage per second is fairer. Dual Glocks and the Bow are unchanged.\n- 1v1: a 3-second GET READY lock before each round, with both players facing each other.\n- Bots: personalities, crouch-spam teaming (shoot a bot and it fights back), low-HP retreat and heal, realistic names, and rare [Dev] bots.\n- Party: JOIN a party during a match without leaving it, and SIT OUT with badges.\n- Thunder Hammer: superhero flight pose, look-to-fly. The Sentinel boss never builds and is fairer.\n\nDownloads: APK (Android), Windows zip (240 FPS, low graphics for weak PCs), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.62",
+  "name": "FortFlix.io v19.62 - Live event map, chest guns, Thunder Hammer beam",
+  "date": "2026-12-12T21:02:21Z",
+  "body": "# FortFlix.io v19.62: Season 2 fixes\n\n- Live event: the Season 2 opening event now shows the real snowy island the whole time, with the Battle Bus, The Watcher and the heroes' fight all over the map.\n- Chest guns: guns, ammo, heals and mats from chests and floor loot are visible again.\n- Thunder Hammer: AIM + hold SHOOT fires a strong lightning beam that follows your aim until your Lightning Power runs out, then it recharges.\n- Multiplayer: when anyone pulls the Thunder Hammer, every player in the match sees the island storm, the sky shift, the banner, the live lightning beam and the slam-downs.\n- Every game mode was checked and fixed to play cleanly on the Season 2 update.\n\nDownloads: APK (Android), Windows zip (240 FPS, low graphics for weak PCs), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.61",
+  "name": "FortFlix.io v19.61 - Season 2: MaxCom Universe",
+  "date": "2026-12-12T19:25:42Z",
+  "body": "# FortFlix.io v19.61: Battle Royale Season 2, MaxCom Universe\n\n- Season 2 is here. Battle Royale moves to the MaxCom Universe with original heroes. Arsenal stays on Season 1, and the Winter Pass and Winterbell Workshop stay live.\n- Live event: The Watcher attacks the Battle Bus, then escapes through a portal with a glowing Stone. Every line has character subtitles.\n- Map: Hammer Crater, New York District with Sentinel Tower, a solid lake island with a house, Titan Throne, Skyfort, Heroes Plaza and MaxCom Menace's snowy mountain cave. The old giant Season 1 landmarks are gone.\n- Thunder Hammer: worthy pulls get a thundercloud, flight, slam and lightning. Also new: the Sentinel boss and armor with the Unibeam, Skyhawk Bow, MaxCom Menace's Dual Glocks, Titan Stone powers and the Hoverboard with boost flames.\n- Bases have computers, monitors, consoles and server racks. Menace's room is a messy lair. All of it breaks and gives materials.\n- Smarter bots: they crank 90s, edit to peek and push, rush you while you heal and box up when low. Revived and rebooted bots no longer go AFK.\n- Season 2 Battle Pass with Super Levels to 200. A glowing celebration plays when you buy a pass. Season 2 pre-order buyers get the exclusive Prism Paradox outfit.\n- New: a Welcome to Season 2 intro on your first login, a What's New pop-up, new Item Shop tabs and Supporter bundles.\n\nDownloads: APK (Android), Windows zip (240 FPS, low graphics for weak PCs), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.60",
+  "name": "FortFlix.io v19.60",
+  "date": "2026-12-12T17:45:06Z",
+  "body": "# FortFlix.io v19.60\n\n- Realistic Spawn Island: houses, a gas station, roads, trees, rocks and a dock. Shooting shows damage numbers but nobody gets knocked, and building works.\n- The Battle Bus waits parked on the road charging its thrusters, then a takeoff cutscene launches it toward the main island.\n- Battle Bus: already flying forward when the match loads. Doors unlock after 3 seconds over land, and the last drop is before the far coast, so nobody drops over the ocean.\n- Realistic oak and pine trees on the main island. Desert snow melt and Winterbell Workshop with its 4 chests are unchanged.\n- Skins get soft rim light and richer materials. Pickaxes get metal, gold and wood finishes. LOW graphics keeps the cheap path so SMOOTH AUTO stays smooth.\n- Everything from v19.59 stays: first-person skin arms, the over-the-back shotgun pullout, solid builds, fair anti-cheat, Weekly Flux + Mythic Vault, the claim screen and double pump.\n\nDownloads: APK (Android), Windows zip (240 FPS, low graphics for weak PCs), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.59",
+  "name": "FortFlix.io v19.59",
+  "date": "2026-12-12T17:22:23Z",
+  "body": "# FortFlix.io v19.59\n\n- First person: arms now match your equipped skin and style in FP Battle Royale, Arsenal and the planet. They sit low in the lower right, keep the center clear, and wraps still show on the gun.\n- Solid builds: ramps, walls, floors and cones block from below, the sides and above. Ramp-rushing and editing stay smooth.\n- Fair anti-cheat: false auto-bans are removed and old ones lifted. Only macros, aimbot and fly cheats are caught. Reports alone never ban. Dev unbans clear everything instantly.\n- Item Shop no longer shakes. Leaving Arsenal for the lobby restores every tab, the mode card and READY.\n- Arsenal Planet: each finished expedition unlocks a new zone of Varuun and a new quest set.\n- New claim screen for every Arsenal reward and cache: item, rarity, type and where to find it.\n- Frostfall: 6 new quests, plus Grandfather Winterbell at Winterbell Workshop with 4 real chests.\n- Snow melts in the desert only.\n- Weekly Flux + Mythic Vault (rotates Monday 12 AM ET), and a Mythic of the Week in every BR match.\n- Double pump: swapping shotgun to shotgun fires instantly.\n- New snappy pullouts: shotguns come over the back with a rack, faster draws, and a quicker pickaxe swing.\n\nDownloads: APK (Android), Windows zip (240 FPS, low graphics for weak PCs), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.58",
+  "name": "FortFlix.io v19.58",
+  "date": "2026-12-07T13:26:45Z",
+  "body": "FortFlix.io v19.58 - Smooth + fast load + new icon\n\n- SMOOTH AUTO (on by default on phones): matches aim for 60 FPS. When the phone is busy (TikTok Live, heat) it holds a steady, evenly paced 30 instead of jumping around, then tries 60 again. Settings > Video > Smooth Auto.\n- Stream Mode uses the same smooth pacing, and turns itself on if frames stay very low.\n- Less work every frame (the island stops recalculating objects that did not move; floor-loot rings only draw up close), no more first-time shader hitches while gliding or in your first build fight.\n- Faster loading: lobby opens seconds sooner and the freeze right after the lobby appears is gone.\n- Fix: with Dynamic Resolution off, matches were stuck at 30 FPS.\n- New FortFlix.io app icon.\n\nDownloads: Android APK (install over v19.57, same signature), Windows zip (240 FPS, low graphics defaults), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.57",
+  "name": "FortFlix.io v19.57",
+  "date": "2026-12-07T10:18:14Z",
+  "body": "FortFlix.io v19.57 - Daily code drops + RECLAIM DAY\n\n- Codes now drop on set days (New York time), about 4 a day, with something good every day.\n- Each code works on its drop day. If you miss it, you get one extra RECLAIM DAY to claim it. After that it says Expired. Codes that haven't dropped yet say \"Not live yet\". Each code still works once per account.\n- The redeem screen shows how many new codes dropped today and how many are on their reclaim day.\n- Everything from v19.56 is included (planet bug fixes, camera EXIT, alien invasions and camps).\n\nDownloads: Android APK (install over v19.56, same signature), Windows zip (240 FPS, low graphics defaults), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.56",
+  "name": "FortFlix.io v19.56",
+  "date": "2026-12-07T09:43:13Z",
+  "body": "FortFlix.io v19.56 - Planet bug fixes, alien invasions, alien camps + 100 boost codes\n\n- Planet crawlers and skitterlings now chase at a normal speed (a bit slower than your run) and can't get under or inside you. They attack at melee range in front of or beside you, so you can aim at them normally.\n- Ship security cameras: a big EXIT button (and the phone back button) always gets you out with your HUD and controls back. Every other ship panel closes with back too, including the gunsmith.\n- NEW: Alien dropship invasions on Planet Varuun. Every few minutes a HUD warning shows a Skarn dropship coming in. It hovers and drops 3-5 Skarn Raiders that shoot plasma from range. Wipe the squad for ore and coins.\n- NEW: Three Skarn Outposts (alien camps) with guards and a loot cache, plus new places on the minimap: Crashed Hauler KESTREL-9, Ruins of Oru, Glimmer Hollow and Outpost Pad Theta.\n- NEW: 100+ redeem codes with one-match boosts (10x / 3x / 2x XP, 5x chest treasure, double Battle Bucks, extra loot), Battle Bucks, vouchers and new wraps. Two secret codes unlock the Rainbow Raider set: the Rainbow Revenge pickaxe and the Rainbow Glider.\n\nDownloads: Android APK (install over v19.55, same signature), Windows zip (240 FPS, low graphics defaults), iOS/Web zip.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.55",
+  "name": "FortFlix.io v19.55",
+  "date": "2026-12-07T07:06:38Z",
+  "body": "FortFlix.io v19.55 - Starship, Raids, Gunsmith, Win Pass perks + ground-clip fix\n\n- Ground-clip fix (all modes): players and bots can no longer sink into the ground on stairs, ramps, edited builds or ship decks. Falling under the map is treated as a glitch and fixed on the spot. It never counts toward a ban, and bots are never banned for movement.\n- Arsenal starship: the station opens up behind Sector 7 with many rooms, each with a job (labs, medbay, engineering, hydroponics, armory gunsmith, holo aim trainer, comms daily missions, observation deck, investigation room, brig, cargo, security cameras). Keycards, tools and ship parts drop from 5v5 wins. Missions: Fuel the Ship, Reset Electric Power, Hyper Jump.\n- Planet Varuun (open world) in Arsenal.\n- Raid: 5 players vs Mawgrave, the Hollow Tide (3 phases), with ship parts + loot.\n- Gunsmith: 3D gun you turn by touch, attachments that change looks + stats, gun levels. Ability wraps (timed, capped vs players). Daily drop of a wrap + attachments.\n- Win Pass perks: each Battle Royale win unlocks a perk in the new PERKS tab, plus a wrap, vouchers or Battle Bucks.\n- Item Shop: Glow Skin of the Week, every Saturday for the whole day (New York time).\n- Arsenal party play fixes (friends join your Arsenal match).\n\nHow to install\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run \"Play FortFlix.io\" (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip and follow HOW TO INSTALL.txt inside.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.54",
+  "name": "FortFlix.io v19.54",
+  "date": "2026-12-07T04:52:08Z",
+  "body": "FortFlix.io v19.54 - Arsenal aim toggle\n\nIn Arsenal, tap AIM to lock it on. It stays aimed while you run, shoot, look or slide. Tap AIM again to unaim. Aim turns off if you die, respawn, swap to a knife, or the match ends.\n\nHow to install\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run \"Play FortFlix.io\" (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip and follow HOW TO INSTALL.txt inside.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.53",
+  "name": "FortFlix.io v19.53",
+  "date": "2026-12-07T03:51:03Z",
+  "body": "FortFlix.io v19.53 - Support Series 761 + Co-Owners\n\nNEW SUPPORT SERIES SKIN: 761 - black suit, a plain white mask and a tactical vest loaded with red shotgun shells. Edit style \"Hood Up\" (black hood, glowing mask lines). Comes with the Support Series 761 banner.\nItem Shop: the Support Series slot shows 8AM TUXXY until Mon Dec 7, 10:00 AM ET, then 761 takes his place. After that they swap every 3 days.\nDeveloper gifts: the developer can now gift single skins straight from the locker.\nCo-Owners: the developer can make friends Co-Owners (CO-OWNER badge, every skin while it is on).\n\nHow to install\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run \"Play FortFlix.io\" (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip and follow HOW TO INSTALL.txt inside.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.52",
+  "name": "FortFlix.io v19.52",
+  "date": "2026-12-07T00:01:19Z",
+  "body": "FortFlix.io v19.52 - Glow Sets + free Rainbow Raider\n\nNEW: Glow Sets - a matching outfit for every animated wrap. Each outfit glows and moves with the same pattern as its wrap (Item Shop > GLOW SETS, Locker > EQUIP WRAP).\nHeadliner: Crimson King - a crowned knight king in heavy armor with crimson fire pulsing through it (matches Crimson Vein).\nFREE GIFT: Rainbow Raider - a rainbow-glow Rebel Raider for every account. Open the game (or make a new account) by the end of Sunday, Dec 13 and it is yours forever.\nNew animated wraps: Vine Camo, Liquid Surge, Glitterstorm, Hexcore, Glitch Camo, Drakescale (apply to all weapons or per weapon; other players see them).\n\nHow to install\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run \"Play FortFlix.io\" (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip and follow HOW TO INSTALL.txt inside.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.51",
+  "name": "FortFlix.io v19.51",
+  "date": "2026-12-06T23:18:43Z",
+  "body": "FortFlix.io v19.51 - Lobby fix + Arsenal crouch & slide\n\nFIXED: Quests tab, CHANGE MODE and READY could stop working after buying the Raid or Legend Voucher quest pack (the XP Coins quest had no definition). Quests now load for every pack, one bad quest can never break the lobby, and READY starts matches in every mode.\nNEW: CROUCH and SLIDE in every Arsenal mode (5v5, Ranked, Co-op, Story, 1v1 Duel, Team Rumble, Watchtower). Mobile CROUCH and SLIDE buttons; C / Ctrl on PC. Sprint + crouch = momentum slide, you can shoot mid-slide. Other players see the pose and your hitbox is lower. Honors the \"Slide on Crouch\" setting.\nNEW: Arsenal HUD EDIT is in the pause menu, the Watchtower menu and Settings (CROUCH and SLIDE are editable).\n\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run FortFlix.io (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip, or play on the website.\n",
+  "assets": {}
+ },
+ {
+  "tag": "v19.50",
+  "name": "FortFlix.io v19.50",
+  "date": "2026-12-06T21:51:07Z",
+  "body": "FortFlix.io v19.50 - Animated weapon wraps\n\nAndroid: download the .apk, open it, allow installs from this source, tap Install (updates over older versions and keeps your locker).\nWindows: download the Windows zip, Extract All, run FortFlix.io (if Windows SmartScreen appears: More info > Run anyway).\niPhone/iPad and browsers: download the iOS-Web zip, or play on the website.\n",
+  "assets": {}
+ },
+ {
+  "tag": "stormdrop-v1.0",
+  "name": "Stormdrop: OG Royale v1.0",
+  "date": "2026-12-14T05:40:29Z",
+  "body": "Stormdrop is its own game (com.ogsquad.stormdrop) with the OG Mii-style characters. It installs next to FortFlix.io and FortFlix OG. v1.0: tap-to-swap hotbar, the newer island with minimap + full map, Galaxy A16 layout, working storm, bots and victory screen.",
+  "assets": {}
+ },
+ {
+  "tag": "og-memories",
+  "name": "FortFlix OG - Memories Edition (v0.1)",
+  "date": "2026-12-14T04:29:31Z",
+  "body": "The very first version of the game (OG Squad Royale / Stormdrop v0.1) with the original OG Squad logo, kept for memories. Separate app (com.ogsquad.royale.og) - installs next to the current FortFlix.io.",
+  "assets": {}
+ }
+]
