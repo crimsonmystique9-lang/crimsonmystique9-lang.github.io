@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.1.4",
+  "name": "FortFlix.io v20.1.4: Report button + storm fix",
+  "date": "2026-12-14T19:19:50Z",
+  "body": "# FortFlix.io v20.1.4: Report button + storm fix\n\n- NEW: REPORT button on the spectate buttons (FREE FLY / HIDE HUD / NEXT PLAYER row), on the bottom SPECTATING bar and on the end-of-match screen. Sheet with reasons (Cheating / Hacking, Storm immune / No damage, Teaming, Bad name, Other), SEND REPORT, REPORT SENT message.\n- NEW: Reporting a bot for cheating or storm immunity checks it right away; a bot that is in the storm and not losing health, or is glitched, is removed from the match and logged on the device only.\n- FIXED: Boss / Menace bots with a Healing Factor (the Rogue Sentinel) could out-heal the storm and win. Storm damage now counts as being hit, their health cannot rise inside the storm, bosses run into the safe circle, and a storm watchdog removes any bot that stays in the storm 20 s without losing health.\n- FIXED: While spectating, the touch layer covered the spectate buttons so taps on FREE FLY, HIDE HUD, NEXT PLAYER, NEXT and RETURN TO LOBBY could be ignored.\n",
+  "assets": {
+   "FortFlix-io-v20.1.4.apk": "https://drive.google.com/file/d/1lmtjNBzet50yTqdqhjP7zneKzrmUG01q/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.1.4.zip": "https://drive.google.com/file/d/112i9Zu-TZ7sWdhBU1CFw3QeZOIAr90U_/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.1.4.zip": "https://drive.google.com/file/d/1jPaHYL3eYbkqoG1hWK64X2KtkZDwr9Sp/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.1.3",
   "name": "v20.1.3 Story fixes",
   "date": "2026-12-14T18:34:25Z",
