@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.1.1",
+  "name": "v20.1.1 MAXCOM Story",
+  "date": "2026-12-14T15:27:52Z",
+  "body": "**v20.1.1 MAXCOM Story**\n\n- NEW MODE: MAXCOM STORY, Phase 1: Origins (in Discover). Two story levels with cutscenes. Clear rooms, solve puzzles, beat a boss, smash crates for studs and find 3 hidden Hero Tokens per level.\n- LEVEL 1, SYSTEM ONLINE: play as Sentinel in Apex Tech Tower with repulsor blasts, his CHEST BEAM and repulsor flight. Stop the Prototype Overload.\n- LEVEL 2, THE STAND AT LIBERTY BRIDGE: play as Captain Honor with the Honor Shield (THROW + BLOCK) and Sentinel at your side. Stop the Iron Golem.\n- Heroes fight with their own powers in their cutscene suits, on a clean story screen (objective, studs, tokens, health and hero buttons). Stay out of fire and your health refills.\n- Bosses warn you before every attack, and they call for backup at half health.\n- FREE PLAY: replay a beaten level as Sentinel or Captain Honor to find missed Hero Tokens.\n- No game over in Story: falling just costs a few studs. Progress is saved.\n- CHANGED: Sentinel now wears a red helmet that matches his suit.\n- CHANGED: Brain-Dead Realm Wardens are now medium difficulty.\n- FIXED: The mic button moves out of the way while the full map is open.\n",
+  "assets": {
+   "FortFlix-io-v20.1.1.apk": "https://drive.google.com/file/d/1WLyUZAPQKq-Bwi5bsJDbKiTIh3WLywEu/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.1.1.zip": "https://drive.google.com/file/d/1S38HfOL5UxY8wDuTGUT89qk_N482rH1N/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.1.1.zip": "https://drive.google.com/file/d/10hCvncogNF-kWKmwfg4OtazkFNK5j_Ts/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.1",
   "name": "FortFlix.io v20.1",
   "date": "2026-12-14T14:39:25Z",
