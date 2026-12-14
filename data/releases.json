@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.1.5",
+  "name": "v20.1.5: Web swing + idles",
+  "date": "2026-12-14T20:32:13Z",
+  "body": "- The Web Shooters really swing now, in Battle Royale and the MAXCOM Story. Hold fire to swing, let go to fling. Aim at buildings, trees or cliffs, or into open sky. There is no more recharge, and you take no fall damage after a swing.\n- Hold the web without moving to hang; the Arachne Kid waves.\n- MAXCOM Story: a new WEB/POWER button switches to the Web Shooters and back.\n- Idle animations for every character: breathing, looking around, and hero moves.\n",
+  "assets": {
+   "FortFlix-io-v20.1.5.apk": "https://drive.google.com/file/d/1NM-BJ4VgQlvkdwgy7iM07PR746GA7gMS/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.1.5.zip": "https://drive.google.com/file/d/1uMcl9LAvWmHVuKYr57YrpLZ91BV8LVZt/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.1.5.zip": "https://drive.google.com/file/d/1HuoUCTJNnQHf5SC8ZBbKIfY-fVoLCwuR/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.1.4",
   "name": "FortFlix.io v20.1.4: Report button + storm fix",
   "date": "2026-12-14T19:19:50Z",
