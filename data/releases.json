@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.1.2",
+  "name": "v20.1.2 Story hotfix",
+  "date": "2026-12-14T17:00:47Z",
+  "body": "## v20.1.2 Story hotfix\n\n- FIXED: In Story level 1, repulsor blasts and the CHEST BEAM now destroy the 3 power cores, so the barrier in the Server Hall opens. The cores glow, have a gold arrow over them, and the screen says BLAST THE 3 POWER CORES.\n- FIXED: In Story level 2, a thrown Honor Shield now knocks down both shield targets (with a little aim help), and the targets are marked with gold arrows.\n- FIXED: Hero powers now smash Story crates and the metal cases that hide Hero Tokens (repulsor blasts, CHEST BEAM, shield throw and shield bash).\n",
+  "assets": {
+   "FortFlix-io-v20.1.2.apk": "https://drive.google.com/file/d/1VD230KEPny3I0iSSCyVnpFfXTQ1RbCon/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.1.2.zip": "https://drive.google.com/file/d/1vs-9ItdsaLkYgAO0vlNATUGknwG_cWDL/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.1.2.zip": "https://drive.google.com/file/d/1sUQGd0-QsgJ3wLrElnzgvjKoR0Rf2TpQ/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.1.1",
   "name": "v20.1.1 MAXCOM Story",
   "date": "2026-12-14T15:27:52Z",
