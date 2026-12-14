@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.2.1",
+  "name": "v20.2.1: Smoother Hero Realm",
+  "date": "2026-12-14T22:31:48Z",
+  "body": "- SMOOTHER HERO REALM: Nova Harbor now draws far less at once (about half the triangles and under half the draw calls), so the open city runs much smoother on phones. Same streets, same skyline, same bridges.\n- The Battle Royale island is no longer drawn behind the scenes while you are in the Hero Realm or a story mission.\n- Far citizens and enemies switch to a lighter body, just like Battle Royale bots; the two closest enemies always keep full detail.\n- Story missions (Shadows of the Sable rooftops and more) run lighter too.\n- Fixed: secret base doors across the city were drawn even when far out of sight.\n",
+  "assets": {
+   "FortFlix-io-v20.2.1.apk": "https://drive.google.com/file/d/1V2sQVzQV1Li1zPKUDQFZpfZshH92hAUb/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.2.1.zip": "https://drive.google.com/file/d/1FX7xAaXxgT91dwHvN9c-7Bead2-2eOGN/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.2.1.zip": "https://drive.google.com/file/d/1ZYPbm15iqbtd9h9nGIx6XYibfkxG2g9q/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.2",
   "name": "FortFlix.io v20.2",
   "date": "2026-12-14T21:39:46Z",
