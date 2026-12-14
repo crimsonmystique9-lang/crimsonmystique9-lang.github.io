@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.0.2",
+  "name": "FortFlix.io v20.0.2",
+  "date": "2026-12-14T13:31:23Z",
+  "body": "**v20.0.2 Hotfix**\n\n- FIXED: Bots don't get stuck on walls, fences or builds anymore. They go around, jump over, ramp over or break through.\n- NEW: Every fence can be broken: picket, wire, chain-link and the Signal Peak rails.\n- NEW: Bots break or edit through walls to revive a downed teammate, and break out when they get boxed in.\n- NEW: Map icons: every mythic and boss has its own icon and color on the minimap and full map, with names and a legend.\n- NEW: The Honor Shield is now a Battle Royale mythic. One lies near a random town every match.\n- CHANGED: A picked-up mythic's icon follows the holder for 5 seconds, then hides. It comes back when it's dropped.\n",
+  "assets": {
+   "FortFlix-io-v20.0.2.apk": "https://drive.google.com/file/d/1l2ErOlrnGBdGmtLqnrLTkFwNBxGmUjlP/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.0.2.zip": "https://drive.google.com/file/d/1Tdaz64qWiAOKXSLTBX5JTdFjX9hki8ny/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.0.2.zip": "https://drive.google.com/file/d/16oUzoadTsJQFRL5Ag5gceYmEdHP6z_c3/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.0.1",
   "name": "FortFlix.io v20.0.1: Hotfix",
   "date": "2026-12-14T12:11:04Z",
