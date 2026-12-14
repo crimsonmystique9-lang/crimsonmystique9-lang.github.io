@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.2",
+  "name": "FortFlix.io v20.2",
+  "date": "2026-12-14T21:39:46Z",
+  "body": "- NEW: THE SKY FORTRESS. MAXCOM STORY now loads you straight into MAXCOM's flying command base above the clouds. Walk every deck: the Bridge, the Hangar, the Locker, the Hero Lab, the Training Room, the Trophy Room, the Mess Hall and the Crew Quarters.\n- NEW: a one-time welcome cutscene the first time you board, then Commander Vance Ashford welcomes you on the Bridge.\n- NEW: DECK MAP. Tap MAP on the fortress HUD to see the whole carrier from above and tap any station to walk straight there.\n- NEW: MISSION CONSOLE on the Bridge. Pick a story level, RESUME STORY, or go BACK TO FORTRESS.\n- NEW STORY LEVEL 3: SHADOWS OF THE SABLE. Play as Isla Lillian Rose across the harbor rooftops, the syndicate warehouse, a laser vault, a dockside chase, an escort through the container yard and the Sable yacht, then duel THE SABLE QUEEN in a 3-phase boss fight.\n- NEW STORY LEVEL 4: GREEN GENESIS. The origin of Supreme Woman. Start as a young Helix Labs scientist in an alarm, see the accident that changes everything, then smash through the breach, hold the rising elevator, escort the lab director across the roof and beat GLOOMGUT, THE OOZE TITAN.\n- Story levels are now long missions: several locations, checkpoints between sections, cutscenes, radio dialogue, rescues, hacking, chases, escorts and multi-phase bosses. Getting knocked out only sends you back to the last checkpoint.\n- NEW: HERO GRID in the Locker. Every hero sorted by team, with alt suits. Pick a hero and wear it.\n- NEW: every hero has their own powers. Two power buttons per hero (webs, ink, super strength, blades, gadgets, magic, storms, fire, ice, arrows, speed and more) plus their own way to get around: flying, gliding, super sprint, super leap, wall climbing, web swinging or blinking. Captain Honor keeps the Honor Shield and Sentinel keeps Repulsor Flight.\n- NEW: the DROP BAY in the Hangar opens the open-world HERO REALM after 4 story missions: a full city to explore with hero bases.\n- NEW: FREE PLAY MAYHEM in the Hero Realm. Smash cars, lamp posts, benches, hydrants, trash cans and mailboxes into toy bricks and collect the studs. Everything rebuilds itself after a while.\n- NEW: STREET CRIMES in the Hero Realm. Purse snatchers, robberies, car thieves and villain mayhem pop up around the city. Follow the marker, stop them and earn big stud rewards.\n- On phones: a USE / TALK button pops up next to the fire button whenever you are close to something. On PC press E.\n",
+  "assets": {
+   "FortFlix-io-v20.2.apk": "https://drive.google.com/file/d/1xCTcx92i68oUnN7RGditthkVJ5v9kdqY/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.2.zip": "https://drive.google.com/file/d/1DbqQtoOtEc46hpAFnxhj_yLcFueSdU_i/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.2.zip": "https://drive.google.com/file/d/1NWCFRBbXrjP6BoNFHvtgnk4tV9jtLbrN/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.1.5",
   "name": "v20.1.5: Web swing + idles",
   "date": "2026-12-14T20:32:13Z",
