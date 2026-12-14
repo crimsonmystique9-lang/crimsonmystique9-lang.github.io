@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3",
+  "name": "v20.3: Ironwatch Command + Silver Statues",
+  "date": "2026-12-14T23:19:09Z",
+  "body": "**v20.3: Ironwatch Command + Silver Statues**\n\n- NEW BASE: IRONWATCH COMMAND, a government base in the west of the Hero Realm (hangars, HQ tower, helipad, radar, watch towers). Talk to Colonel Reyes.\n- ABILITY GATES: 9 sealed hero caches. Boulders need strength or a slam, silver doors need lasers or missiles, vents need a hero who can shrink, handles need a web or pull. 2,500 studs each.\n- 7 SILVER STATUES hidden around the realm. Only lasers or missiles break them: 3,000 studs each, 25,000 bonus for all 7.\n- Purse snatchers and street crimes now show up reliably.\n- The closest enemies always stay at full detail.\n",
+  "assets": {
+   "FortFlix-io-v20.3.apk": "https://drive.google.com/file/d/1jEcYai_Fa5z8ba0DnIEfnL8e2tIA7U_Z/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.zip": "https://drive.google.com/file/d/1MY6LpYNJUOTGz4Uba2JqRoAFYTmyItgR/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.zip": "https://drive.google.com/file/d/1G9UoASR6JQYIr8ash3DX4wwu0iYG195h/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.2.1",
   "name": "v20.2.1: Smoother Hero Realm",
   "date": "2026-12-14T22:31:48Z",
