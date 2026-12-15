@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.7",
+  "name": "FortFlix.io v20.3.7",
+  "date": "2026-12-15T06:13:28Z",
+  "body": "v20.3.7: Playability Hotfix\n\n- Idle animations are removed in every mode (they forced a crouch). Standing, idle and moving all stay upright.\n- Hero Maker: new power sets (Speedster with speed trail, Agent Pistols, Baton, Street Staff, Strength, Lightning, Fire, Ice, Magic, Tech, Web, Archer, Guardian) and a TRAVEL option including FLY (hold JUMP to rise, DOWN to descend).\n- Enemies stay out of walls and buildings, enemy shots stop at walls, and they only shoot when they can see you.\n- Every boss (levels 1-5 and hero missions) is easier: less damage, slower and fewer shots, longer red warnings, longer gaps, less health, shields that crack on their own, and bosses that drift away come back.\n- Agents and spies get pistols with a Double Tap special; street heroes use a baton or staff.\n- Controls: your first attack (melee or ranged) is on the big SHOOT button; one big SPECIAL button and one big TRAVEL button.\n- Each attack has its own pose (pistol, baton, staff, punch, beam, cast, web, lightning, slam, nova).\n- Much smaller building-hit dust, the camera backs out of walls, Pyroclast is closer at the Level 5 intro.\n",
+  "assets": {
+   "FortFlix-io-v20.3.7.apk": "https://drive.google.com/file/d/1QQvhYnPMqWoaAWWMcPYUHq_dsTAN6EJu/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.7.zip": "https://drive.google.com/file/d/12cTJ4R3aPaBloFPRNy05ZfmTNzG3NELF/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.7.zip": "https://drive.google.com/file/d/1GOY_xN3tNzOzgP86P_w4J9ON45VepEZW/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.6",
   "name": "FortFlix.io v20.3.6",
   "date": "2026-12-15T04:58:45Z",
