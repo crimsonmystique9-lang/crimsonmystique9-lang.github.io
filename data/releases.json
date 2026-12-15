@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.3",
+  "name": "FortFlix.io v20.3.3",
+  "date": "2026-12-15T01:48:31Z",
+  "body": "**v20.3.3: Level 1 Remastered**\n\n- LEVEL 1 \u00b7 SYSTEM ONLINE is now a full long level (about 15\u201320 minutes) in 4 places: the Apex Tech plaza, the Apex Lab, the Server Hall and the Reactor Core.\n- 8 parts with checkpoints: plaza fight, hack the door, lobby ambush, free 3 scientists, cross the laser corridor, blow up 4 power cores, hold the freight elevator, then the boss.\n- New cutscenes and radio talk from Director Ashford and Dr. Vance.\n- New 3-phase boss: PROTOTYPE OVERLOAD. Dodge the red rings, break the shield pylons, then hit him hard.\n- Hero Missions: small fixes.\n",
+  "assets": {
+   "FortFlix-io-v20.3.3.apk": "https://drive.google.com/file/d/1kfbF94ZUnaP1kMkMhLJLE89xlOdynArT/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.3.zip": "https://drive.google.com/file/d/1VOj39Hq4EoLwQ2oeZJBOMxrgO5T9vHpj/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.3.zip": "https://drive.google.com/file/d/1DstlinGC1MQLHcvubcnxwgUSUI5ofcfv/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.2",
   "name": "v20.3.2: Daily Quests + Shops",
   "date": "2026-12-15T00:38:35Z",
