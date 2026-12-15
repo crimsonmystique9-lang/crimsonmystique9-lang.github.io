@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.4",
+  "name": "FortFlix.io v20.3.4",
+  "date": "2026-12-15T02:24:37Z",
+  "body": "**v20.3.4: Level 2 Remastered**\n\n- LEVEL 2 \u00b7 THE STAND AT LIBERTY BRIDGE is now a full long level in 3 places: the on-ramp, the midspan and the north tower plaza.\n- 7 parts with checkpoints: the on-ramp fight (3 waves), pull trapped drivers out of wrecked cars, smash the barricade generators, defuse 3 bombs on the deck, cross the cracked span under falling debris, protect the evac bus for 60 seconds, then the boss.\n- Captain Honor's shield bash and shield throw now hit story enemies, targets and bosses.\n- New cutscenes and radio talk from Sentinel.\n- New 3-phase boss: THE IRON GOLEM. Dodge the stomp rings and rocks, smash his 2 magnet coils to knock off his scrap armor, then beat him and his crew.\n- Fixed: story dialogue no longer touches the BEAM, THROW or BLOCK buttons.\n",
+  "assets": {
+   "FortFlix-io-v20.3.4.apk": "https://drive.google.com/file/d/12RYQz4D-yZTBx5SK7wXyGX-PO9jdau1K/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.4.zip": "https://drive.google.com/file/d/1DYi_byhx-MjIrXsz5yKCJ1xdtswolDkv/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.4.zip": "https://drive.google.com/file/d/1PvXumBVOKIf0eSpkVbHPCLdw7mhvEsFM/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.3",
   "name": "FortFlix.io v20.3.3",
   "date": "2026-12-15T01:48:31Z",
