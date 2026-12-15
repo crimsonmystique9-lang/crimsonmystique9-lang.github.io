@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.1",
+  "name": "v20.3.1: Hero Missions",
+  "date": "2026-12-15T00:05:37Z",
+  "body": "**v20.3.1: Hero Missions**\n\n- HERO MISSIONS: step into a glowing START circle in the Hero Realm and tap START LEVEL.\n- INK AT THE DOCKS (Battery Gardens waterfront): as Arachne Kid, beat the dock goons, then face Inklash. Her ink soaks up hits, so lure her under the 3 water towers, web-pull them down on her, and hit her while she is soaked.\n- NOVA FOUR: LOCKDOWN (Maple Heights): Omnicore sealed the Nova Four HQ. Tap a portrait to swap heroes any time: Ember Phoenix melts the frozen door, Prism Paradox walks through the lasers, Granite smashes the blast wall, Nova Ranger stretches for the power lever, then all four fight Omnicore.\n- Crime alerts no longer cover banner messages, and mission dialogue no longer hides behind the USE button.\n",
+  "assets": {
+   "FortFlix-io-v20.3.1.apk": "https://drive.google.com/file/d/1JZZ10wScSJmfNTAnIrUF45vfBEDPKItG/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.1.zip": "https://drive.google.com/file/d/1th8rTknFOSgZezY6cchrnQ7MhV1CYk4G/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.1.zip": "https://drive.google.com/file/d/1D3pwWotziFm_Jk3u8CTcCd4EmC0sjo4B/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3",
   "name": "v20.3: Ironwatch Command + Silver Statues",
   "date": "2026-12-14T23:19:09Z",
