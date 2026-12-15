@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.2",
+  "name": "v20.3.2: Daily Quests + Shops",
+  "date": "2026-12-15T00:38:35Z",
+  "body": "**v20.3.2: Daily Quests + Shops**\n\n- DAILY QUESTS: tap DAILY next to the minimap. 3 new jobs every day (stop street crimes, beat a villain mayhem squad, smash props, collect studs, finish a Hero Mission). 2,500 studs each, 5,000 bonus for all 3.\n- VILLAIN MAYHEM: named villains lead goon squads through the busy streets. Stop them for 4,000 studs.\n- SHOPS: walk into COMIC VAULT, HERO TOYS and PIZZA SLICE. Collect 6 MAXCOM comics and 6 hero figures, or grab a hero slice for full health.\n- Hero Missions: the camera turns to the boss when the fight starts and on each phase. Laser switch moved onto the wall, and the dock START circle moved to open ground.\n- Fixed: the Ironwatch info panel CLOSE button now works with a tap.\n",
+  "assets": {
+   "FortFlix-io-v20.3.2.apk": "https://drive.google.com/file/d/1gDR5QglgbWTkq4FLTkKwqdu5qmXr33fe/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.2.zip": "https://drive.google.com/file/d/1V_Ahp1dOFZOZ8aQQ1g4A3cDPozeJeA_D/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.2.zip": "https://drive.google.com/file/d/1OPTXMDlHUCo4Fu2v3Ze5t-u-Bm-fSGfa/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.1",
   "name": "v20.3.1: Hero Missions",
   "date": "2026-12-15T00:05:37Z",
