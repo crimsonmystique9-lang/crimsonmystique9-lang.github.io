@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.6",
+  "name": "FortFlix.io v20.3.6",
+  "date": "2026-12-15T04:58:45Z",
+  "body": "**v20.3.6: Hero Realm Downtown**\n\n- 6 downtown towers in Midtown Spires now have glowing street doors you can walk into: SKY LOBBY, NOVA BANK, HARBOR ARCADE, STARLIGHT DINER, IRON GYM and HARBOR TOWER LOBBY.\n- Inside them you can:\n  - take the lobby express elevator to the roof;\n  - smash the bank's gold stud stacks;\n  - beat arcade high scores for studs;\n  - grab a free hero shake at the diner;\n  - smash punching bags at the gym.\n- Everyone inside has something to say.\n- Smash almost anything: trees, picket fences, benches, lamp posts, hydrants, trash cans, mailboxes and cars all break into toy bricks and rebuild later.\n- Car explosions now blast nearby cars, props and citizens, so one hit can set off a chain.\n- Powers that hit buildings knock out chunks with a puff of dust, and the wall rebuilds itself a few seconds later.\n- Citizens now walk all over the map: downtown sidewalks, Central Grove paths, Brookvale and the Maple Heights streets.\n- Fixed: the Central Grove lake shows real water again.\n- Level 5: Pyroclast now shows up close for his boss intro and fight.\n",
+  "assets": {
+   "FortFlix-io-v20.3.6.apk": "https://drive.google.com/file/d/1KKSRTxpsNUx51IQ25Eci1VJnOvX3G0FG/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.6.zip": "https://drive.google.com/file/d/1k9t96uPg40LsGdMery-8vI_G2bYEu2w1/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.6.zip": "https://drive.google.com/file/d/1ICALX1BT7NeT-_cNMtyxljb4Tb3L520K/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.5",
   "name": "FortFlix.io v20.3.5",
   "date": "2026-12-15T04:14:45Z",
