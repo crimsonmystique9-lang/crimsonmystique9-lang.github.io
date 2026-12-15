@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.3.5",
+  "name": "FortFlix.io v20.3.5",
+  "date": "2026-12-15T04:14:45Z",
+  "body": "**v20.3.5: Level 5 + Hero Realm after Level 2**\n\n- NEW LEVEL 5 \u00b7 STORM OVER MOUNT EMBER: play as Zeus on Ember Isle. It's the longest story mission yet, with 8 parts and checkpoints: the harbor village fight (3 waves), rubble rescue, the ash road, the magma slopes (seal 3 vents), the storm temple (light 3 braziers), the lava tube, sealing the crater for 60 seconds, then the boss.\n- New 3-phase boss: PYROCLAST, THE MAGMA KING. Dodge the red rings, break his armor and watch out for the lava wells.\n- The Hero Realm now opens after Level 2 (it used to be Level 4). Saves that already beat Level 2 get in right away.\n- Fixed: the Level 3 Skylight drones now fly at roof height where you can reach them, so the mission can be beaten.\n- New safety net: if a mission is waiting on enemies you can't reach, they regroup next to you or retreat, so a mission never gets stuck.\n- Levels 6\u201313 are coming soon and shown on the mission console.\n",
+  "assets": {
+   "FortFlix-io-v20.3.5.apk": "https://drive.google.com/file/d/1Q7qKZo_swHJLA739qAvO2O9tJYsqFZf7/view?usp=drivesdk",
+   "FortFlix-io-Windows-v20.3.5.zip": "https://drive.google.com/file/d/1lyuPMNnPDKPaGzSHA6KoWDUlWzmk20Aj/view?usp=drivesdk",
+   "FortFlix-io-iOS-Web-v20.3.5.zip": "https://drive.google.com/file/d/1WGJ-6P2DUlnK7v_6sg3kcGL1jXRpjEiB/view?usp=drivesdk"
+  }
+ },
+ {
   "tag": "v20.3.4",
   "name": "FortFlix.io v20.3.4",
   "date": "2026-12-15T02:24:37Z",
