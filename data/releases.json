@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.4.4",
+  "name": "FortFlix.io v20.4.4",
+  "date": "2026-12-19T20:15:00Z",
+  "body": "FortFlix.io v20.4.4 \u2014 Houses & POIs Loading Fix, Map Refresh, Half-Swamp & New Gear:\n- Fixed Battle Royale houses and POIs not fully loading: the distance culler could leave POI and landmark pieces hidden, so houses, interiors, furniture and landmarks now stay visible up close and from the air.\n- Map refresh: New York District, MAXCOM mountain / Thunderhead Castle and the Thunder Hammer crater stay; smaller filler spots are now new places: Cypress Bayou, Sunstone Mesa, Frostpine Lodge, Glacier Station, Harbor Foundry, Neon Pier, Timber Falls, Redrock Refinery, Windwhistle Spire, Starlight Hollow and Moonpetal Chapel, with new buildings, interiors, furniture, chests and floor loot, and new names on the map.\n- The desert is now half desert and half swamp, with swamp trees and shallow wading water (slower walking, splashes, no swimming).\n- Three new shallow rivers wind in from the island edge, shown in the world and on the map.\n- New guns: Trailblazer AR, Bogshot Shotgun, Marsh Hornet SMG, Dune Scout and Riverstone Pistol. New items: Bog Brew, Swamp Slurp, Mud Bomb and Rebound Pod. All appear in Battle Royale loot.\n- The 1v1 arena stays fully visible, and light snow stays on with the Thunder Hammer thunderstorm off for smooth play on the Samsung Galaxy A16.\n",
+  "assets": {
+   "FortFlix-io-v20.4.4.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.4/FortFlix-io-v20.4.4.apk",
+   "FortFlix-io-Windows-v20.4.4.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.4/FortFlix-io-Windows-v20.4.4.zip",
+   "FortFlix-io-iOS-Web-v20.4.4.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.4/FortFlix-io-iOS-Web-v20.4.4.zip"
+  }
+ },
+ {
   "tag": "v20.4.3",
   "name": "FortFlix.io v20.4.3",
   "date": "2026-12-19T18:50:53Z",
