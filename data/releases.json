@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.4.2",
+  "name": "FortFlix.io v20.4.2",
+  "date": "2026-12-19T18:10:25Z",
+  "body": "v20.4.2: Item Shop restored + Bundles tab, one-time bundles with Confirm Purchase\n\n- Item Shop is back to the classic layout, with a new BUNDLES tab in the shop's category list.\n- Bundles are one-time buys: once bought, the bundle shows OWNED and can never be charged again.\n- Every Item Shop and bundle purchase now asks CONFIRM PURCHASE first, so spam tapping cannot drain Battle Bucks.\n- Furniture and props inside buildings are visible again everywhere on the map.\n- Light snow weather is back; the Thunder Hammer no longer starts an island thunderstorm.\n- Galaxy A16 performance profile: capped resolution, lighter shadows.\n",
+  "assets": {
+   "FortFlix-io-v20.4.2.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.2/FortFlix-io-v20.4.2.apk",
+   "FortFlix-io-Windows-v20.4.2.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.2/FortFlix-io-Windows-v20.4.2.zip",
+   "FortFlix-io-iOS-Web-v20.4.2.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.2/FortFlix-io-iOS-Web-v20.4.2.zip"
+  }
+ },
+ {
   "tag": "v20.4.1",
   "name": "FortFlix.io v20.4.1",
   "date": "2026-12-19T17:17:01Z",
