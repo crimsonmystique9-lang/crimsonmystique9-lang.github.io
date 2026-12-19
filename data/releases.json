@@ -1,5 +1,17 @@
 [
  {
+  "tag": "v21.0.0",
+  "name": "FortFlix.io v21.0.0 \u2014 Season 3: Alien Summer Invasion",
+  "date": "2026-12-19T21:45:00Z",
+  "body": "FortFlix.io v21.0.0 \u2014 SEASON 3: ALIEN SUMMER INVASION:\n- Brand-new Season 3 island shape & terrain: Summer Beachside (Sunshore Boardwalk with named huts, umbrellas, towels & sandcastles), Harkum Heights upscale white hillside mansions, Alien Crash Site + Metal Factory Complex + Government Base, Ancient Sunstone Temple, Shadowy Forest, Skyline Towers, and Cody's Cabin.\n- Frostfall & Winter Pass cancelled: Sorry Notice + FREE Winter Compensation Bundle (0 Battle Bucks for December players, 2,500 BB after December) + Crimson Flame Thank-You Gift (Red variant of Blue Flame).\n- Season 3 Battle Pass + Super Styles (Bronze/Silver/Gold/Platinum/Cosmic): The Silent One, Astronauts (Moonwalker Max, Orbit Ace, Comet Cadet), Zylar Scout, Sunshore Kai, Secret Skin Sunny + Corrupted Alien Sunny (also 1-in-1,000,000 Golden Chest chase with 3x Dev Hours!).\n- New Bosses, Sunny NPC & Kill Badges: Overlord Zex (Mythic Pulse Laser Rifle with big visible beams + Mythic Jetpack), Flux Boss (Flux Grenade Launcher & Flux Sidearm), interactive Sunny NPC storyline & duel (Sunny's Special Sword with charge-up purple beam), Alien Invasion Portals, and Kill Badges in Career & Profile.\n- Unlimited Creative Islands (Season 1 Non-Snow, Season 2, Season 3 & Blank Small/Medium/Large presets), Titan Gauntlet & all Mythics functional in Creative, Water Placement Tool, WebAudio SFX overhaul, easier Double Pump, real Match Loading Screen shader preloading, and FFWC 100% active.\n",
+  "assets": {
+   "FortFlix-io-v21.0.0.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.0/FortFlix-io-v21.0.0.apk",
+   "FortFlix-io-Windows-v21.0.0.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.0/FortFlix-io-Windows-v21.0.0.zip",
+   "FortFlix-io-iOS-Web-v21.0.0.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.0/FortFlix-io-iOS-Web-v21.0.0.zip",
+   "FortFlix-io-TEST-v21.0.0.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.0/FortFlix-io-TEST-v21.0.0.apk"
+  }
+ },
+ {
   "tag": "v20.4.4",
   "name": "FortFlix.io v20.4.4",
   "date": "2026-12-19T20:15:00Z",
