@@ -1,5 +1,16 @@
 [
  {
+  "tag": "v20.4.1",
+  "name": "FortFlix.io v20.4.1",
+  "date": "2026-12-19T17:17:01Z",
+  "body": "v20.4.1: Brain-Dead Realm is now a MAXCOM Side Storyline\n\n- Brain-Dead Realm is no longer a standalone mode: it is removed from the mode picker, Discover and lobby mode lists.\n- It now lives inside MAXCOM STORY as a selectable Side Storyline on the Sky Fortress MISSION CONSOLE. After it ends you return to the Sky Fortress.\n- MAXCOM STORY and Dimension Defenders verified intact and playable. Arsenal stays one single mode.\n- Includes all v20.4.0 changes.\n",
+  "assets": {
+   "FortFlix-io-v20.4.1.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.1/FortFlix-io-v20.4.1.apk",
+   "FortFlix-io-Windows-v20.4.1.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.1/FortFlix-io-Windows-v20.4.1.zip",
+   "FortFlix-io-iOS-Web-v20.4.1.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v20.4.1/FortFlix-io-iOS-Web-v20.4.1.zip"
+  }
+ },
+ {
   "tag": "v20.4.0",
   "name": "FortFlix.io v20.4.0",
   "date": "2026-12-19T16:39:52.995Z",
