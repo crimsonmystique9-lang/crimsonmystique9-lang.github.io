@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v21.0.6",
+    "name": "FortFlix.io v21.0.6 — Season 3: Alien Summer Invasion",
+    "date": "2026-12-20T10:10:00Z",
+    "body": "FortFlix.io v21.0.6 — Season 3: Alien Summer Invasion\n\n- Item Shop bundles now show real pictures of the items inside (Winter Compensation Bundle, Alien Invasion Command Bundle, Sunshore Summer Pack, Flux Protocol Bundle and every other bundle).\n- Voucher skins are removed from the Item Shop and Season Shop. They are still in the Store tab.\n- Tiki Treetops fixed: the old half-broken New York city buildings, interiors, street props, cars and carts from last season no longer show up there. The area is now fully tropical with solid tiki huts and treehouses, stilted cabanas, boardwalks, totems, torches, palms and furniture inside the huts.\n- Tiki hut walls, roofs and floors are solid, with no see-through walls, and the furniture always shows up.\n- Keeps everything from v21.0.5.\n",
+    "assets": {
+      "FortFlix-io-v21.0.6.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.6/FortFlix-io-v21.0.6.apk",
+      "FortFlix-io-Windows-v21.0.6.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.6/FortFlix-io-Windows-v21.0.6.zip",
+      "FortFlix-io-iOS-Web-v21.0.6.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.6/FortFlix-io-iOS-Web-v21.0.6.zip",
+      "FortFlix-io-TEST-v21.0.6.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.6/FortFlix-io-TEST-v21.0.6.apk"
+    },
+    "title": "FortFlix.io v21.0.6 — Season 3: Alien Summer Invasion",
+    "notes": "Bundle pictures in the Item Shop, voucher skins moved out of the Item Shop and Season Shop (still in Store), Tiki Treetops rebuilt as a fully tropical area with solid walls."
+  },
+  {
     "tag": "v21.0.5",
     "name": "FortFlix.io v21.0.5 — Season 3: Alien Summer Invasion",
     "date": "2026-12-20T02:35:00Z",
