@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v21.0.5",
+    "name": "FortFlix.io v21.0.5 — Season 3: Alien Summer Invasion",
+    "date": "2026-12-20T02:35:00Z",
+    "body": "FortFlix.io v21.0.5 — Season 3: Alien Summer Invasion\n\n- New OG blue FORTFLIX.IO launch screen: \"Downloading Files...\" progress in the yellow bar, then a yellow \"Tap To Start\" button, with Season 3 characters on the right.\n- Lobby tabs restored to the last-season layout and scrolling; only the Season 3 content changed.\n- Locker fixed: the outfit info sits below the skin preview (no longer covering the character) and the skins grid is full height and scrolls smoothly.\n- Battle Pass fixed: scroll down and back up smoothly to the top without getting stuck; top tabs stay visible.\n- Removed the weapon pull-out and pickaxe pull-out sounds. Build placement \"clonk\" and gun firing sounds still play.\n- Keeps everything from v21.0.4.\n",
+    "assets": {
+      "FortFlix-io-v21.0.5.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.5/FortFlix-io-v21.0.5.apk",
+      "FortFlix-io-Windows-v21.0.5.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.5/FortFlix-io-Windows-v21.0.5.zip",
+      "FortFlix-io-iOS-Web-v21.0.5.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.5/FortFlix-io-iOS-Web-v21.0.5.zip",
+      "FortFlix-io-TEST-v21.0.5.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.5/FortFlix-io-TEST-v21.0.5.apk"
+    },
+    "title": "FortFlix.io v21.0.5 — Season 3: Alien Summer Invasion",
+    "notes": "New OG blue Downloading Files / Tap To Start launch screen, last-season lobby tab layouts restored, Locker and Battle Pass scroll fixes, weapon and pickaxe pull-out sounds removed."
+  },
+  {
     "tag": "v21.0.4",
     "name": "FortFlix.io v21.0.4 — Season 3: Alien Summer Invasion",
     "date": "2026-12-20T02:00:00Z",
