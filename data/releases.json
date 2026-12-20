@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v21.0.4",
+    "name": "FortFlix.io v21.0.4 — Season 3: Alien Summer Invasion",
+    "date": "2026-12-20T02:00:00Z",
+    "body": "FortFlix.io v21.0.4 — Season 3: Alien Summer Invasion\n\n- New sound effects: crisp pickaxe pull-out, build placement \"clonk\", and firing + equip sounds for all guns, including the new Makeshift and Season 3 weapons.\n- OG Battle Pass, Item Shop and Season Shop page layouts restored with Season 3 content, smooth scrolling and item portraits/previews.\n- Season 3 island is now almost all sandy beach with palm trees, with one small green oasis around Tiki Treetops (plus its waterfall).\n- Season 3 Battle Royale cleaned up: old Season 2 / MAXCOM landmarks and the hoverboard are cleanly vaulted (not deleted) so they can come back later.\n- Creative now holds the official Battle Royale / Playground island maps, including the Season 3 island.\n- New tropical consumables (Island Banana, Fresh Coconut, Pineapple, Coconut Cooler) and Makeshift weapons in loot.\n- Keeps everything from v21.0.3 (Season 3 item portraits, Creative overhaul wiring, cutscene and loading screen).\n",
+    "assets": {
+      "FortFlix-io-v21.0.4.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.4/FortFlix-io-v21.0.4.apk",
+      "FortFlix-io-Windows-v21.0.4.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.4/FortFlix-io-Windows-v21.0.4.zip",
+      "FortFlix-io-iOS-Web-v21.0.4.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.4/FortFlix-io-iOS-Web-v21.0.4.zip",
+      "FortFlix-io-TEST-v21.0.4.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.4/FortFlix-io-TEST-v21.0.4.apk"
+    },
+    "title": "FortFlix.io v21.0.4 — Season 3: Alien Summer Invasion",
+    "notes": "New pickaxe, build and gun sound effects, OG Battle Pass & Item Shop layouts with Season 3 content, sandy beach island with palm trees, official Creative BR / Playground maps."
+  },
+  {
     "tag": "v21.0.3",
     "name": "FortFlix.io v21.0.3 — Season 3: Alien Summer Invasion",
     "date": "2026-12-19T23:55:00Z",
