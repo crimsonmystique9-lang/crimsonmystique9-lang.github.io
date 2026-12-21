@@ -1,5 +1,23 @@
 [
   {
+    "version": "21.0.8",
+    "tag": "v21.0.8",
+    "name": "FortFlix.io v21.0.8 \u2014 Anti-Lag Boost, 1 Fruit Only & 3 New Weapons",
+    "date": "2026-12-21",
+    "title": "Anti-Lag Boost, 1 Fruit Only & 3 New Weapons",
+    "notes": "Galaxy A16 lag fix (Solo BR draw calls cut 84.4% from 1,209 to 189; background interval CPU time cut >90%), fruits trimmed to Fresh Coconut only, plus Tiki Boomerang (returning), Island Slingshot (chargeable distance), and Wooden Shield (block-only, no throw, breakable durability).",
+    "apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-v21.0.8.apk",
+    "windows": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-Windows-v21.0.8.zip",
+    "ios_web": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-iOS-Web-v21.0.8.zip",
+    "test_apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-TEST-v21.0.8.apk",
+    "assets": {
+      "FortFlix-io-v21.0.8.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-v21.0.8.apk",
+      "FortFlix-io-Windows-v21.0.8.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-Windows-v21.0.8.zip",
+      "FortFlix-io-iOS-Web-v21.0.8.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-iOS-Web-v21.0.8.zip",
+      "FortFlix-io-TEST-v21.0.8.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.8/FortFlix-io-TEST-v21.0.8.apk"
+    }
+  },
+  {
     "version": "21.0.7",
     "tag": "v21.0.7",
     "date": "2026-12-20",
