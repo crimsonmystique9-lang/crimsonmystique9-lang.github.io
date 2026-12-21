@@ -341,3 +341,5 @@ pri={'/':'1.0','/patch-notes/':'0.9'}
 open(ROOT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{CODES_LASTMOD if p=='/codes/' else UPDATED}</lastmod><priority>{pri.get(p,"0.8")}</priority></url>\n' for p in PAGES)+'</urlset>\n')
 open(ROOT+'/.nojekyll','w').write('')
 print('pages',PAGES,'imgs',len(IMG))
+# FortFlix Web App (PWA): re-wire manifest + service worker + /app/ link into regenerated pages
+import subprocess as _sp; _sp.call([sys.executable, os.path.join(ROOT,"tools","webapp_inject.py")])
