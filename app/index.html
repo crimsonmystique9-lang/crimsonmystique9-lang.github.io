@@ -707,7 +707,7 @@ body.stream-mode #gl { filter: none !important; }
 <div id="app"></div>
 <div id="boot" class="ff-launch">
   <div class="fl-grid"></div>
-  <div class="fl-ver">v21.0.11</div>
+  <div class="fl-ver">v21.0.12</div>
   <div class="fl-left">
     <div class="boot-brand fl-logo">FORTFLIX.IO</div>
     <div class="fl-btn" id="fl-btn" role="button">
@@ -7382,6 +7382,7 @@ function createTouchControls({ container = document.body, defaultLayout = DEFAUL
 
 ;(window.SDModules=window.SDModules||{})['botAI']={};}catch(e){console.warn("[module botAI] failed to load",e);}})();</script>
 <script>/* ---- 00_util.js ---- */
+/* ---- 00_util.js ---- */
 /* =====================================================================
  * FortFlix.io — personal fan project (offline, bots only)
  * 00_util.js : math helpers, seeded RNG, value noise, persistence,
@@ -7395,8 +7396,8 @@ try { if (typeof location !== 'undefined' && /(?:[?&]desktop=1)/.test(location.s
 SD.fileAssetsOff = () => (typeof location !== 'undefined' && location.protocol === 'file:' && !window.__FF_DESKTOP);
 /* v19.12 asset cache key: appended to skin/model URLs so a phone drops a stale
  * Rebel stub or an old packed GLB after this update. Network protocol: SD.NET_PROTO (v19.25 = 2). */
-SD.ASSET_VER = '21.0.11';
-SD.CACHE_KEY = 'ff-21.0.11';
+SD.ASSET_VER = '21.0.12';
+SD.CACHE_KEY = 'ff-21.0.12';
 SD.BUILD = 'v' + SD.ASSET_VER; /* shown on the sign-in screen + Settings, and in the multiplayer version message */
 SD.NET_PROTO = 2;             /* must match 18_net1_core NET_PROTO; bump only when the wire format / shared world changes */
 SD.APK_VC = (() => { const m = /FFApk\/(\d+)/.exec(navigator.userAgent || ''); return m ? +m[1] : 0; })();
@@ -7696,6 +7697,9 @@ function rescaleUI() {   // 1rem == 10 design px at a 915x412 landscape phone
 }
 addEventListener('resize', rescaleUI); rescaleUI();
 SD.isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+
+;
+/* ---- 00a_perf_early.js ---- */
 
 ;
 /* ---- 00a_perf_early.js ---- */
@@ -13157,7 +13161,7 @@ const World = SD.World = (() => {
   }
   /* ---------- heightmap ---------- */
   function genHeights() {
-    POIS.forEach(p => { if (!p.r) return; const ty = p.type === 'docks' ? 3 : p.type === 'beach' ? 3.0 : p.type === 'harkum' ? 24.0 : p.type === 'cody' ? 4.2 : p.type === 'crashsite' ? 6.5 : p.type === 'temple' ? 11.0 : clamp(rawHeight(p.x, p.z), 5, p.type === 'castle' ? 80 : 45); p.h = ty; /* v19.19: the castle may sit on its real summit */ });
+    POIS.forEach(p => { if (!p.r) return; const ty = p.type === 'docks' ? 3 : p.type === 'beach' ? 3.0 : p.type === 'harkum' ? 24.0 : p.type === 'cody' ? 4.2 : p.type === 'crashsite' ? 7.8 : p.type === 'temple' ? 11.0 : clamp(rawHeight(p.x, p.z), 5, p.type === 'castle' ? 80 : 45); p.h = ty; /* v19.19: the castle may sit on its real summit */ });
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const x = -HALF + i * RES, z = -HALF + j * RES; let h = rawHeight(x, z);
       for (const p of POIS) { if (!p.r || p.type === 'lake') continue; const qx = x - p.x, qz = z - p.z, d = Math.sqrt(qx * qx + qz * qz); if (d < p.r * 1.75) { const w = 1 - sstep(p.r * 0.85, p.r * 1.75, d); h = lerp(h, p.h, w); } } /* v18: wider blend (was 1.35 r) so town pads meet hillsides with a slope, not a cliff */
@@ -13167,6 +13171,37 @@ const World = SD.World = (() => {
     flattenDisk(0, -300, 22, 4.5);
     if (!window.SD_NO_ROADSMOOTH) smoothRoads();
     smoothDivots();
+    carveCraters();
+  }
+  /* v21.0.12: real ground-dip impact craters at Alien Crash Site (560, 240) + secondary debris crater (516, 278) */
+  function carveCraters() {
+    const craters = [
+      { x: 560, z: 240, rIn: 36, rRim: 45, rOut: 62, depth: 6.2, rimH: 2.4 },
+      { x: 516, z: 278, rIn: 14, rRim: 18, rOut: 26, depth: 3.1, rimH: 1.1 }
+    ];
+    for (const cr of craters) {
+      const i0 = Math.max(1, Math.floor((cr.x - cr.rOut + HALF) / RES));
+      const i1 = Math.min(N - 2, Math.ceil((cr.x + cr.rOut + HALF) / RES));
+      const j0 = Math.max(1, Math.floor((cr.z - cr.rOut + HALF) / RES));
+      const j1 = Math.min(N - 2, Math.ceil((cr.z + cr.rOut + HALF) / RES));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = -HALF + i * RES, z = -HALF + j * RES;
+        const d = Math.hypot(x - cr.x, z - cr.z);
+        if (d > cr.rOut) continue;
+        const k = j * N + i;
+        const rn = noise.n2(x * 0.06, z * 0.06) * 0.42;
+        if (d < cr.rIn) {
+          const u = d / cr.rIn;
+          // Smooth deep concave bowl (parabolic/cosine profile)
+          const dip = Math.cos(u * Math.PI * 0.5);
+          hData[k] = Math.max(0.85, hData[k] - cr.depth * (dip * dip * 0.85 + dip * 0.15) + rn * 0.35);
+        } else {
+          // Raised rocky crater rim fading smoothly back into island pad
+          const rimW = Math.exp(-Math.pow((d - cr.rRim) / ((cr.rOut - cr.rIn) * 0.34), 2));
+          hData[k] += cr.rimH * rimW + rn * rimW;
+        }
+      }
+    }
   }
   /* v20.4.4: half-swamp floor + shallow river beds. Bed depth -0.62 m: the water plane sits at y=0, so it is shallow
      wading water (depth 0.62 < 1.05 swim threshold). POI pads, building footprints and roads are left dry. */
@@ -14085,6 +14120,14 @@ const World = SD.World = (() => {
     if (SD.biomeTint) SD.biomeTint(x, z, h, out); /* v19.30: per-location ground palette (04h_mapoverhaul) */
     if (sl > 0.75 && h > 1.6) out.lerp(_c.set('#8d8a80'), clamp((sl - 0.75) * 2, 0, 0.9));
     if (forMap && h > 1.6 && roadDist(x, z) < 4.5) out.set('#a8875a'); // in 3D the dirt paths come from the baked ground mask (crisp, not 8 m vertex steps)
+    // v21.0.12: charred basalt & churned earth vertex colors inside Alien Crash Site craters (zero extra draw calls!)
+    const dc1 = Math.hypot(x - 560, z - 240);
+    if (dc1 < 58) {
+      if (dc1 < 35) out.lerp(_c.set(dc1 < 18 ? '#4c4038' : '#5e5147'), clamp(1 - dc1 / 38, 0.35, 0.92));
+      else out.lerp(_c.set('#7a6c5a'), clamp(1 - (dc1 - 35) / 23, 0, 0.65));
+    }
+    const dc2 = Math.hypot(x - 516, z - 278);
+    if (dc2 < 24) out.lerp(_c.set(dc2 < 13 ? '#52463d' : '#776858'), clamp(1 - dc2 / 24, 0, 0.85));
     const k = 0.94 + n2 * 0.06; out.r *= k; out.g *= k; out.b *= k;
     return out;
   }
@@ -21086,8 +21129,8 @@ SD.Controls = (() => {
     }
     return null;
   }
-  function trapItem(p) { return (p.slots || []).find(s => s && s.kind === 'item' && s.id === 'trap'); }
-  function trapCount(p) { return (p.slots || []).reduce((n, s) => n + (s && s.id === 'trap' ? (s.count || 1) : 0), 0); }
+  function trapItem(p) { if (C.trapItem && C.trapItem !== trapItem) return C.trapItem(p); return (p.slots || []).find(s => s && s.kind === 'item' && (s.id === 'trap' || s.id === 'launchpad' || s.id === 'campfire')); }
+  function trapCount(p) { if (C.trapCount && C.trapCount !== trapCount) return C.trapCount(p); return (p.slots || []).reduce((n, s) => n + (s && (s.id === 'trap' || s.id === 'launchpad' || s.id === 'campfire') ? (s.count || 1) : 0), 0); }
   function placeTrap(force) {
     const p = SD.Match.player; if (!p || !p.buildMode || (placeCd > 0 || placeIgnore > 0) && !force) return false;
     const it = trapItem(p); if (!it) { if (!C._noTrpT || performance.now() > C._noTrpT) { C._noTrpT = performance.now() + 1000; Bus.emit('toast', 'No traps'); } return false; }
@@ -37849,132 +37892,28 @@ SD.Reboot = (() => {
 
 ;
 /* ---- 16x_stream.js ---- */
-/* 16x_stream.js : Stream Mode (live on this phone). Opt-in preset that keeps a
- * stable 30 FPS while TikTok / Discord / a screen record shares the same CPU.
- * The local player's skin stays full quality. Never auto-enables itself. */
+/* 16x_stream.js : v21.0.12 — Stream Mode removed/disabled per user request (v21.0.9+ engine is already silky smooth on Galaxy A16). */
 (function () {
   const SM = SD.StreamMode = SD.StreamMode || {};
-  SM.active = () => !!Settings.streamMode;
-
-  function css() {
-    if (document.getElementById('sm-css')) return;
-    const s = document.createElement('style'); s.id = 'sm-css';
-    s.textContent =
-      '.stream-btn{width:100%;margin:0;font:800 1.05rem/1.1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.4rem .7rem;border-radius:.45rem;border:1px solid rgba(255,255,255,.18);background:rgba(12,16,28,.72);color:#d7e3ff;box-shadow:none;clip-path:none;text-shadow:none;font-style:normal}' +
-      '.stream-btn.on{background:rgba(90,40,10,.9);border-color:#ffd23f;color:#ffe95c;box-shadow:0 0 .6rem rgba(255,210,63,.35)}' +
-      '.sm-set-hint{margin:.35rem 0 .8rem;padding:0 .2rem;font:600 1.2rem/1.35 system-ui,sans-serif;color:rgba(255,255,255,.72);letter-spacing:.02em}' +
-      '.sm-hint{position:fixed;left:50%;bottom:max(1.2rem, env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;width:min(42rem,calc(100vw - 2rem));background:rgba(12,16,28,.96);border:1px solid rgba(255,210,63,.5);border-radius:.7rem;padding:.75rem .9rem .8rem;color:#fff;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45);font:700 1.25rem/1.35 system-ui,sans-serif}' +
-      '.sm-hint b{display:block;color:#ffe95c;letter-spacing:.06em;margin:0 0 .25rem;font-size:1.3rem}' +
-      '.sm-hint p{margin:0 0 .55rem;font-weight:600;opacity:.9}' +
-      '.sm-hint .row{display:flex;gap:.5rem;justify-content:flex-end;margin:0}' +
-      '.sm-hint .btn{font-size:1.15rem;padding:.4rem .8rem;clip-path:none;border-radius:.4rem;font-style:normal}' +
-      '.sm-lobby-tip{position:relative;width:100%;box-sizing:border-box;margin:0 0 .15rem;padding:.5rem .65rem;background:rgba(12,16,28,.82);border:1px solid rgba(255,210,63,.35);border-radius:.5rem;color:#fff;font:600 1.05rem/1.3 system-ui,sans-serif}' +
-      '.sm-lobby-tip b{color:#ffe95c;display:block;margin:0 0 .15rem;letter-spacing:.05em}' +
-      '.sm-lobby-tip .row{margin:.4rem 0 0;display:flex;gap:.4rem;justify-content:flex-end}' +
-      '.sm-lobby-tip .btn{font-size:1.05rem;padding:.3rem .65rem;clip-path:none;border-radius:.35rem;font-style:normal}';
-    document.head.appendChild(s);
-  }
-
-  function paintBtn(b) {
-    if (!b) return;
-    const on = SM.active();
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = on ? 'STREAM MODE · ON' : 'STREAM MODE (Live on this phone)';
-  }
-
-  function decorateLobby() {
-    css();
-    const right = document.querySelector('#menus .page.p-lobby .lb-right');
-    if (!right) return;
-    let b = right.querySelector('.stream-btn');
-    if (!b) {
-      b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn stream-btn';
-      b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); SM.toggle({ from: 'lobby' }); };
-      const play = right.querySelector('.play-btn, .btn.ready');
-      if (play && play.parentNode === right) right.insertBefore(b, play);
-      else right.appendChild(b);
-    }
-    paintBtn(b);
-    if (!Settings.streamHint && !SM.active() && !right.querySelector('.sm-lobby-tip')) {
-      const tip = document.createElement('div');
-      tip.className = 'sm-lobby-tip';
-      tip.innerHTML = '<b>LIVE ON THIS PHONE?</b>Stream Mode keeps the game smooth (60 FPS, steady 30 when the phone is busy) so TikTok Live and the game can share the phone.<div class="row"><button type="button" class="btn sm-later">LATER</button><button type="button" class="btn yellow sm-go">TURN ON</button></div>';
-      tip.querySelector('.sm-later').onclick = ev => { ev.stopPropagation(); Settings.streamHint = 1; Settings.save(); tip.remove(); };
-      tip.querySelector('.sm-go').onclick = ev => { ev.stopPropagation(); Settings.streamHint = 1; SM.set(true, { from: 'lobby-tip' }); tip.remove(); };
-      if (b.parentNode) b.parentNode.insertBefore(tip, b);
-    }
-  }
-
-  function hideHint() { const h = document.getElementById('sm-hint'); if (h) h.remove(); }
-
-  function showSuggest() {
-    if (SM.active() || document.getElementById('sm-hint')) return;
-    css();
-    const h = document.createElement('div');
-    h.id = 'sm-hint'; h.className = 'sm-hint';
-    h.innerHTML = '<b>STREAM MODE?</b><p>Frames have been low for a while. If you are live on this phone, Stream Mode holds a stable 30 FPS and cuts heat so the encoder has room. Your character stays full quality.</p><div class="row"><button type="button" class="btn sm-no">NOT NOW</button><button type="button" class="btn yellow sm-yes">TURN ON</button></div>';
-    h.querySelector('.sm-no').onclick = () => { SM._asked = 1; hideHint(); };
-    h.querySelector('.sm-yes').onclick = () => { hideHint(); SM.set(true, { from: 'suggest' }); };
-    document.body.appendChild(h);
-  }
-
-  SM.set = function (on, opt) {
-    on = !!on;
-    Settings.streamMode = on;
-    if (on) Settings.streamLive = 1;
-    Settings.streamHint = Settings.streamHint || (opt && opt.from ? 1 : Settings.streamHint);
-    Settings.save();
-    try { if (SD.Game && SD.Game.applyQuality) SD.Game.applyQuality(true); } catch (e) {}
-    try { document.body.classList.toggle('stream-mode', on); } catch (e) {}
-    paintBtn(document.querySelector('.stream-btn'));
-    hideHint();
-    if (!(opt && opt.silent)) {
-      try { Bus.emit('toast', on ? 'STREAM MODE ON — smooth frames while you are live on this phone' : 'Stream Mode off'); } catch (e) {}
-    }
-    return on;
+  try { if (typeof Settings !== 'undefined' && Settings) { Settings.streamMode = false; Settings.smoothAuto = false; } } catch (e) {}
+  SM.active = () => false;
+  SM.set = () => false;
+  SM.toggle = () => false;
+  SM.noteFrame = () => {};
+  SM.decorateLobby = () => {};
+  try { document.body && document.body.classList.remove('stream-mode'); } catch (e) {}
+  const hide = () => {
+    try {
+      if (!document.getElementById('sm-hide-css')) {
+        const s = document.createElement('style'); s.id = 'sm-hide-css';
+        s.textContent = '.stream-btn,.sm-hint,.sm-lobby-tip,.sm-set-hint,[data-setting="streamMode"]{display:none!important}';
+        document.head.appendChild(s);
+      }
+      document.querySelectorAll('.stream-btn,.sm-hint,.sm-lobby-tip,.sm-set-hint').forEach(el => el.remove());
+    } catch (e) {}
   };
-  SM.toggle = function (opt) { return SM.set(!SM.active(), opt); };
-  SM.enable = function (opt) { return SM.set(true, opt); };
-  SM.disable = function (opt) { return SM.set(false, opt); };
-
-  /* Suggest Stream Mode if in-match FPS stays low for ~10 s. Never auto-enable. */
-  let winT = 0, winN = 0, winSum = 0;
-  SM.noteFrame = function (dt, work) {
-    if (SM.active() || SM._asked || !SD.Game || SD.Game.state !== 'match' || window.__FF_DESKTOP) { winT = winN = winSum = 0; return; }
-    if (!(dt > 0) || dt > 0.2) return;
-    const fps = 1 / dt;
-    winSum += fps; winN++; winT += dt;
-    if (winT >= 10 && winN >= 20) {
-      const avg = winSum / winN;
-      winT = winN = winSum = 0;
-      if (avg < 24) { SM._asked = 1; if (Settings.smoothAuto !== false) { SM.set(true, { from: 'auto', silent: 1 }); try { Bus.emit('toast', 'AUTO SMOOTH: Stream Mode turned on to keep frames smooth (Settings > Video to change)'); } catch (e) {} } else showSuggest(); }
-    }
-  };
-
-  function hookMenus() {
-    const M = SD.Menus; if (!M || !M.show || M._smHook) return;
-    const orig = M.show;
-    const w = function () {
-      const r = orig.apply(this, arguments);
-      try { if ((arguments[0] || '') === 'lobby' || (document.querySelector('#menus .page.p-lobby'))) setTimeout(decorateLobby, 0); } catch (e) {}
-      return r;
-    };
-    Object.keys(orig).forEach(k => { w[k] = orig[k]; });
-    M.show = w;
-    M._smHook = 1;
-  }
-
-  function start() {
-    css();
-    hookMenus();
-    try { document.body.classList.toggle('stream-mode', SM.active()); } catch (e) {}
-    setTimeout(decorateLobby, 400);
-    setInterval(() => { try { hookMenus(); if (document.querySelector('#menus .page.p-lobby')) decorateLobby(); } catch (e) {} }, 1500);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else setTimeout(start, 0);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide);
+  else hide();
 })();
 
 ;
@@ -82976,7 +82915,7 @@ SD.V2044Map = { superseded: 'v21.0.0', trees: 0, renamed: {}, landmarks: 0 };
 
 
   const S3_POI_NAMES = {
-    towers: 'Skyline Towers', lagoon: 'Sunstone Temple', marsh: 'Alien Crash Site',
+    towers: 'Skyline Towers', lagoon: 'Pyramid Palace', marsh: 'Alien Crash Site',
     mesa: 'Sunshore Boardwalk', harkum: 'Harkum Heights', woods: 'Shadowy Forest',
     cody: "Cody's Cabin", peak: 'Starlight Ridge', pines: 'Palmcrest Suburbs',
     sheds: 'Flux Relay', lodge: 'Pinehollow Cabins', retail: 'Sunburst Strip',
@@ -83067,14 +83006,7 @@ SD.V2044Map = { superseded: 'v21.0.0', trees: 0, renamed: {}, landmarks: 0 };
     const pipeMat = new THREE.MeshLambertMaterial({ color: '#9aa6b8' });
     const govMat = new THREE.MeshLambertMaterial({ color: '#3b4a36' });
 
-    // Crashed Alien Saucer tilted into the crater
-    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(24, 30, 7, 18), hullMat);
-    saucer.position.set(cx, cy + 4.5, cz); saucer.rotation.set(0.28, 0.4, -0.22); crashG.add(saucer);
-    const sDome = new THREE.Mesh(new THREE.SphereGeometry(12, 14, 10), alienGlow);
-    sDome.position.set(cx - 2, cy + 8.5, cz + 1); crashG.add(sDome);
-    // Scorched crater rim ring
-    const rim = new THREE.Mesh(new THREE.RingGeometry(28, 42, 24), new THREE.MeshLambertMaterial({ color: '#2b2520', side: THREE.DoubleSide }));
-    rim.rotation.x = -Math.PI / 2; rim.position.set(cx, cy + 0.25, cz); crashG.add(rim);
+    // v21.0.12: old flat black RingGeometry & floating dark saucer replaced by real carved terrain crater + sunken metallic UFO in 70v_v2112
 
     // Flush Factory-style Metal Factory Complex details (smokestacks, overhead pipes, storage tanks, signage)
     const facSign = new THREE.Mesh(new THREE.BoxGeometry(16, 4, 0.4), makeSignMat('ALIEN TECH FACTORY', '#1e2736', '#45ff9e'));
@@ -83174,23 +83106,7 @@ SD.V2044Map = { superseded: 'v21.0.0', trees: 0, renamed: {}, landmarks: 0 };
     });
     root.add(harkG);
 
-    /* ---- E. SUNSTONE TEMPLE (60, -120): ANCIENT STEPPED PYRAMID + COLONNADE (Replaces Center Lake) ---- */
-    const tx = 60, tz = -120, ty = H(tx, tz);
-    const tempG = new THREE.Group(); tempG.name = 'S3SunstoneTemple';
-    const stoneMat = new THREE.MeshLambertMaterial({ color: '#c8b082' });
-    const goldMat = new THREE.MeshLambertMaterial({ color: '#e8b93a' });
-    for (let step = 0; step < 4; step++) {
-      const sz = 28 - step * 5.5;
-      const tier = new THREE.Mesh(new THREE.BoxGeometry(sz, 3.2, sz), step === 3 ? goldMat : stoneMat);
-      tier.position.set(tx, ty + 1.6 + step * 3.2, tz); tempG.add(tier);
-    }
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const px = tx + Math.cos(a) * 26, pz = tz + Math.sin(a) * 26;
-      const pil = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 12, 8), stoneMat);
-      pil.position.set(px, H(px, pz) + 6, pz); tempG.add(pil);
-    }
-    root.add(tempG);
+    /* ---- E. PYRAMID PALACE (60, -120): Built as full enterable Pyramid Palace + Pharaoh Boss in 70v_v2112 ---- */
 
     /* ---- F. SHADOWY FOREST (660, -420): INSTANCED DENSE DARK-CANOPY CLUSTER ---- */
     const fx = 660, fz = -420, sfCount = 65;
@@ -90109,6 +90025,1352 @@ SD.V2044Map = { superseded: 'v21.0.0', trees: 0, renamed: {}, landmarks: 0 };
   } catch (e) {}
 
   console.log('[S3] 70u v21.0.11 loaded: 3D Bow & Arrow, Infinite Makeshift 1-Ammo, Damage-Only Shields & Zero-Lag Sand Island');
+})();
+
+;
+/* ---- 70v_v2112_pois_craters_traps_guns.js ---- */
+/* 70v_v2112_pois_craters_traps_guns.js : FortFlix.io v21.0.12
+ *  1. Solid POI Prop Structures (spatial-hash colliders for every visible Season 3 POI landmark).
+ *  2. Real Ground-Dip Craters (carved in 04_world.js) + Detailed Sunken Metallic Alien Spaceship + Pooled Fire/Smoke/Ember VFX.
+ *  3. Enterable Pyramid Palace (60, -120) + Pharaoh Boss + Mythic Pharaoh's Scythe (Infinite Powers, Slow Phase x2 DMG, Pink Blitz Teleport — ZERO thunder/lightning!).
+ *  4. Build Mode Traps & Jump Pads (Spike Trap, Bounce/Jump Pad, Fire Pit) with Exact 1-Build-Tile Sizing (3.88m on 4.0m GS grid).
+ *  5. Universal Weapon Wraps on ALL Guns (classic + Season 3 + Flux + Makeshift) + Hyper-Detailed Realistic 3D Gun Models + Crisp Hotbar Thumbnails.
+ *  6. Professional Map/Minimap Polish, Streamer Mode Removed, & Peak FPS Rendering Optimizations (Galaxy A16 ready, shadows ON).
+ */
+(() => {
+  if (!window.SD) return;
+  const V12 = SD.V2112 = {
+    version: '21.0.12',
+    colliders: [],
+    group: null,
+    crashFX: { flames: [], smoke: [], embers: [] },
+    scytheFX: { slashes: [], blitzes: [] },
+    pharaoh: null,
+    slowPhase: { activeUntil: 0, cdUntil: 0, aura: null },
+    blitz: { cdUntil: 0 },
+    trapCycleIdx: 0,
+    stats: {
+      solidColliders: 0,
+      craterCenterY: 0,
+      craterRimY: 0,
+      craterDipM: 0,
+      trapsResized: 0,
+      gunsUpgraded: 0,
+      wrapsApplied: 0,
+      slowPhases: 0,
+      pinkBlitzes: 0
+    }
+  };
+
+  const W = () => SD.World;
+  const M = () => SD.Match;
+  const toast = m => { try { Bus.emit('toast', m); } catch (e) {} };
+  const sfx = n => { try { (SD.Audio || Audio).play(n); } catch (e) {} };
+
+  /* ==================== SHARED GEOMETRY / MATERIAL CACHES (ZERO ALLOCATION SPIKES) ==================== */
+  const _matCache = {};
+  function stdMat(hex, opt) {
+    opt = opt || {};
+    const k = 's|' + hex + '|' + (opt.m ?? 0.35) + '|' + (opt.r ?? 0.52) + '|' + (opt.em || '') + '|' + (opt.ei || 0) + '|' + (opt.op ?? 1) + '|' + (opt.ds ? 1 : 0);
+    if (_matCache[k]) return _matCache[k];
+    const m = new THREE.MeshStandardMaterial({
+      color: hex,
+      metalness: opt.m ?? 0.35,
+      roughness: opt.r ?? 0.52,
+      emissive: opt.em ? new THREE.Color(opt.em) : new THREE.Color(0x000000),
+      emissiveIntensity: opt.ei || (opt.em ? 0.65 : 0),
+      transparent: (opt.op != null && opt.op < 1),
+      opacity: opt.op ?? 1,
+      side: opt.ds ? THREE.DoubleSide : THREE.FrontSide
+    });
+    return (_matCache[k] = m);
+  }
+  function lamMat(hex, opt) {
+    opt = opt || {};
+    const k = 'l|' + hex + '|' + (opt.em || '') + '|' + (opt.op ?? 1) + '|' + (opt.ds ? 1 : 0);
+    if (_matCache[k]) return _matCache[k];
+    const m = new THREE.MeshLambertMaterial({
+      color: hex,
+      emissive: opt.em ? new THREE.Color(opt.em) : new THREE.Color(0x000000),
+      transparent: (opt.op != null && opt.op < 1),
+      opacity: opt.op ?? 1,
+      side: opt.ds ? THREE.DoubleSide : THREE.FrontSide
+    });
+    return (_matCache[k] = m);
+  }
+  function basMat(hex, opt) {
+    opt = opt || {};
+    const k = 'b|' + hex + '|' + (opt.op ?? 1) + '|' + (opt.ds ? 1 : 0);
+    if (_matCache[k]) return _matCache[k];
+    const m = new THREE.MeshBasicMaterial({
+      color: hex,
+      transparent: (opt.op != null && opt.op < 1),
+      opacity: opt.op ?? 1,
+      depthWrite: opt.dw !== false,
+      side: opt.ds ? THREE.DoubleSide : THREE.FrontSide
+    });
+    return (_matCache[k] = m);
+  }
+  const _geoCache = {};
+  function gBox(w, h, d) { const k = 'b' + w + ',' + h + ',' + d; return _geoCache[k] || (_geoCache[k] = new THREE.BoxGeometry(w, h, d)); }
+  function gCyl(rt, rb, h, s) { const k = 'c' + rt + ',' + rb + ',' + h + ',' + s; return _geoCache[k] || (_geoCache[k] = new THREE.CylinderGeometry(rt, rb, h, s || 10)); }
+  function gCone(r, h, s) { const k = 'k' + r + ',' + h + ',' + s; return _geoCache[k] || (_geoCache[k] = new THREE.ConeGeometry(r, h, s || 8)); }
+  function gSph(r, ws, hs) { const k = 'p' + r + ',' + ws + ',' + hs; return _geoCache[k] || (_geoCache[k] = new THREE.SphereGeometry(r, ws || 10, hs || 8)); }
+  function gTor(r, t, rs, ts) { const k = 't' + r + ',' + t + ',' + rs + ',' + ts; return _geoCache[k] || (_geoCache[k] = new THREE.TorusGeometry(r, t, rs || 8, ts || 16)); }
+
+  function freezeStatic(root) {
+    root.traverse(o => {
+      if (o.isMesh || o.isInstancedMesh || o.isGroup) {
+        o.updateMatrix();
+        o.matrixAutoUpdate = false;
+      }
+    });
+  }
+
+  function clearV12Colliders() {
+    const world = W();
+    if (world && world.removeCol) {
+      for (const c of V12.colliders) { try { world.removeCol(c); } catch (e) {} }
+    }
+    V12.colliders.length = 0;
+    V12.stats.solidColliders = 0;
+  }
+
+  function addSolidBox(cx, cy, cz, w, h, d, mat) {
+    const world = W(); if (!world || !world.addCol) return null;
+    const c = world.addCol({
+      t: 'box',
+      x0: cx - w * 0.5, x1: cx + w * 0.5,
+      y0: cy - h * 0.5, y1: cy + h * 0.5,
+      z0: cz - d * 0.5, z1: cz + d * 0.5,
+      mat: mat || 'stone',
+      _v2112: 1
+    });
+    V12.colliders.push(c);
+    V12.stats.solidColliders++;
+    return c;
+  }
+  function addSolidCyl(x, z, r, y0, y1, mat) {
+    const world = W(); if (!world || !world.addCol) return null;
+    const c = world.addCol({ t: 'cyl', x, z, r, y0, y1, mat: mat || 'stone', _v2112: 1 });
+    V12.colliders.push(c);
+    V12.stats.solidColliders++;
+    return c;
+  }
+
+  /* ==================== 1. REGISTER MYTHIC PHARAOH'S SCYTHE (NO THUNDER / NO LIGHTNING!) ==================== */
+  function registerPharaohScythe() {
+    const WEAP = SD.WEAPONS || (SD.WEAPONS = {});
+    if (!WEAP.pharaoh_scythe) {
+      WEAP.pharaoh_scythe = {
+        name: "Pharaoh's Scythe",
+        cls: 'melee',
+        ammo: null,
+        infAmmo: 1,
+        dmg: [75, 75, 75, 75, 75],
+        rps: 2.3,
+        mag: 0,
+        reload: 0,
+        range: 4.5,
+        spread: 0,
+        ads: 0,
+        head: 1.4,
+        mythic: 1,
+        s3: 1,
+        noGlb: 1,
+        pharaohScythe: 1,
+        icon: '🌙'
+      };
+    }
+    if (Array.isArray(SD.S3_MYTHICS) && !SD.S3_MYTHICS.includes('pharaoh_scythe')) {
+      SD.S3_MYTHICS.push('pharaoh_scythe');
+    }
+  }
+  registerPharaohScythe();
+  setTimeout(registerPharaohScythe, 300);
+
+  /* ==================== 2. BUILD CRASHED METALLIC SPACESHIP + ENTERABLE PYRAMID PALACE + SOLID POI COLLIDERS ==================== */
+  function makeSignMat(text, bg, fg) {
+    const k = 'sign|' + text + bg + fg;
+    if (_matCache[k]) return _matCache[k];
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+    const g = c.getContext('2d');
+    g.fillStyle = bg || '#1f2b3a'; g.fillRect(0, 0, 256, 64);
+    g.strokeStyle = fg || '#ffd23f'; g.lineWidth = 4; g.strokeRect(4, 4, 248, 56);
+    g.fillStyle = fg || '#ffffff'; g.font = '900 26px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, 128, 34);
+    const tex = new THREE.CanvasTexture(c);
+    return (_matCache[k] = new THREE.MeshBasicMaterial({ map: tex }));
+  }
+
+  function buildV12WorldStructures() {
+    const world = W(); if (!world || !SD.scene) return;
+    if (V12.group && V12.group.parent) V12.group.parent.remove(V12.group);
+    clearV12Colliders();
+    V12.crashFX.flames.length = 0;
+    V12.crashFX.smoke.length = 0;
+    V12.crashFX.embers.length = 0;
+
+    const root = new THREE.Group();
+    root.name = 'FFV2112World';
+    V12.group = root;
+    const H = (x, z) => { try { return world.height(x, z); } catch (e) { return 4; } };
+
+    /* ---- A. ALIEN CRASH SITE (560, 240): SUNKEN METALLIC SPACESHIP + CRATER BOULDERS + POOLED FIRE/SMOKE ---- */
+    const cx = 560, cz = 240;
+    const cy = H(cx, cz);
+    const rimY = H(cx + 44, cz);
+    V12.stats.craterCenterY = +cy.toFixed(2);
+    V12.stats.craterRimY = +rimY.toFixed(2);
+    V12.stats.craterDipM = +(rimY - cy).toFixed(2);
+
+    const crashG = new THREE.Group(); crashG.name = 'V12SunkenSpaceship';
+    const hullMain = stdMat('#72829c', { m: 0.72, r: 0.34 });
+    const hullTrim = stdMat('#9eb0ca', { m: 0.78, r: 0.28 });
+    const hullDark = stdMat('#3c4657', { m: 0.60, r: 0.45 });
+    const canopyMat = stdMat('#4cf5c8', { m: 0.2, r: 0.15, em: '#2de3b5', ei: 0.75, op: 0.84 });
+    const ventGlow = basMat('#54ffd0');
+    const coreGlow = basMat('#ff7a2e');
+    const rockMat = lamMat('#5c524a');
+    const charMat = lamMat('#3b332d');
+
+    // Sunken, tilted detailed metallic Alien Spaceship embedded right inside the carved crater bowl
+    const ship = new THREE.Group();
+    ship.position.set(cx, cy + 0.55, cz);
+    ship.rotation.set(0.28, 0.42, -0.22);
+
+    // Lower armored hull & main beveled saucer disc
+    const lowerHull = new THREE.Mesh(gCyl(21, 14, 3.6, 20), hullDark);
+    lowerHull.position.y = -0.6; ship.add(lowerHull);
+    const mainDisc = new THREE.Mesh(gCyl(20, 24.5, 4.2, 22), hullMain);
+    mainDisc.position.y = 2.0; ship.add(mainDisc);
+    const upperDeck = new THREE.Mesh(gCyl(13.5, 19.5, 2.4, 20), hullTrim);
+    upperDeck.position.y = 4.9; ship.add(upperDeck);
+    // Concentric armor rib ring
+    const ribRing = new THREE.Mesh(gTor(19.2, 0.65, 8, 24), hullTrim);
+    ribRing.rotation.x = Math.PI / 2; ribRing.position.y = 3.6; ship.add(ribRing);
+    // Cracked glowing cockpit canopy + interior frame
+    const canopyFrame = new THREE.Mesh(gCyl(8.8, 9.6, 1.1, 16), hullDark);
+    canopyFrame.position.y = 6.2; ship.add(canopyFrame);
+    const canopy = new THREE.Mesh(gSph(8.2, 16, 10), canopyMat);
+    canopy.scale.set(1, 0.58, 1); canopy.position.y = 6.5; ship.add(canopy);
+    // 8 glowing alien energy vents + armor ribs around perimeter
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const vx = Math.cos(a) * 21.6, vz = Math.sin(a) * 21.6;
+      const vent = new THREE.Mesh(gBox(2.8, 1.1, 1.3), ventGlow);
+      vent.position.set(vx, 2.1, vz); vent.rotation.y = -a; ship.add(vent);
+      const strut = new THREE.Mesh(gBox(4.8, 0.8, 1.4), hullDark);
+      strut.position.set(Math.cos(a) * 16.5, 4.2, Math.sin(a) * 16.5); strut.rotation.y = -a; ship.add(strut);
+    }
+    // Exposed glowing damaged engine breach on one side of the hull
+    const breach = new THREE.Mesh(gBox(6.5, 2.4, 2.2), coreGlow);
+    breach.position.set(14.5, 2.6, 11.2); breach.rotation.y = -0.6; ship.add(breach);
+    crashG.add(ship);
+
+    // Solid colliders for the sunken saucer hull & dome (steerable/climbable rim, NEVER walk-through!)
+    addSolidCyl(cx, cz, 22.0, cy - 3.0, cy + 7.2, 'metal');
+    addSolidCyl(cx - 1.0, cz + 0.5, 14.0, cy + 4.0, cy + 9.2, 'metal');
+    addSolidCyl(cx - 1.5, cz + 0.8, 8.0, cy + 6.5, cy + 12.2, 'metal');
+
+    // Jagged charred rocky boulders embedded around the raised crater rim (solid colliders!)
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + (i % 3) * 0.14;
+      const rr = 38 + (i % 3) * 4.2;
+      const bx = cx + Math.cos(a) * rr, bz = cz + Math.sin(a) * rr, by = H(bx, bz);
+      const sc = 2.0 + (i % 4) * 0.65;
+      const rock = new THREE.Mesh(gCone(sc, sc * 1.15, 6), i % 2 ? rockMat : charMat);
+      rock.position.set(bx, by + sc * 0.35, bz);
+      rock.rotation.set((i % 3) * 0.18, a, ((i + 1) % 3) * 0.16);
+      crashG.add(rock);
+      addSolidCyl(bx, bz, sc * 0.75, by - 1, by + sc * 0.95, 'stone');
+    }
+
+    // Secondary debris impact crater (516, 278): broken hull shard sunk into the small crater
+    const d2x = 516, d2z = 278, d2y = H(d2x, d2z);
+    const shard = new THREE.Mesh(gBox(8.5, 1.8, 5.2), hullMain);
+    shard.position.set(d2x, d2y + 0.7, d2z); shard.rotation.set(0.32, 0.7, -0.25); crashG.add(shard);
+    const shardGlow = new THREE.Mesh(gBox(3.4, 0.9, 1.6), ventGlow);
+    shardGlow.position.set(d2x + 1.2, d2y + 1.2, d2z + 0.8); shardGlow.rotation.set(0.32, 0.7, -0.25); crashG.add(shardGlow);
+    addSolidBox(d2x, d2y + 0.8, d2z, 7.6, 2.2, 4.8, 'metal');
+
+    freezeStatic(crashG);
+    root.add(crashG);
+
+    // Pooled Animated Crash Effects (10 multi-layered flickering fires, 12 rising smoke plumes, 14 glowing embers)
+    const fxG = new THREE.Group(); fxG.name = 'V12CrashFX';
+    const flameOuterMat = basMat('#ff5e14', { op: 0.88, dw: false });
+    const flameInnerMat = basMat('#ffe047', { op: 0.92, dw: false });
+    const smokeMat = lamMat('#4a4644', { op: 0.56 });
+    const emberMat = basMat('#ffae33');
+    const fireSpots = [
+      [cx + 14, cz + 11, 2.6], [cx - 15, cz + 8, 2.2], [cx + 6, cz - 17, 2.4],
+      [cx - 10, cz - 14, 1.9], [cx + 19, cz - 4, 2.0], [cx - 4, cz + 18, 2.1],
+      [cx + 2, cz + 4, 2.5], [cx - 18, cz - 2, 1.8], [d2x + 1.5, d2z + 1.0, 1.9], [d2x - 2.0, d2z - 1.5, 1.5]
+    ];
+    fireSpots.forEach(([fx, fz, sc], i) => {
+      const fy = Math.max(H(fx, fz), cy + 0.6) + (i < 7 ? 1.5 : 0.4);
+      const fg = new THREE.Group(); fg.position.set(fx, fy, fz);
+      const outer = new THREE.Mesh(gCone(0.85 * sc, 2.6 * sc, 7), flameOuterMat);
+      outer.position.y = 1.2 * sc; fg.add(outer);
+      const inner = new THREE.Mesh(gCone(0.45 * sc, 1.7 * sc, 6), flameInnerMat);
+      inner.position.y = 0.85 * sc; fg.add(inner);
+      fxG.add(fg);
+      V12.crashFX.flames.push({ g: fg, outer, inner, phase: i * 1.37, sc });
+    });
+    for (let i = 0; i < 12; i++) {
+      const sp = fireSpots[i % fireSpots.length];
+      const sm = new THREE.Mesh(gSph(1.35, 7, 6), smokeMat);
+      const baseY = Math.max(H(sp[0], sp[1]), cy + 1.0) + 2.4;
+      sm.position.set(sp[0], baseY + (i % 5) * 2.6, sp[1]);
+      fxG.add(sm);
+      V12.crashFX.smoke.push({ m: sm, bx: sp[0], by: baseY, bz: sp[1], t: (i / 12) * 4.5, dur: 4.2 + (i % 3) * 0.7 });
+    }
+    for (let i = 0; i < 14; i++) {
+      const sp = fireSpots[i % fireSpots.length];
+      const em = new THREE.Mesh(gBox(0.24, 0.24, 0.24), emberMat);
+      const baseY = Math.max(H(sp[0], sp[1]), cy + 1.0) + 1.8;
+      em.position.set(sp[0], baseY, sp[1]);
+      fxG.add(em);
+      V12.crashFX.embers.push({ m: em, bx: sp[0], by: baseY, bz: sp[1], t: (i / 14) * 2.6, dur: 2.2 + (i % 4) * 0.35, ang: i * 1.1 });
+    }
+    root.add(fxG);
+
+    /* ---- B. ENTERABLE PYRAMID PALACE (60, -120) — SOLID EXTERIOR + WALKABLE THRONE ROOM INTERIOR ---- */
+    const tx = 60, tz = -120, ty = H(tx, tz);
+    const palG = new THREE.Group(); palG.name = 'V12PyramidPalace';
+    const sandStone = lamMat('#d4ba84');
+    const sandDark = lamMat('#b3955c');
+    const goldMat = stdMat('#ecc046', { m: 0.78, r: 0.28 });
+    const obsMat = stdMat('#28252e', { m: 0.45, r: 0.42 });
+    const floorMat = lamMat('#c7ab72');
+    const torchGlow = basMat('#ffbe42');
+
+    // Solid palace floor (28x28)
+    const palFloor = new THREE.Mesh(gBox(30.0, 4.4, 30.0), floorMat);
+    palFloor.position.set(tx, ty - 1.85, tz); palG.add(palFloor);
+    addSolidBox(tx, ty - 1.85, tz, 30.0, 4.4, 30.0, 'stone');
+    // Royal crimson-gold carpet runner from south entrance straight to throne dais
+    const carpet = new THREE.Mesh(gBox(4.2, 0.08, 20), lamMat('#8f2436'));
+    carpet.position.set(tx, ty + 0.34, tz + 2.0); palG.add(carpet);
+
+    // 4 Exterior Walls of the main chamber (height 8.4m, thickness 1.6m) with a 6.4m-wide OPEN SOUTH ENTRANCE DOORWAY!
+    const wallH = 8.4, wallT = 1.6, halfW = 14.0;
+    // North back wall (solid)
+    const wNorth = new THREE.Mesh(gBox(29.6, wallH, wallT), sandStone);
+    wNorth.position.set(tx, ty + wallH * 0.5, tz - halfW); palG.add(wNorth);
+    addSolidBox(tx, ty + wallH * 0.5, tz - halfW, 29.6, wallH, wallT, 'stone');
+    // West wall (solid)
+    const wWest = new THREE.Mesh(gBox(wallT, wallH, 29.6), sandStone);
+    wWest.position.set(tx - halfW, ty + wallH * 0.5, tz); palG.add(wWest);
+    addSolidBox(tx - halfW, ty + wallH * 0.5, tz, wallT, wallH, 29.6, 'stone');
+    // East wall (solid)
+    const wEast = new THREE.Mesh(gBox(wallT, wallH, 29.6), sandStone);
+    wEast.position.set(tx + halfW, ty + wallH * 0.5, tz); palG.add(wEast);
+    addSolidBox(tx + halfW, ty + wallH * 0.5, tz, wallT, wallH, 29.6, 'stone');
+    // South wall split into Left + Right + Grand Doorway Lintel above (open doorway: x in [tx-3.2, tx+3.2], y in [ty, ty+5.4]!)
+    const sSegW = 11.4;
+    const wSouthL = new THREE.Mesh(gBox(sSegW, wallH, wallT), sandStone);
+    wSouthL.position.set(tx - 9.1, ty + wallH * 0.5, tz + halfW); palG.add(wSouthL);
+    addSolidBox(tx - 9.1, ty + wallH * 0.5, tz + halfW, sSegW, wallH, wallT, 'stone');
+    const wSouthR = new THREE.Mesh(gBox(sSegW, wallH, wallT), sandStone);
+    wSouthR.position.set(tx + 9.1, ty + wallH * 0.5, tz + halfW); palG.add(wSouthR);
+    addSolidBox(tx + 9.1, ty + wallH * 0.5, tz + halfW, sSegW, wallH, wallT, 'stone');
+    const wLintel = new THREE.Mesh(gBox(7.2, 3.0, wallT + 0.3), goldMat);
+    wLintel.position.set(tx, ty + 6.9, tz + halfW); palG.add(wLintel);
+    addSolidBox(tx, ty + 6.9, tz + halfW, 7.2, 3.0, wallT + 0.3, 'stone');
+    // Grand Entrance Archway Sign & Twin Golden Obelisks flanking the South entrance
+    const palSign = new THREE.Mesh(gBox(9.2, 2.0, 0.35), makeSignMat('PYRAMID PALACE', '#2a1f10', '#ffd23f'));
+    palSign.position.set(tx, ty + 7.1, tz + halfW + 1.05); palG.add(palSign);
+    [-4.4, 4.4].forEach(ox => {
+      const ob = new THREE.Mesh(gBox(1.5, 7.6, 1.5), goldMat);
+      ob.position.set(tx + ox, ty + 3.8, tz + halfW + 1.6); palG.add(ob);
+      const tip = new THREE.Mesh(gCone(1.1, 1.8, 4), goldMat);
+      tip.position.set(tx + ox, ty + 8.5, tz + halfW + 1.6); tip.rotation.y = Math.PI / 4; palG.add(tip);
+      addSolidBox(tx + ox, ty + 3.8, tz + halfW + 1.6, 1.5, 7.6, 1.5, 'stone');
+    });
+
+    // Stepped Upper Pyramid Roof & Golden Capstone (sits cleanly above the 8.4m interior throne room!)
+    const upperTiers = [
+      [28.0, 2.6, 8.4],
+      [21.6, 3.0, 11.0],
+      [14.8, 3.0, 14.0],
+      [7.6, 3.0, 17.0]
+    ];
+    upperTiers.forEach(([sz, th, yBase], idx) => {
+      const tier = new THREE.Mesh(gBox(sz, th, sz), idx === 3 ? goldMat : (idx % 2 ? sandDark : sandStone));
+      tier.position.set(tx, ty + yBase + th * 0.5, tz); palG.add(tier);
+      addSolidBox(tx, ty + yBase + th * 0.5, tz, sz, th, sz, 'stone');
+    });
+    const cap = new THREE.Mesh(gCone(5.4, 4.2, 4), goldMat);
+    cap.position.set(tx, ty + 22.1, tz); cap.rotation.y = Math.PI / 4; palG.add(cap);
+
+    // Interior Throne Room: 6 Carved Columns + 4 Glowing Wall Braziers + Raised Golden Throne Dais
+    [[-7.8, -6], [7.8, -6], [-7.8, 2], [7.8, 2], [-7.8, 9.5], [7.8, 9.5]].forEach(([ox, oz]) => {
+      const col = new THREE.Mesh(gCyl(0.85, 1.0, 8.2, 10), sandDark);
+      col.position.set(tx + ox, ty + 4.2, tz + oz); palG.add(col);
+      const capB = new THREE.Mesh(gBox(2.4, 0.7, 2.4), goldMat);
+      capB.position.set(tx + ox, ty + 8.0, tz + oz); palG.add(capB);
+      addSolidCyl(tx + ox, tz + oz, 0.98, ty, ty + 8.4, 'stone');
+    });
+    [[-12.4, -7], [12.4, -7], [-12.4, 6], [12.4, 6]].forEach(([ox, oz]) => {
+      const stand = new THREE.Mesh(gCyl(0.45, 0.6, 2.0, 8), obsMat);
+      stand.position.set(tx + ox, ty + 1.2, tz + oz); palG.add(stand);
+      const fire = new THREE.Mesh(gCone(0.42, 0.95, 6), torchGlow);
+      fire.position.set(tx + ox, ty + 2.65, tz + oz); palG.add(fire);
+      addSolidCyl(tx + ox, tz + oz, 0.6, ty, ty + 2.2, 'stone');
+    });
+    // Raised Golden Throne Dais & Pharaoh Throne at North End (tz - 10)
+    const dais1 = new THREE.Mesh(gBox(9.2, 0.8, 5.4), sandDark);
+    dais1.position.set(tx, ty + 0.6, tz - 10.2); palG.add(dais1);
+    addSolidBox(tx, ty + 0.6, tz - 10.2, 9.2, 0.8, 5.4, 'stone');
+    const throneBase = new THREE.Mesh(gBox(3.0, 1.5, 2.2), goldMat);
+    throneBase.position.set(tx, ty + 1.75, tz - 11.2); palG.add(throneBase);
+    const throneBack = new THREE.Mesh(gBox(3.0, 4.2, 0.55), goldMat);
+    throneBack.position.set(tx, ty + 3.4, tz - 12.1); palG.add(throneBack);
+    addSolidBox(tx, ty + 2.6, tz - 11.4, 3.1, 4.2, 2.3, 'stone');
+
+    // Outer Temple Colonnade Pillars (8 pillars with solid colliders!)
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      if (Math.abs(Math.sin(a) - 1) < 0.15) continue; // Keep South entrance path wide open!
+      const px = tx + Math.cos(a) * 26, pz = tz + Math.sin(a) * 26, py = H(px, pz);
+      const pil = new THREE.Mesh(gCyl(1.1, 1.3, 12, 8), sandStone);
+      pil.position.set(px, py + 6, pz); palG.add(pil);
+      addSolidCyl(px, pz, 1.35, py - 1, py + 12, 'stone');
+    }
+
+    freezeStatic(palG);
+    root.add(palG);
+
+    /* ---- C. SOLID COLLIDERS + REAL BUILDING WALLS FOR ALL OTHER SEASON 3 POIs ---- */
+    // 1. Alien Crash Site Factory smokestacks, storage tanks, signs & Gov Base tents/radar (matching 70b_s3_world.js coords)
+    [[-56, -42], [-80, -42], [58, -40], [-54, 48]].forEach(([ox, oz]) => {
+      const fy = H(cx + ox, cz + oz);
+      addSolidCyl(cx + ox, cz + oz, 1.85, fy - 1, fy + 16, 'metal');
+      addSolidCyl(cx + ox + 5, cz + oz + 3, 3.3, fy - 1, fy + 7.2, 'metal');
+    });
+    [[42, 26], [-38, 34], [28, -36]].forEach(([ox, oz]) => {
+      const gy = H(cx + ox, cz + oz);
+      addSolidBox(cx + ox, gy + 2.5, cz + oz, 9.0, 5.2, 9.0, 'wood');
+    });
+    addSolidCyl(cx + 38, cz - 18, 1.25, H(cx + 38, cz - 18) - 1, H(cx + 38, cz - 18) + 12, 'metal');
+    addSolidBox(cx + 32, H(cx + 32, cz + 26) + 3.0, cz + 26, 12.2, 6.0, 1.2, 'metal');
+    addSolidBox(cx - 68, H(cx - 68, cz - 52) + 6.0, cz - 42, 16.2, 12.0, 1.2, 'metal');
+
+    // 2. Sunshore Boardwalk (180, 680): Turn the 5 named huts into REAL SOLID HUTS + solid sandcastles!
+    const bx = 180, bz = 680;
+    const hutG = new THREE.Group(); hutG.name = 'V12BoardwalkHuts';
+    const hutWall = lamMat('#e6c89c');
+    const hutRoof = lamMat('#d96846');
+    const hutWood = lamMat('#7a5330');
+    for (let i = 0; i < 5; i++) {
+      const hx = bx + (i - 2) * 32, hz = bz - 22 + ((i - 2) % 2) * 10, hy = H(hx, hz);
+      // Solid hut deck + 3 walls (open front counter) + sloped roof
+      const deck = new THREE.Mesh(gBox(10.4, 0.6, 8.4), hutWood);
+      deck.position.set(hx, hy + 0.3, hz); hutG.add(deck);
+      addSolidBox(hx, hy + 0.3, hz, 10.4, 0.6, 8.4, 'wood');
+      const backW = new THREE.Mesh(gBox(10.0, 4.4, 0.5), hutWall);
+      backW.position.set(hx, hy + 2.6, hz - 3.8); hutG.add(backW);
+      addSolidBox(hx, hy + 2.6, hz - 3.8, 10.0, 4.4, 0.6, 'wood');
+      const leftW = new THREE.Mesh(gBox(0.5, 4.4, 8.0), hutWall);
+      leftW.position.set(hx - 4.8, hy + 2.6, hz); hutG.add(leftW);
+      addSolidBox(hx - 4.8, hy + 2.6, hz, 0.6, 4.4, 8.0, 'wood');
+      const rightW = new THREE.Mesh(gBox(0.5, 4.4, 8.0), hutWall);
+      rightW.position.set(hx + 4.8, hy + 2.6, hz); hutG.add(rightW);
+      addSolidBox(hx + 4.8, hy + 2.6, hz, 0.6, 4.4, 8.0, 'wood');
+      const counter = new THREE.Mesh(gBox(9.2, 1.2, 0.8), hutWood);
+      counter.position.set(hx, hy + 1.1, hz + 3.4); hutG.add(counter);
+      addSolidBox(hx, hy + 1.1, hz + 3.4, 9.2, 1.2, 0.9, 'wood');
+      const roof = new THREE.Mesh(gBox(11.4, 0.7, 9.6), hutRoof);
+      roof.position.set(hx, hy + 5.0, hz); hutG.add(roof);
+      addSolidBox(hx, hy + 5.0, hz, 11.4, 0.7, 9.6, 'wood');
+    }
+    [[-34, 62], [12, 74], [54, 58], [-68, 48], [82, 42]].forEach(([ox, oz]) => {
+      const sy = H(bx + ox, bz + oz);
+      addSolidBox(bx + ox, sy + 1.1, bz + oz, 2.7, 2.2, 2.7, 'stone');
+    });
+
+    // 3. Harkum Heights (-160, 540): Solid Modern White Mansions (walls + columns + upper floor + pool decks!)
+    const hx0 = -160, hz0 = 540;
+    const hWhite = lamMat('#f2f5fa');
+    const hTrim = lamMat('#354458');
+    [[-42, -28], [42, -26], [-36, 34], [38, 32]].forEach(([ox, oz]) => {
+      const mx = hx0 + ox, mz = hz0 + oz, my = H(mx, mz);
+      // Solid modern white villa body (14x8.6x12) with open glass front doorway & solid roof/balcony
+      const mBack = new THREE.Mesh(gBox(14.8, 8.6, 0.7), hWhite);
+      mBack.position.set(mx, my + 4.3, mz - 6.2); hutG.add(mBack);
+      addSolidBox(mx, my + 4.3, mz - 6.2, 14.8, 8.6, 0.8, 'stone');
+      const mLeft = new THREE.Mesh(gBox(0.7, 8.6, 12.8), hWhite);
+      mLeft.position.set(mx - 7.1, my + 4.3, mz); hutG.add(mLeft);
+      addSolidBox(mx - 7.1, my + 4.3, mz, 0.8, 8.6, 12.8, 'stone');
+      const mRight = new THREE.Mesh(gBox(0.7, 8.6, 12.8), hWhite);
+      mRight.position.set(mx + 7.1, my + 4.3, mz); hutG.add(mRight);
+      addSolidBox(mx + 7.1, my + 4.3, mz, 0.8, 8.6, 12.8, 'stone');
+      const mMidFloor = new THREE.Mesh(gBox(14.6, 0.5, 12.6), hTrim);
+      mMidFloor.position.set(mx, my + 4.4, mz); hutG.add(mMidFloor);
+      addSolidBox(mx, my + 4.4, mz, 14.6, 0.5, 12.6, 'stone');
+      // Solid upper overhang & pool deck colliders (matching 70b)
+      addSolidBox(mx, my + 9.2, mz, 16.0, 1.0, 14.0, 'stone');
+      addSolidBox(mx, my + 0.08, mz + 12, 12.5, 0.4, 8.2, 'stone');
+    });
+    addSolidBox(hx0, H(hx0, hz0 + 68) + 2.5, hz0 + 68, 14.2, 5.0, 1.0, 'stone');
+    freezeStatic(hutG);
+    root.add(hutG);
+
+    // 4. Shadowy Forest (660, -420): Solid cylinder colliders for all 65 dark-canopy tree trunks!
+    const fx = 660, fz = -420, sfCount = 65;
+    for (let i = 0; i < sfCount; i++) {
+      const a = i * 2.39996, rr = 14 + Math.sqrt(i / sfCount) * 125;
+      const ux = fx + Math.cos(a) * rr, uz = fz + Math.sin(a) * rr, uy = H(ux, uz);
+      const sc = 0.9 + (i % 5) * 0.16;
+      addSolidCyl(ux, uz, 0.72 * sc, uy - 1, uy + 11 * sc, 'wood');
+    }
+
+    // 5. Cody's Cabin (-840, 560) & Flux Relay Spire (340, -560)
+    const kx = -840, kz = 560, ky = H(kx, kz);
+    addSolidCyl(kx + 11, kz + 8, 1.4, H(kx + 11, kz + 8) - 1, H(kx + 11, kz + 8) + 9.5, 'wood');
+    addSolidBox(kx, ky + 3.6, kz + 9.5, 10.2, 7.2, 1.0, 'wood');
+    const rlx = 340, rlz = -560, rly = H(rlx, rlz);
+    addSolidCyl(rlx, rlz, 3.8, rly - 1, rly + 19.5, 'metal');
+
+    SD.scene.add(root);
+    spawnPharaohBoss();
+  }
+
+  /* ==================== 3. PHARAOH BOSS + PHARAOH'S SCYTHE POWERS (SLOW PHASE + PINK BLITZ, NO THUNDER!) ==================== */
+  function buildPharaohBossMesh() {
+    const g = new THREE.Group(); g.name = 'V12Boss_Pharaoh';
+    const obs = stdMat('#1f1d26', { m: 0.55, r: 0.4 });
+    const gold = stdMat('#f0c243', { m: 0.82, r: 0.25 });
+    const royal = lamMat('#234c8f');
+    const eyeGlow = basMat('#ffca3a');
+    // Legs & armored obsidian/gold torso
+    const legs = new THREE.Mesh(gBox(0.85, 1.05, 0.5), obs); legs.position.y = 0.52; g.add(legs);
+    const skirt = new THREE.Mesh(gBox(0.95, 0.42, 0.58), gold); skirt.position.y = 0.92; g.add(skirt);
+    const torso = new THREE.Mesh(gBox(1.15, 1.25, 0.62), obs); torso.position.y = 1.65; g.add(torso);
+    const collar = new THREE.Mesh(gCyl(0.72, 0.85, 0.28, 10), gold); collar.position.y = 2.18; g.add(collar);
+    // Head + Golden Striped Nemes Headdress & Crown
+    const head = new THREE.Mesh(gBox(0.62, 0.66, 0.62), stdMat('#c89c68', { m: 0.1, r: 0.65 })); head.position.y = 2.65; g.add(head);
+    const nemesTop = new THREE.Mesh(gBox(0.92, 0.32, 0.84), gold); nemesTop.position.set(0, 2.95, -0.04); g.add(nemesTop);
+    const nemesStripe = new THREE.Mesh(gBox(0.95, 0.12, 0.86), royal); nemesStripe.position.set(0, 2.86, -0.04); g.add(nemesStripe);
+    [-0.44, 0.44].forEach(sx => {
+      const flap = new THREE.Mesh(gBox(0.24, 0.82, 0.52), gold);
+      flap.position.set(sx, 2.48, -0.06); g.add(flap);
+    });
+    const crown = new THREE.Mesh(gCone(0.24, 0.52, 6), gold); crown.position.set(0, 3.35, 0.08); g.add(crown);
+    [-0.14, 0.14].forEach(ex => {
+      const eye = new THREE.Mesh(gBox(0.11, 0.07, 0.06), eyeGlow);
+      eye.position.set(ex, 2.68, 0.32); g.add(eye);
+    });
+    // Arms + Held Mythic Pharaoh's Scythe
+    const armL = new THREE.Mesh(gBox(0.28, 0.95, 0.30), obs); armL.position.set(-0.74, 1.65, 0.12); g.add(armL);
+    const armR = new THREE.Mesh(gBox(0.28, 0.95, 0.30), obs); armR.position.set(0.74, 1.65, 0.25); armR.rotation.x = -0.5; g.add(armR);
+    const scythe = buildPharaohScytheModel();
+    scythe.scale.setScalar(1.35);
+    scythe.position.set(0.82, 1.55, 0.65);
+    scythe.rotation.set(-0.35, 0.2, 0.15);
+    g.add(scythe);
+    return g;
+  }
+
+  function spawnPharaohBoss() {
+    const world = W(); if (!world || !SD.scene) return;
+    if (V12.pharaoh && V12.pharaoh.mesh && V12.pharaoh.mesh.parent) {
+      V12.pharaoh.mesh.parent.remove(V12.pharaoh.mesh);
+    }
+    const px = 60, pz = -127, py = world.height(60, -120) + 0.32;
+    const mesh = buildPharaohBossMesh();
+    mesh.position.set(px, py, pz);
+    SD.scene.add(mesh);
+    const bossObj = {
+      id: 'pharaoh_boss',
+      name: 'PHARAOH BOSS (PYRAMID PALACE)',
+      x: px, y: py, z: pz,
+      hp: 680, maxHp: 680,
+      alive: true,
+      mesh,
+      drops: ['pharaoh_scythe'],
+      badge: 'pharaoh_boss',
+      atkCd: 0
+    };
+    V12.pharaoh = bossObj;
+    // Register with S3World.bosses so existing boss damage/health-bar/drop system works seamlessly!
+    if (SD.S3World && Array.isArray(SD.S3World.bosses)) {
+      const idx = SD.S3World.bosses.findIndex(b => b.id === 'pharaoh_boss');
+      if (idx >= 0) SD.S3World.bosses[idx] = bossObj;
+      else SD.S3World.bosses.push(bossObj);
+    }
+  }
+
+  function buildPharaohScytheModel() {
+    const g = new THREE.Group(); g.name = 'v2112_pharaoh_scythe';
+    const shaft = stdMat('#201d28', { m: 0.65, r: 0.32 });
+    const gold = stdMat('#f0c243', { m: 0.85, r: 0.22 });
+    const pinkBlade = stdMat('#ff4dc4', { m: 0.35, r: 0.18, em: '#ff38b8', ei: 0.95 });
+    const pinkEdge = basMat('#ff9be0');
+    // Long ornate obsidian shaft along +Z (grip at origin)
+    const pole = new THREE.Mesh(gCyl(0.024, 0.028, 1.48, 10), shaft);
+    pole.rotation.x = Math.PI / 2; pole.position.set(0, 0.04, 0.48); g.add(pole);
+    // Gold pommel & grip wraps
+    const pom = new THREE.Mesh(gCone(0.042, 0.14, 6), gold);
+    pom.rotation.x = -Math.PI / 2; pom.position.set(0, 0.04, -0.28); g.add(pom);
+    [0.0, 0.28, 0.92, 1.12].forEach(z => {
+      const ring = new THREE.Mesh(gCyl(0.036, 0.036, 0.06, 10), gold);
+      ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.04, z); g.add(ring);
+    });
+    // Ornate Pharaoh Scythe Head Collar
+    const collar = new THREE.Mesh(gBox(0.09, 0.14, 0.16), gold);
+    collar.position.set(0, 0.05, 1.18); g.add(collar);
+    // Sweeping Curved Crescent Energy Blade (magenta-pink & gold — ZERO thunder/lightning!)
+    const segs = [
+      [0.0, 0.10, 1.24, 0.026, 0.22, 0.14, -0.3],
+      [0.0, 0.26, 1.20, 0.024, 0.26, 0.12, -0.75],
+      [0.0, 0.40, 1.06, 0.022, 0.26, 0.10, -1.2],
+      [0.0, 0.46, 0.86, 0.018, 0.24, 0.08, -1.6],
+      [0.0, 0.42, 0.66, 0.014, 0.20, 0.06, -2.0]
+    ];
+    segs.forEach(([x, y, z, w, h, d, rx]) => {
+      const bl = new THREE.Mesh(gBox(w, h, d), pinkBlade);
+      bl.position.set(x, y, z); bl.rotation.x = rx; bl.userData.noWrap = true; g.add(bl);
+      const ed = new THREE.Mesh(gBox(w * 0.65, h * 0.9, d * 0.35), pinkEdge);
+      ed.position.set(x, y - 0.02, z - 0.04); ed.rotation.x = rx; ed.userData.noWrap = true; g.add(ed);
+    });
+    g.userData.v2112Scythe = true;
+    return g;
+  }
+
+  function hasScythe(p) {
+    return !!(p && p.cur && p.cur.kind === 'weapon' && p.cur.id === 'pharaoh_scythe');
+  }
+
+  /* Slow Phase Power (NO thunder/lightning!): slows nearby enemies + grants wielder x2 damage for 5s */
+  V12.triggerSlowPhase = function (p) {
+    p = p || (M() && M().player);
+    if (!p || !p.alive || !hasScythe(p)) return false;
+    const now = performance.now();
+    if (now < V12.slowPhase.cdUntil) {
+      toast('Slow Phase recharging...');
+      return false;
+    }
+    V12.slowPhase.activeUntil = now + 5000;
+    V12.slowPhase.cdUntil = now + 10000;
+    V12.stats.slowPhases++;
+    toast('⏳ SLOW PHASE! Enemies slowed + 2× Damage (5s)');
+    sfx('shield');
+    // Visual temporal ring expanding around player
+    if (SD.scene) {
+      const ring = new THREE.Mesh(gTor(1.6, 0.14, 8, 24), basMat('#d67bff', { op: 0.78, dw: false }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(p.pos.x, p.pos.y + 0.9, p.pos.z);
+      SD.scene.add(ring);
+      V12.scytheFX.slashes.push({ m: ring, t: 0, dur: 0.65, grow: 14.0 });
+    }
+    return true;
+  };
+
+  /* Pink Blitz Teleport Power: instant high-speed 16m pink energy blitz dash/teleport forward */
+  V12.triggerPinkBlitz = function (p) {
+    p = p || (M() && M().player);
+    if (!p || !p.alive || !hasScythe(p)) return false;
+    const now = performance.now();
+    if (now < V12.blitz.cdUntil) {
+      toast('Pink Blitz recharging...');
+      return false;
+    }
+    V12.blitz.cdUntil = now + 4000;
+    V12.stats.pinkBlitzes++;
+    const world = W();
+    const fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw);
+    const startPos = p.pos.clone();
+    let dist = 16.0;
+    if (world && world.raycast) {
+      const origin = startPos.clone(); origin.y += 1.2;
+      const dir = new THREE.Vector3(fx, 0, fz).normalize();
+      const hit = world.raycast(origin, dir, dist, {});
+      if (hit && hit.t != null) dist = Math.max(1.2, hit.t - 1.1);
+    }
+    const nx = startPos.x + fx * dist;
+    const nz = startPos.z + fz * dist;
+    const ny = world && world.groundAt ? world.groundAt(nx, nz, startPos.y + 2.0, 2.2).h : startPos.y;
+    p.pos.set(nx, ny, nz);
+    p.vel.set(fx * 6, 2.5, fz * 6);
+    toast('⚡ PINK BLITZ TELEPORT!');
+    sfx('launch');
+    // Pooled pink blitz streak VFX from start to end
+    if (SD.scene) {
+      const mid = startPos.clone().lerp(p.pos, 0.5); mid.y += 1.0;
+      const streak = new THREE.Mesh(gCyl(0.28, 0.48, Math.max(1.5, dist), 8), basMat('#ff4dc4', { op: 0.86, dw: false }));
+      streak.position.copy(mid);
+      streak.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(fx, 0, fz).normalize());
+      SD.scene.add(streak);
+      V12.scytheFX.blitzes.push({ m: streak, t: 0, dur: 0.42 });
+      const burst = new THREE.Mesh(gSph(1.25, 10, 8), basMat('#ff85db', { op: 0.72, dw: false }));
+      burst.position.set(nx, ny + 1.0, nz);
+      SD.scene.add(burst);
+      V12.scytheFX.slashes.push({ m: burst, t: 0, dur: 0.38, grow: 2.2 });
+    }
+    return true;
+  };
+
+  /* Hook Scythe primary slash + Slow Phase x2 damage + Mobile Touch Buttons */
+  function ensureScytheHUD() {
+    if (document.getElementById('v12-scythe-bar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'v12-scythe-bar';
+    bar.style.cssText = 'position:fixed;right:14px;bottom:158px;z-index:80;display:none;flex-direction:column;gap:8px;pointer-events:auto';
+    const mkBtn = (id, label, bg, fn) => {
+      const b = document.createElement('button');
+      b.id = id; b.type = 'button'; b.textContent = label;
+      b.style.cssText = 'padding:9px 13px;border-radius:12px;border:2px solid #ffd23f;color:#fff;font:800 12px/1 system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 3px 10px rgba(0,0,0,.45);background:' + bg;
+      b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
+      return b;
+    };
+    bar.appendChild(mkBtn('v12-btn-slow', '⏳ SLOW PHASE (Q)', 'linear-gradient(135deg,#6b2fa0,#a64dff)', () => V12.triggerSlowPhase()));
+    bar.appendChild(mkBtn('v12-btn-blitz', '⚡ PINK BLITZ (E)', 'linear-gradient(135deg,#c9248a,#ff4dc4)', () => V12.triggerPinkBlitz()));
+    document.body.appendChild(bar);
+  }
+  window.addEventListener('keydown', e => {
+    const p = M() && M().player;
+    if (!hasScythe(p)) return;
+    if (e.code === 'KeyQ') { V12.triggerSlowPhase(p); }
+    else if (e.code === 'KeyE') { V12.triggerPinkBlitz(p); }
+  });
+
+  // Hook Combat.fire / dmgActor so Pharaoh's Scythe slashes in a sweeping arc & applies Slow Phase x2 damage
+  (function hookScytheCombat() {
+    const C = SD.Combat;
+    if (!C || !C.fire || !C.dmgActor) return setTimeout(hookScytheCombat, 250);
+    if (C._v2112Scythe) return; C._v2112Scythe = 1;
+
+    const origDmg = C.dmgActor;
+    C.dmgActor = function (a, dmg, src, hs, meta) {
+      try {
+        const p = M() && M().player;
+        if (src && p && src === p && performance.now() < V12.slowPhase.activeUntil) {
+          dmg = Math.round(dmg * 2);
+        }
+      } catch (e) {}
+      return origDmg.call(this, a, dmg, src, hs, meta);
+    };
+
+    const origFire = C.fire;
+    C.fire = function (a) {
+      if (a && a.cur && a.cur.kind === 'weapon' && a.cur.id === 'pharaoh_scythe') {
+        const now = performance.now();
+        const mult = (M() && a === M().player && now < V12.slowPhase.activeUntil) ? 2 : 1;
+        const dmg = 75 * mult;
+        const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+        sfx('swing');
+        // Sweeping pink-gold crescent slash arc VFX
+        if (SD.scene) {
+          const arc = new THREE.Mesh(gTor(1.65, 0.12, 6, 16), basMat('#ff5ad1', { op: 0.85, dw: false }));
+          arc.rotation.x = Math.PI / 2;
+          arc.position.set(a.pos.x + fx * 1.5, a.pos.y + 1.15, a.pos.z + fz * 1.5);
+          SD.scene.add(arc);
+          V12.scytheFX.slashes.push({ m: arc, t: 0, dur: 0.25, grow: 1.8 });
+        }
+        // Cleave enemies & bosses in front arc (4.8m)
+        const actors = (M() && M().actors) || [];
+        for (const t of actors) {
+          if (!t.alive || t === a || t.team === a.team) continue;
+          const dx = t.pos.x - a.pos.x, dz = t.pos.z - a.pos.z, d = Math.hypot(dx, dz);
+          if (d < 4.8 && (dx * fx + dz * fz) / (d || 1) > 0.2) {
+            C.dmgActor(t, dmg, a, false, { melee: 1, scythe: 1 });
+          }
+        }
+        if (SD.S3World && Array.isArray(SD.S3World.bosses)) {
+          for (const b of SD.S3World.bosses) {
+            if (!b.alive) continue;
+            const d = Math.hypot(b.x - a.pos.x, b.z - a.pos.z);
+            if (d < 5.5) {
+              b.hp -= dmg;
+              if (b.hp <= 0) {
+                b.alive = false;
+                if (b.mesh && b.mesh.parent) b.mesh.parent.remove(b.mesh);
+                toast('🏆 ' + b.name + ' DEFEATED! Loot dropped!');
+                (b.drops || []).forEach((wid, k) => {
+                  C.spawnDrop({ kind: 'weapon', id: wid, rar: 4, mag: 0 }, new THREE.Vector3(b.x + k * 1.2, b.y + 0.5, b.z));
+                });
+              }
+            }
+          }
+        }
+        return;
+      }
+      return origFire.apply(this, arguments);
+    };
+  })();
+
+  /* ==================== 4. BUILD MODE TRAPS & JUMP PADS + EXACT 1-BUILD-TILE SIZING (3.88m on 4.0m GS GRID) ==================== */
+  const TRAP_IDS = ['trap', 'launchpad', 'campfire'];
+  function getPlayerTraps(p) {
+    if (!p || !Array.isArray(p.slots)) return [];
+    return p.slots.filter(s => s && s.kind === 'item' && TRAP_IDS.includes(s.id) && (s.count == null || s.count > 0));
+  }
+
+  (function hookBuildModeTraps() {
+    const Ctrl = SD.Controls, Comb = SD.Combat, Bld = SD.Build;
+    if (!Ctrl || !Comb || !Bld) return setTimeout(hookBuildModeTraps, 250);
+    if (Ctrl._v2112Traps) return; Ctrl._v2112Traps = 1;
+
+    Ctrl.trapCount = function (p) {
+      return getPlayerTraps(p).reduce((n, s) => n + (s.count || 1), 0);
+    };
+    Ctrl.trapItem = function (p) {
+      const list = getPlayerTraps(p);
+      if (!list.length) return null;
+      return list[V12.trapCycleIdx % list.length];
+    };
+    Ctrl.cycleTrap = function (p) {
+      p = p || (M() && M().player);
+      const list = getPlayerTraps(p);
+      if (list.length > 1) {
+        V12.trapCycleIdx = (V12.trapCycleIdx + 1) % list.length;
+        const cur = list[V12.trapCycleIdx];
+        const nm = (SD.ITEMS && SD.ITEMS[cur.id] && SD.ITEMS[cur.id].name) || cur.id;
+        toast('Trap Selected: ' + nm);
+      }
+      return Ctrl.trapItem(p);
+    };
+
+    // Upgrade selectPiece('trap') so tapping Trap again while in Trap mode cycles between Spike Trap & Jump Pad!
+    const origSel = Ctrl.selectPiece;
+    if (origSel) {
+      Ctrl.selectPiece = function (t) {
+        const p = M() && M().player;
+        if (t === 'trap' && p && p.buildMode && p.buildType === 'trap' && getPlayerTraps(p).length > 1) {
+          Ctrl.cycleTrap(p);
+        }
+        return origSel.apply(this, arguments);
+      };
+    }
+
+    // Upgrade SD.Combat.place so EVERY Spike Trap & Jump/Launch Pad snaps cleanly to 1 exact 4.0m x 4.0m build tile!
+    const origPlace = Comb.place;
+    Comb.place = function (a, it) {
+      if (!it || !TRAP_IDS.includes(it.id)) return origPlace.apply(this, arguments);
+      const kind = it.id;
+      const GS = 4.0, LH = 4.0;
+      const world = W();
+      const d = a.aimD, o = a.aimO;
+      let pos, n = new THREE.Vector3(0, 1, 0), onPiece = null;
+      const wh = world && world.raycast ? world.raycast(o, d, 10, {}) : null;
+      if (wh && wh.p.distanceTo(a.pos) < 8.5) {
+        pos = wh.p.clone();
+        n = wh.n.lengthSq() ? wh.n.clone() : n;
+        onPiece = wh.col && wh.col.piece ? wh.col.piece : null;
+      } else {
+        const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+        const gx = a.pos.x + fx * 3.0, gz = a.pos.z + fz * 3.0;
+        const g = world.groundAt(gx, gz, a.pos.y + 1.5, 2.5);
+        pos = new THREE.Vector3(gx, g.h, gz);
+        onPiece = g.col && g.col.piece ? g.col.piece : null;
+      }
+      if (kind !== 'trap') n.set(0, 1, 0);
+      if ((kind === 'launchpad' || kind === 'campfire') && n.y < 0.65) return false;
+
+      // Exact 1-build-tile snapping onto floor, ceiling, or wall build pieces (or world 4m build grid!)
+      if (onPiece) {
+        const c = Bld.centerOf ? Bld.centerOf(onPiece) : null;
+        if (onPiece.type === 'floor') {
+          const cx = (onPiece.i + 0.5) * GS, cz = (onPiece.k + 0.5) * GS;
+          const isCeil = (kind === 'trap' && n.y < -0.5);
+          pos.set(cx, onPiece.j * LH + (isCeil ? -0.06 : 0.08), cz);
+          n.set(0, isCeil ? -1 : 1, 0);
+        } else if (onPiece.type === 'wall' && kind === 'trap') {
+          const wx = onPiece.axis === 'x' ? (onPiece.i + 0.5) * GS : onPiece.i * GS;
+          const wz = onPiece.axis === 'x' ? onPiece.k * GS : (onPiece.k + 0.5) * GS;
+          const wy = (onPiece.j + 0.5) * LH;
+          const side = onPiece.axis === 'x' ? (a.pos.z >= wz ? 1 : -1) : (a.pos.x >= wx ? 1 : -1);
+          pos.set(wx + (onPiece.axis === 'x' ? 0 : side * 0.19), wy, wz + (onPiece.axis === 'x' ? side * 0.19 : 0));
+          n.set(onPiece.axis === 'x' ? 0 : side, 0, onPiece.axis === 'x' ? side : 0);
+        } else if (c) {
+          pos.set(c.x, c.y + 0.1, c.z);
+        }
+      } else {
+        // Snap cleanly to the 4m x 4m world build grid even on open ground!
+        const gi = Math.floor(pos.x / GS), gk = Math.floor(pos.z / GS);
+        const sx = (gi + 0.5) * GS, sz = (gk + 0.5) * GS;
+        const sy = world.groundAt(sx, sz, pos.y + 1.5, 2.5).h;
+        pos.set(sx, sy + 0.04, sz);
+      }
+
+      // Build exact 1-build-tile sized mesh (3.88m x 3.88m fills 1 exact 4.0m x 4.0m build tile!)
+      const pl = {
+        kind, pos, n, owner: a, team: a.team, piece: onPiece,
+        life: kind === 'campfire' ? 25 : 1e9, hp: 150, t: 0, armed: 0,
+        _glb: true, // prevent 11d_traps from shrinking back to tiny 1.6m GLB
+        _tileSize: 3.88
+      };
+      const g = new THREE.Group(); g.name = 'v12_tile_' + kind; pl.mesh = g;
+      const S = 3.88;
+
+      if (kind === 'trap') {
+        const plate = new THREE.Mesh(gBox(S, 0.10, S), stdMat('#4d5460', { m: 0.72, r: 0.38 }));
+        plate.position.y = 0.05; g.add(plate);
+        // Metallic border frame rails
+        const railMat = stdMat('#7c8696', { m: 0.8, r: 0.3 });
+        [[-S * 0.48, 0, 0.14, S], [S * 0.48, 0, 0.14, S], [0, -S * 0.48, S, 0.14], [0, S * 0.48, S, 0.14]].forEach(([rx, rz, rw, rd]) => {
+          const r = new THREE.Mesh(gBox(rw, 0.15, rd), railMat);
+          r.position.set(rx, 0.08, rz); g.add(r);
+        });
+        // Full 5x5 grid (25) of steel spikes covering the entire 1 build tile
+        pl.spikes = new THREE.Group(); pl.spikes.position.set(0, -0.32, 0); g.add(pl.spikes);
+        const spMat = stdMat('#dce2ea', { m: 0.88, r: 0.22 });
+        const holeMat = lamMat('#1f2329');
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          const sx = (c - 2) * 0.72, sz = (r - 2) * 0.72;
+          const hole = new THREE.Mesh(gBox(0.24, 0.12, 0.24), holeMat);
+          hole.position.set(sx, 0.06, sz); g.add(hole);
+          const sp = new THREE.Mesh(gCone(0.11, 0.62, 4), spMat);
+          sp.position.set(sx, 0.31, sz); pl.spikes.add(sp);
+        }
+      } else if (kind === 'launchpad') {
+        // Exact 1-build-tile Jump / Bounce Pad (3.88m x 3.88m)
+        const base = new THREE.Mesh(gBox(S, 0.18, S), stdMat('#3c4554', { m: 0.75, r: 0.35 }));
+        base.position.y = 0.09; g.add(base);
+        const blueRing = new THREE.Mesh(gBox(S - 0.36, 0.10, S - 0.36), stdMat('#2b74e8', { m: 0.45, r: 0.32, em: '#1b4fb0', ei: 0.45 }));
+        blueRing.position.y = 0.19; g.add(blueRing);
+        const core = new THREE.Mesh(gCyl(1.28, 1.42, 0.12, 16), stdMat('#ffd23f', { m: 0.5, r: 0.25, em: '#ffb700', ei: 0.55 }));
+        core.position.y = 0.24; g.add(core);
+        const glowRing = new THREE.Mesh(gTor(1.38, 0.08, 8, 20), basMat('#5cf2ff'));
+        glowRing.rotation.x = Math.PI / 2; glowRing.position.y = 0.31; g.add(glowRing);
+        [-0.55, 0, 0.55].forEach(cz => {
+          const ch = new THREE.Mesh(gCone(0.32, 0.42, 3), basMat('#ffffff'));
+          ch.rotation.x = -Math.PI / 2; ch.position.set(0, 0.33, cz); g.add(ch);
+        });
+        pl.col = world.addCol({
+          t: 'box',
+          x0: pos.x - S * 0.5, x1: pos.x + S * 0.5,
+          z0: pos.z - S * 0.5, z1: pos.z + S * 0.5,
+          y0: pos.y - 0.05, y1: pos.y + 0.26,
+          mat: 'metal'
+        });
+      } else {
+        // Comfy Fire Pit centered on 1-tile stone hearth
+        const hearth = new THREE.Mesh(gCyl(1.35, 1.5, 0.16, 10), lamMat('#6d6862'));
+        hearth.position.y = 0.08; g.add(hearth);
+        pl.flames = [];
+        for (let i = 0; i < 3; i++) {
+          const f = new THREE.Mesh(gCone(0.28 - i * 0.05, 0.72 + i * 0.12, 6), basMat(i ? '#ffd23f' : '#ff7a1a', { op: 0.88 }));
+          f.position.set((i - 1) * 0.12, 0.45, (i % 2 - 0.5) * 0.12); g.add(f); pl.flames.push(f);
+        }
+      }
+
+      g.position.copy(pos);
+      g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+      SD.scene.add(g);
+      Comb.placeables.push(pl);
+      V12.stats.trapsResized++;
+
+      // Consume 1 trap item cleanly
+      it.count = (it.count || 1) - 1;
+      if (it.count <= 0) {
+        const idx = a.slots.indexOf(it);
+        if (idx >= 0) a.slots[idx] = null;
+      }
+      try { Bus.emit('inv', a); } catch (e) {}
+      try { (SD.Audio || Audio).play('build', pos, 'metal'); } catch (e) {}
+      return true;
+    };
+
+    // Expand trigger check for 1-tile Launch Pads & Spike Traps cleanly in Match.update
+    const origUpdate = M() && M().update;
+    if (origUpdate && !M()._v2112TrapTrig) {
+      M()._v2112TrapTrig = 1;
+      M().update = function (dt) {
+        const r = origUpdate.apply(this, arguments);
+        try {
+          const actors = (M() && M().actors) || [];
+          for (const pl of Comb.placeables) {
+            if (!pl._tileSize) continue;
+            if (pl.kind === 'launchpad') {
+              for (const a of actors) {
+                if (!a.alive || a.state !== 'ground' || a.downed) continue;
+                if (Math.abs(a.pos.x - pl.pos.x) < 1.94 && Math.abs(a.pos.z - pl.pos.z) < 1.94 && Math.abs(a.pos.y - pl.pos.y - 0.25) < 0.75) {
+                  a.vel.y = 34; a.state = 'fall'; a.launched = true; a.airT = 0; a.grounded = false;
+                  if (a.setBuild) a.setBuild(false);
+                  a.pos.y += 0.45;
+                  if (!a.isBot) sfx('launch');
+                }
+              }
+            } else if (pl.kind === 'trap' && !pl.fired && pl.armed >= 0.5) {
+              const up = pl.n;
+              for (const a of actors) {
+                if (!a.alive || a.team === pl.team || a.state === 'bus') continue;
+                const dx = a.pos.x - pl.pos.x, dy = (a.pos.y + 0.9) - pl.pos.y, dz = a.pos.z - pl.pos.z;
+                const along = dx * up.x + dy * up.y + dz * up.z;
+                const lat = Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along));
+                if (along > -0.45 && along < 2.6 && lat < 1.94) {
+                  Comb.dmgActor(a, 150, pl.owner, false, { trap: 1 });
+                  pl.fired = 3;
+                  sfx('pickHit');
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+        return r;
+      };
+    }
+  })();
+
+  /* ==================== 5. UNIVERSAL WEAPON WRAPS ON ALL GUNS (INCLUDING LAMBERT / NEW GUNS!) ==================== */
+  (function hookUniversalWraps() {
+    const Wr = SD.Wraps;
+    if (!Wr || !Wr.apply) return setTimeout(hookUniversalWraps, 250);
+    if (Wr._v2112) return; Wr._v2112 = 1;
+
+    function upgradeToWrapReadyStandard(obj) {
+      obj.traverse(o => {
+        if (!o.isMesh || !o.material || o.userData.noWrap) return;
+        const src = Array.isArray(o.material) ? o.material[0] : o.material;
+        if (!src || src.isMeshBasicMaterial || (src.transparent && src.opacity < 0.95)) return;
+        if (!src.isMeshStandardMaterial) {
+          o.material = new THREE.MeshStandardMaterial({
+            color: src.color ? src.color.clone() : new THREE.Color('#6b7280'),
+            map: src.map || null,
+            metalness: 0.35,
+            roughness: 0.52,
+            emissive: src.emissive ? src.emissive.clone() : new THREE.Color(0x000000)
+          });
+        }
+      });
+    }
+
+    const origApply = Wr.apply;
+    Wr.apply = function (obj, id) {
+      if (obj && id) {
+        try { upgradeToWrapReadyStandard(obj); } catch (e) {}
+      }
+      const res = origApply.apply(this, arguments);
+      if (obj && id) {
+        obj.userData.wrapId = id;
+        V12.stats.wrapsApplied++;
+      }
+      return res;
+    };
+  })();
+
+  /* ==================== 6. HYPER-DETAILED REALISTIC 3D GUN MODELS (ALL CLASSES + ALL NEW S3 / FLUX / MAKESHIFT GUNS!) ==================== */
+  const PRESERVE_CUSTOM_IDS = new Set([
+    'mk_bow', 'v2108_slingshot', 'v2108_boomerang', 'v2108_wood_shield',
+    'myth_sunny_sword', 'myth_titan_gauntlet', 'myth_s3_jetpack'
+  ]);
+
+  function buildRealisticGun(id, rar) {
+    if (id === 'pharaoh_scythe') return buildPharaohScytheModel();
+    const w = (SD.WEAPONS && SD.WEAPONS[id]) || { cls: 'ar' };
+    const cls = w.cls || 'ar';
+    const g = new THREE.Group();
+    g.name = 'v2112_gun_' + id;
+    g.userData.v2112Gun = true;
+
+    const isAlien = !!(w.s3 && w.laser);
+    const isFlux = !!w.flux;
+    const isMakeshift = !!w.makeshift;
+    const isSup = /^sup_/.test(id);
+    const glowHex = w.laser || (isFlux ? '#45f0ff' : null);
+
+    // Rich realistic PBR-like materials: gunmetal receiver (wrap-ready!), matte polymer furniture, steel barrel, tinted glass lens
+    const mRec = stdMat(isMakeshift ? '#6c5a46' : isFlux ? '#2b3d54' : isAlien ? '#364359' : '#4a5260', { m: 0.62, r: 0.36 });
+    const mDark = stdMat('#20242c', { m: 0.45, r: 0.58 });
+    const mSteel = stdMat('#788394', { m: 0.85, r: 0.26 });
+    const mPoly = stdMat(isMakeshift ? '#7c5838' : '#2a2e36', { m: 0.15, r: 0.72 });
+    const mLens = stdMat('#4ecbff', { m: 0.2, r: 0.1, em: '#26a8e8', ei: 0.65, op: 0.85 });
+    const mGlow = glowHex ? basMat(glowHex) : null;
+
+    const addB = (bw, bh, bd, x, y, z, mat, rx, noWrap) => {
+      const m = new THREE.Mesh(gBox(bw, bh, bd), mat);
+      m.position.set(x, y, z); if (rx) m.rotation.x = rx;
+      if (noWrap) m.userData.noWrap = true;
+      g.add(m); return m;
+    };
+    const addC = (rt, rb, len, x, y, z, mat, noWrap) => {
+      const m = new THREE.Mesh(gCyl(rt, rb, len, 10), mat);
+      m.rotation.x = Math.PI / 2; m.position.set(x, y, z);
+      if (noWrap) m.userData.noWrap = true;
+      g.add(m); return m;
+    };
+
+    if (cls === 'pump' || cls === 'tac' || cls === 'heavy_sg') {
+      // Tactical Shotgun: heavy sculpted receiver, dual barrel + mag tube, ribbed pump forend, shell saddle, reflex sight, stock
+      addB(0.078, 0.105, 0.44, 0, 0.055, 0.12, mRec);          // Main receiver (wrap-ready)
+      addB(0.062, 0.042, 0.28, 0, 0.105, 0.14, mDark, 0, true); // Top Picatinny rail
+      addC(0.022, 0.024, 0.46, 0, 0.088, 0.50, mSteel, true);   // Heavy barrel
+      addC(0.019, 0.019, 0.40, 0, 0.036, 0.46, mDark, true);    // Underbarrel tube mag
+      addB(0.068, 0.062, 0.20, 0, 0.032, 0.44, mPoly);          // Ribbed pump forend
+      addB(0.046, 0.125, 0.058, 0, -0.055, -0.02, mPoly, -0.25, true); // Pistol grip
+      addB(0.056, 0.095, 0.26, 0, 0.032, -0.21, mPoly);         // Tactical stock
+      addB(0.062, 0.115, 0.035, 0, 0.025, -0.34, mDark, 0, true); // Buttpad
+      // Reflex sight + tinted lens
+      addB(0.044, 0.048, 0.075, 0, 0.145, 0.08, mDark, 0, true);
+      addB(0.032, 0.032, 0.01, 0, 0.148, 0.115, mLens, 0, true);
+      if (mGlow) addB(0.084, 0.022, 0.26, 0, 0.062, 0.22, mGlow, 0, true);
+    } else if (cls === 'bolt' || cls === 'hunting' || cls === 'heavy_sniper' || cls === 'scoped') {
+      // Precision Sniper / Scoped Rifle: long chassis, fluted barrel + muzzle brake, high-mag scope with lenses, bipod, cheek-riser stock
+      addB(0.072, 0.098, 0.56, 0, 0.052, 0.14, mRec);           // Chassis receiver (wrap-ready)
+      addB(0.056, 0.034, 0.36, 0, 0.104, 0.18, mDark, 0, true); // Full top rail
+      addC(0.017, 0.022, 0.58, 0, 0.078, 0.64, mSteel, true);   // Long fluted barrel
+      addB(0.044, 0.044, 0.085, 0, 0.078, 0.94, mDark, 0, true);// Muzzle brake
+      addB(0.046, 0.115, 0.085, 0, -0.055, 0.20, mDark, 0.08, true); // Box magazine
+      addB(0.044, 0.125, 0.055, 0, -0.055, -0.02, mPoly, -0.22, true); // Grip
+      addB(0.056, 0.092, 0.28, 0, 0.034, -0.24, mPoly);         // Sniper stock
+      addB(0.052, 0.034, 0.14, 0, 0.092, -0.22, mDark, 0, true);// Cheek riser
+      // High-magnification scope + dual rings + tinted objective lens
+      addC(0.024, 0.024, 0.30, 0, 0.165, 0.14, mDark, true);
+      addC(0.034, 0.026, 0.09, 0, 0.165, 0.31, mDark, true);
+      addC(0.028, 0.028, 0.012, 0, 0.165, 0.355, mLens, true);
+      addB(0.036, 0.055, 0.025, 0, 0.132, 0.06, mSteel, 0, true);
+      addB(0.036, 0.055, 0.025, 0, 0.132, 0.22, mSteel, 0, true);
+      if (mGlow) addB(0.078, 0.020, 0.34, 0, 0.058, 0.26, mGlow, 0, true);
+    } else if (cls === 'smg') {
+      // Tactical SMG / PDW: compact monolithic receiver, barrel shroud + compensator, extended mag, micro red-dot, PDW stock
+      addB(0.068, 0.098, 0.36, 0, 0.055, 0.10, mRec);           // Monolithic receiver (wrap-ready)
+      addB(0.054, 0.028, 0.26, 0, 0.108, 0.11, mDark, 0, true); // Top rail
+      addC(0.016, 0.018, isSup ? 0.28 : 0.18, 0, 0.072, isSup ? 0.39 : 0.34, isSup ? mDark : mSteel, true);
+      addB(0.040, 0.185, 0.052, 0, -0.075, 0.17, mDark, 0.16, true); // Extended stick mag
+      addB(0.042, 0.115, 0.052, 0, -0.055, -0.01, mPoly, -0.22, true); // Grip
+      addB(0.048, 0.065, 0.18, 0, 0.042, -0.15, mPoly);         // Folding PDW stock
+      addB(0.038, 0.042, 0.065, 0, 0.138, 0.09, mDark, 0, true);// Micro red dot
+      addB(0.028, 0.028, 0.01, 0, 0.140, 0.122, mLens, 0, true);
+      if (mGlow) addB(0.074, 0.020, 0.24, 0, 0.062, 0.14, mGlow, 0, true);
+    } else if (cls === 'pistol' || cls === 'revolver' || cls === 'hand_cannon') {
+      // Tactical Pistol / Heavy Revolver
+      const isRev = (cls === 'revolver' || cls === 'hand_cannon');
+      addB(0.048, 0.062, isRev ? 0.30 : 0.24, 0, 0.072, 0.09, mRec); // Machined slide / frame (wrap-ready)
+      addB(0.042, 0.040, 0.20, 0, 0.036, 0.07, mPoly);               // Lower polymer frame
+      addB(0.038, 0.115, 0.050, 0, -0.048, -0.01, mPoly, -0.24, true); // Ergonomic grip
+      if (isRev) {
+        addC(0.034, 0.034, 0.075, 0, 0.062, 0.07, mSteel, true);     // Fluted revolver cylinder
+        addC(0.014, 0.016, 0.18, 0, 0.082, 0.25, mSteel, true);
+      } else if (isSup) {
+        addC(0.017, 0.017, 0.18, 0, 0.074, 0.29, mDark, true);       // Suppressor
+      } else {
+        addC(0.013, 0.013, 0.07, 0, 0.076, 0.23, mSteel, true);
+      }
+      if (mGlow) addB(0.052, 0.016, 0.16, 0, 0.074, 0.11, mGlow, 0, true);
+    } else if (cls === 'rocket' || cls === 'gl' || cls === 'launcher' || cls === 'minigun') {
+      // Heavy Launcher / Flux GL / Minigun
+      addC(0.068, 0.068, 0.68, 0, 0.085, 0.18, mRec);           // Main tube/body (wrap-ready)
+      addC(0.078, 0.078, 0.08, 0, 0.085, 0.52, mDark, true);    // Muzzle collar
+      addC(0.056, 0.056, 0.18, 0, 0.065, 0.20, mSteel, true);   // Rotary drum / canister
+      addB(0.048, 0.135, 0.058, 0, -0.05, 0.0, mPoly, -0.2, true);
+      addB(0.048, 0.125, 0.058, 0, -0.04, 0.30, mPoly, 0.15, true);
+      addB(0.048, 0.052, 0.10, 0, 0.17, 0.12, mDark, 0, true);  // Rangefinder optic
+      addB(0.036, 0.036, 0.012, 0, 0.172, 0.17, mLens, 0, true);
+      if (mGlow) addC(0.074, 0.074, 0.14, 0, 0.085, 0.32, mGlow, true);
+    } else {
+      // Tactical Assault Rifle / Pulse Laser Rifle / Burst Rifle (default)
+      addB(0.074, 0.096, 0.44, 0, 0.058, 0.10, mRec);           // Sculpted upper/lower receiver (wrap-ready)
+      addB(0.066, 0.072, 0.28, 0, 0.064, 0.42, mDark);          // Vented tactical handguard
+      addB(0.046, 0.024, 0.58, 0, 0.112, 0.24, mDark, 0, true); // Full-length Picatinny rail
+      addC(0.016, 0.019, isSup ? 0.34 : 0.24, 0, 0.072, isSup ? 0.68 : 0.64, isSup ? mDark : mSteel, true); // Fluted barrel
+      if (!isSup) addB(0.032, 0.032, 0.06, 0, 0.072, 0.76, mDark, 0, true); // Tactical muzzle brake
+      addB(0.046, 0.165, 0.064, 0, -0.068, 0.18, mDark, 0.22, true); // Curved 30-rd magazine
+      addB(0.040, 0.095, 0.046, 0, -0.022, 0.42, mPoly, 0.28, true); // Angled foregrip
+      addB(0.044, 0.125, 0.055, 0, -0.058, -0.02, mPoly, -0.24, true); // Pistol grip
+      addB(0.056, 0.095, 0.25, 0, 0.038, -0.21, mPoly);         // Collapsible tactical stock
+      addB(0.062, 0.112, 0.032, 0, 0.034, -0.34, mDark, 0, true); // Buttpad
+      // Holographic optic with tinted lens
+      addB(0.050, 0.054, 0.092, 0, 0.148, 0.09, mDark, 0, true);
+      addB(0.036, 0.036, 0.012, 0, 0.150, 0.136, mLens, 0, true);
+      if (mGlow) addB(0.078, 0.020, 0.32, 0, 0.068, 0.34, mGlow, 0, true);
+    }
+
+    V12.stats.gunsUpgraded++;
+    return g;
+  }
+
+  (function hookGunModels() {
+    if (!SD.GunModels || !SD.GunModels.instance) return setTimeout(hookGunModels, 250);
+    if (SD.GunModels._v2112) return; SD.GunModels._v2112 = 1;
+    const prev = SD.GunModels.instance;
+    SD.GunModels.instance = function (id, rar) {
+      if (id === 'pharaoh_scythe') return buildPharaohScytheModel();
+      if (PRESERVE_CUSTOM_IDS.has(id)) return prev.apply(this, arguments);
+      // Use existing GLB if loaded for classic guns, OR our hyper-detailed realistic 3D model for ALL new/non-GLB guns!
+      const glb = prev.apply(this, arguments);
+      if (glb) return glb;
+      return buildRealisticGun(id, rar);
+    };
+    // Clear cached hotbar item thumbnails so new guns immediately render crisp & realistic in the hotbar!
+    try { if (SD.Icons && SD.Icons.invalidate) SD.Icons.invalidate(); } catch (e) {}
+  })();
+
+  /* ==================== 7. PROFESSIONAL MINIMAP POLISH + PEAK FPS SHADOW & FRAME PACING ==================== */
+  function polishMinimap() {
+    try {
+      const world = W(); if (!world || !world.mapCanvas) return;
+      const cv = world.mapCanvas;
+      if (cv._v2112Polished) return;
+      const ctx = cv.getContext('2d'); if (!ctx) return;
+      const S = cv.width, HALF = 1200, SIZE = 2400;
+      const toPx = (wx, wz) => [(wx + HALF) / SIZE * S, (wz + HALF) / SIZE * S];
+
+      // Subtle crisp crater ring + Pyramid Palace golden marker on the map canvas (zero runtime overhead!)
+      const [cx, cz] = toPx(560, 240);
+      const rPx = (44 / SIZE) * S;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cz, rPx, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(72, 58, 48, 0.72)'; ctx.fill();
+      ctx.lineWidth = Math.max(1.5, S * 0.004);
+      ctx.strokeStyle = 'rgba(130, 114, 96, 0.85)'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cz, rPx * 0.48, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(125, 146, 174, 0.9)'; ctx.fill();
+
+      // Pyramid Palace golden footprint at (60, -120)
+      const [px, pz] = toPx(60, -120);
+      const pSz = (30 / SIZE) * S;
+      ctx.fillStyle = 'rgba(232, 186, 68, 0.92)';
+      ctx.fillRect(px - pSz * 0.5, pz - pSz * 0.5, pSz, pSz);
+      ctx.strokeStyle = 'rgba(120, 82, 22, 0.9)';
+      ctx.lineWidth = Math.max(1.2, S * 0.003);
+      ctx.strokeRect(px - pSz * 0.5, pz - pSz * 0.5, pSz, pSz);
+      ctx.restore();
+      cv._v2112Polished = 1;
+    } catch (e) {}
+  }
+
+  /* Smart shadow-map update pacing + uncapped native FPS (keeps crisp shadows ON while skipping redundant static shadow passes!) */
+  let _lastCamX = 1e9, _lastCamZ = 1e9, _shadowSkip = 0;
+  function tunePeakFPS() {
+    try {
+      if (typeof Settings !== 'undefined' && Settings) {
+        Settings.streamMode = false;
+        Settings.smoothAuto = false;
+        if (Settings.fpsCap && Settings.fpsCap < 120) Settings.fpsCap = 0;
+      }
+      const R = SD.Game && SD.Game.renderer;
+      if (R && R.shadowMap && R.shadowMap.enabled && !R.shadowMap._v2112Smart) {
+        R.shadowMap._v2112Smart = 1;
+        R.shadowMap.autoUpdate = false;
+        R.shadowMap.needsUpdate = true;
+      }
+    } catch (e) {}
+  }
+
+  /* ==================== 8. SINGLE LIGHTWEIGHT PER-FRAME TICK (ZERO ALLOCATIONS!) ==================== */
+  let _worldBuiltForMatch = false;
+  function tickV12(dt) {
+    const m = M(); if (!m || m.phase === 'idle') { _worldBuiltForMatch = false; return; }
+    if (!_worldBuiltForMatch && SD.S3World && SD.S3World.built) {
+      _worldBuiltForMatch = true;
+      buildV12WorldStructures();
+      polishMinimap();
+      tunePeakFPS();
+      ensureScytheHUD();
+    }
+
+    const p = m.player;
+    const now = performance.now();
+
+    // Update Scythe HUD bar visibility
+    const bar = document.getElementById('v12-scythe-bar');
+    if (bar) bar.style.display = hasScythe(p) ? 'flex' : 'none';
+
+    // Slow Phase active: slow nearby enemies (movement & fire cooldown) while active!
+    if (p && now < V12.slowPhase.activeUntil) {
+      const actors = m.actors || [];
+      for (let i = 0; i < actors.length; i++) {
+        const a = actors[i];
+        if (!a.alive || a === p || a.team === p.team) continue;
+        const dx = a.pos.x - p.pos.x, dz = a.pos.z - p.pos.z;
+        if (dx * dx + dz * dz < 484) { // 22m radius
+          a.vel.x *= 0.82; a.vel.z *= 0.82;
+          if (a.fireCd > 0) a.fireCd += dt * 0.55;
+        }
+      }
+    }
+
+    // Distance-culled Crash FX animation (only ticks when camera within 260m of Alien Crash Site!)
+    const camPos = (SD.Game && SD.Game.camera && SD.Game.camera.position) || (p && p.pos);
+    if (camPos) {
+      // Smart shadow-map refresh: update every frame while moving, or every 3rd frame when stationary
+      const R = SD.Game && SD.Game.renderer;
+      if (R && R.shadowMap && R.shadowMap._v2112Smart) {
+        const moved = Math.abs(camPos.x - _lastCamX) + Math.abs(camPos.z - _lastCamZ);
+        if (moved > 0.18 || (++_shadowSkip >= 3)) {
+          R.shadowMap.needsUpdate = true;
+          _lastCamX = camPos.x; _lastCamZ = camPos.z; _shadowSkip = 0;
+        }
+      }
+
+      const dCrash2 = (camPos.x - 560) * (camPos.x - 560) + (camPos.z - 240) * (camPos.z - 240);
+      if (dCrash2 < 67600) { // 260m
+        const t = now * 0.001;
+        for (let i = 0; i < V12.crashFX.flames.length; i++) {
+          const fl = V12.crashFX.flames[i];
+          const flick = 0.82 + Math.sin(t * 15 + fl.phase) * 0.22 + Math.cos(t * 23 + fl.phase) * 0.12;
+          fl.outer.scale.set(0.9 + flick * 0.15, flick, 0.9 + flick * 0.15);
+          fl.inner.scale.set(0.85 + flick * 0.15, flick * 1.1, 0.85 + flick * 0.15);
+        }
+        for (let i = 0; i < V12.crashFX.smoke.length; i++) {
+          const sm = V12.crashFX.smoke[i];
+          sm.t += dt; if (sm.t >= sm.dur) sm.t -= sm.dur;
+          const u = sm.t / sm.dur;
+          sm.m.position.set(sm.bx + Math.sin(u * 4 + i) * 1.6, sm.by + u * 16.5, sm.bz + Math.cos(u * 3 + i) * 1.4);
+          const sc = 0.75 + u * 2.4;
+          sm.m.scale.set(sc, sc * 0.85, sc);
+        }
+        for (let i = 0; i < V12.crashFX.embers.length; i++) {
+          const em = V12.crashFX.embers[i];
+          em.t += dt; if (em.t >= em.dur) em.t -= em.dur;
+          const u = em.t / em.dur;
+          em.m.position.set(em.bx + Math.cos(em.ang + u * 5) * (0.8 + u * 2.2), em.by + u * 11.0, em.bz + Math.sin(em.ang + u * 5) * (0.8 + u * 2.2));
+        }
+      }
+    }
+
+    // Update short-lived Scythe slash & Pink Blitz VFX
+    for (let i = V12.scytheFX.slashes.length - 1; i >= 0; i--) {
+      const fx = V12.scytheFX.slashes[i];
+      fx.t += dt;
+      if (fx.t >= fx.dur) {
+        if (fx.m.parent) fx.m.parent.remove(fx.m);
+        V12.scytheFX.slashes.splice(i, 1);
+      } else {
+        const sc = 1 + (fx.t / fx.dur) * fx.grow;
+        fx.m.scale.set(sc, sc, sc);
+      }
+    }
+    for (let i = V12.scytheFX.blitzes.length - 1; i >= 0; i--) {
+      const fx = V12.scytheFX.blitzes[i];
+      fx.t += dt;
+      if (fx.t >= fx.dur) {
+        if (fx.m.parent) fx.m.parent.remove(fx.m);
+        V12.scytheFX.blitzes.splice(i, 1);
+      } else {
+        const s = Math.max(0.05, 1 - fx.t / fx.dur);
+        fx.m.scale.set(s, 1, s);
+      }
+    }
+  }
+
+  (function hookMatchUpdate() {
+    const m = M(); if (!m || !m.update) return setTimeout(hookMatchUpdate, 250);
+    if (m._v2112Tick) return; m._v2112Tick = 1;
+    const orig = m.update;
+    m.update = function (dt) {
+      const r = orig.apply(this, arguments);
+      try { tickV12(dt); } catch (e) {}
+      return r;
+    };
+  })();
+
+  /* ==================== 9. PATCH NOTES ==================== */
+  const N = SD.PATCH_NOTES = SD.PATCH_NOTES || [];
+  N.unshift(['v21.0.12: SOLID POIs, REAL SUNKEN CRATERS, PYRAMID PALACE + PHARAOH BOSS, 1-TILE BUILD TRAPS & HYPER-DETAILED GUNS', [
+    'SOLID REAL POIs: Every Season 3 island prop structure (Alien Crash Site, Pyramid Palace, Harkum Heights modern mansions, Sunshore Boardwalk huts, Shadowy Forest trees & more) is now 100% solid with spatial-hash collision — no more walking through buildings!',
+    'REAL SUNKEN CRATERS & CRASH EFFECTS: Alien Crash Site now features a deep carved concave terrain crater with a raised charred rocky rim, a detailed metallic crashed Alien Spaceship sunk inside the bowl, and flickering fire, smoke plumes & embers!',
+    'ENTERABLE PYRAMID PALACE + PHARAOH BOSS + PHARAOH\'S SCYTHE: Walk right inside Pyramid Palace\'s golden Throne Room, battle the Pharaoh Boss, and claim the Mythic Pharaoh\'s Scythe with infinite blade powers, Slow Phase (slows enemies + 2× damage), and Pink Blitz Teleport!',
+    'BUILD MODE 1-TILE TRAPS & JUMP PADS: Spike Traps, Jump/Bounce Pads & Fire Pits now live inside Build Mode\'s Trap slot and snap cleanly at exact 1-build-tile size (4m × 4m) onto floors, walls & ceilings!',
+    'UNIVERSAL GUN WRAPS + HYPER-DETAILED 3D GUNS + PEAK FPS: Every classic & new Season 3 / Flux / Makeshift gun now wears your Locker Weapon Wrap with upgraded realistic 3D models & hotbar icons, Streamer Mode removed, and peak FPS tuning on Galaxy A16!'
+  ]]);
+
+  console.log('[S3] 70v v21.0.12 loaded: Solid POIs, Real Sunken Craters, Enterable Pyramid Palace + Pharaoh Boss/Scythe, 1-Tile Build Traps, Universal Gun Wraps & Realistic 3D Guns');
 })();
 
 ;
