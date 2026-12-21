@@ -1,5 +1,24 @@
 [
   {
+    "version": "21.0.10",
+    "tag": "v21.0.10",
+    "name": "FortFlix.io v21.0.10 — Vid.me × FortFlix Supporter Collab",
+    "date": "2026-12-21",
+    "title": "Vid.me × FortFlix Supporter Collab",
+    "notes": "Exclusive Vid.me × FortFlix Supporter Collab! Redeem VIDMESUPPORTER or VIDMECOLLAB in-game to unlock BOTH the Vid.me Supporter Outfit (3D streaming headset, live broadcast wave emblem & Supporter gold trim) and the Vid.me Wing Glider (MAXCOM-style sweeping bird-wing glider). Preserves 100% of v21.0.9's 50x no-lag hyper-perf engine and highest graphics.",
+    "body": "Exclusive Vid.me × FortFlix Supporter Collab! Redeem VIDMESUPPORTER or VIDMECOLLAB in-game (Settings > Codes, top-bar ticket, or Store) to unlock BOTH the Vid.me Supporter Outfit and the Vid.me Wing Glider, while keeping 100% of v21.0.9's 50x no-lag engine and highest graphics.",
+    "apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-v21.0.10.apk",
+    "windows": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-Windows-v21.0.10.zip",
+    "ios_web": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-iOS-Web-v21.0.10.zip",
+    "test_apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-TEST-v21.0.10.apk",
+    "assets": {
+      "FortFlix-io-v21.0.10.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-v21.0.10.apk",
+      "FortFlix-io-Windows-v21.0.10.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-Windows-v21.0.10.zip",
+      "FortFlix-io-iOS-Web-v21.0.10.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-iOS-Web-v21.0.10.zip",
+      "FortFlix-io-TEST-v21.0.10.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.10/FortFlix-io-TEST-v21.0.10.apk"
+    }
+  },
+  {
     "version": "21.0.9",
     "tag": "v21.0.9",
     "name": "FortFlix.io v21.0.9 — 50x No-Lag Hyper-Perf Engine + Highest Graphics",

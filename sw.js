@@ -2,9 +2,9 @@
  * - HTML + JSON: network-first, fall back to cache (offline viewing)
  * - App shell + images: cache-first, refreshed in the background
  * Bump VERSION when app files change. */
-var VERSION = 'ff-webapp-v4';
+var VERSION = 'ff-webapp-v5';
 var SHELL = [
-  '/app/', '/app/index.html', '/app/app.css?v=4', '/app/app.js?v=4', '/app/vidme-collab-config.js?v=4',
+  '/app/', '/app/index.html', '/app/app.css?v=5', '/app/app.js?v=5', '/app/vidme-collab-config.js?v=5',
   '/app/icons/icon-192.png', '/app/icons/icon-512.png', '/manifest.webmanifest',
   '/img/icon-180.png', '/app/img/hero-banner.webp', '/app/img/hero-banner-s.webp', '/favicon.ico',
   '/codes.json', '/data/releases.json'

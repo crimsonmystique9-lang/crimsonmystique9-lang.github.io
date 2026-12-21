@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------
  * Edit ONLY this file to update the collab card in the FortFlix web app.
  *
- * status: "announced" = codes shown with a "goes live with the collab
+ * status: "live" = codes shown with a "goes live with the collab
  *         update" note (the codes are NOT in the FortFlix.io game yet)
  *         "live"      = codes are redeemable in FortFlix.io right now
  * When the in-game collab update ships, change ONLY the status line below
