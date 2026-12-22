@@ -1,5 +1,33 @@
 [
   {
+    "version": "21.0.15",
+    "tag": "v21.0.15",
+    "tag_name": "v21.0.15",
+    "name": "FortFlix.io v21.0.15 — Flix Factory Diamond Fix, 4 New Weapons, Standalone Spawn Island, Pro Cosmetics, Multi-Biome Map & Creative Biplane",
+    "title": "FortFlix.io v21.0.15 — Flix Factory Diamond Fix, 4 New Weapons, Standalone Spawn Island, Pro Cosmetics, Multi-Biome Map & Creative Biplane",
+    "date": "2026-12-22",
+    "published_at": "2026-12-22T11:03:26.040Z",
+    "notes": [
+      "Flux/Flix Factory Giant Diamond Glitch Fixed: Removed the floating cyan octahedron and invisible 3.8m metal cylinder collider blocking the stairs at Flux Relay (340, -560).",
+      "4 New Season 3 Weapons: Volcanic Tiki Blade (melee, ∞ ammo), Island Harpoon Launcher (75 dmg), Plasma Burst Rifle (3-round burst), and Volt Rail Carbine (68 dmg).",
+      "Standalone Realistic Spawn Island: Non-cartoonish mini-island surrounded by ocean with Hangar, climbable Watchtower, Battle Bus Launch Pad, Weapon Practice Tables, Pier, and full pickaxing/harvesting of trees, rocks, crates, and building walls.",
+      "Pro Cosmetics Overhaul: 3 Two-Handed Pickaxes, 3 True Dual-Wield Pickaxes, overhauled repeating pickaxes with zero gaps, plus redesigned existing & 4 new Pro 3D Back Blings and Gliders.",
+      "Multi-Biome Island: Crisp SW snowy alpine peaks, SE golden desert, NE deep pine forest, and Central Scenic Lake with a North-to-South river.",
+      "Season 4 Airplane Vehicle (FlixWing X-4 Biplane): Vaulted in BR, live & flyable in Creative Mode with Mobile Touch + PC controls, Boost, Twin Nose Guns + Overheat, and mid-air Eject Glider Redeploy."
+    ],
+    "body": "Flux/Flix Factory giant diamond glitch fixed; 4 new Season 3 Island/Tech/Melee weapons; standalone realistic Spawn Island with full pickaxing/harvesting; pro 2H & dual-wield pickaxes + redesigned & new Back Blings & Gliders; balanced multi-biome island; Season 4 FlixWing X-4 Biplane live in Creative Mode!",
+    "apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-v21.0.15.apk",
+    "windows": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-Windows-v21.0.15.zip",
+    "ios_web": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-iOS-Web-v21.0.15.zip",
+    "test_apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-TEST-v21.0.15.apk",
+    "assets": {
+      "FortFlix-io-v21.0.15.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-v21.0.15.apk",
+      "FortFlix-io-Windows-v21.0.15.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-Windows-v21.0.15.zip",
+      "FortFlix-io-iOS-Web-v21.0.15.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-iOS-Web-v21.0.15.zip",
+      "FortFlix-io-TEST-v21.0.15.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.15/FortFlix-io-TEST-v21.0.15.apk"
+    }
+  },
+  {
     "version": "21.0.14",
     "tag": "v21.0.14",
     "tag_name": "v21.0.14",
