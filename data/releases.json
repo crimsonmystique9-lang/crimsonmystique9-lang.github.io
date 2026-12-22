@@ -1,5 +1,33 @@
 [
   {
+    "version": "21.0.14",
+    "tag": "v21.0.14",
+    "tag_name": "v21.0.14",
+    "name": "FortFlix.io v21.0.14 — Boss Count Fix, Rolling Hills, Waterfall & Tiki Water, Silent One's Mansion & Vault, Heavy Slaps Shotgun, Zero-Slot Traps, Crew+ & FFWC Dec 24",
+    "title": "FortFlix.io v21.0.14 — Boss Count Fix, Rolling Hills, Waterfall & Tiki Water, Silent One's Mansion & Vault, Heavy Slaps Shotgun, Zero-Slot Traps, Crew+ & FFWC Dec 24",
+    "date": "2026-12-22",
+    "published_at": "2026-12-22T10:10:19Z",
+    "notes": [
+      "Boss Bots Excluded from Player Count & Last-Zone Victory Royale Fix: Pharaoh Boss, Rift Alien Bots, and The Silent One never inflate alive count or block #1 Victory Royale.",
+      "Rolling Hills, 14 New Solid Houses, Waterfall Hill + Stream + Splash Pool, and Real Swimmable Tiki Lagoon Water.",
+      "The Silent One's Luxury Desert Mansion: Leveled pad, recessed swimmable pool, Silent One Boss wielding Double Shot Pistol, Vault Keycard drop, and Hold-Interact Vault with 5 chests.",
+      "Normal Shotguns Vaulted Outside The Pit & 1v1 + New Heavy Slaps Shotgun (+20 HP Slap Siphon on elimination).",
+      "Zero-Slot Auto-Pickup Spike Traps, Bounce Pads & Campfires directly in Build Menu + Hold/Charge HUD Overlays removed.",
+      "Battle Pass Buy Tiers Fixed + 25-Tier Battle Pass Bundle (1,800 BB, 1/season) + FortFlix Crew+ (Crew Pack + 3 Rare Quests) + FFWC Rescheduled to Thursday, December 24, 2026."
+    ],
+    "body": "FortFlix.io v21.0.14 delivers a massive gameplay, map, boss, weapon, and lobby/shop update!\n\n- **Boss Bots Excluded from Player Count & Victory Royale Fix**: Pharaoh Boss, Rift Aliens, and The Silent One no longer count as live players or block Victory Royale (#1) in late storm.\n- **Rolling Hills, 14 New Solid Houses, Waterfall Hill & Real Tiki Lagoon Water**: Sculpted Fortnite-style hills, 14 enterable solid houses, Waterfall Hill with flowing upper stream, cascading waterfall & deep splash pool, and real translucent swimmable Tiki Lagoon water.\n- **The Silent One's Luxury Desert Mansion & Vault**: Cream marble/gold mansion on a clean leveled desert pad with a recessed swimmable pool, fighting Silent One Boss with his Double Shot Pistol, Vault Keycard drop, and Hold-Interact Vault holding 5 real loot chests.\n- **Heavy Slaps Shotgun (+20 HP Siphon) & Shotgun Vaulting**: Classic shotguns vaulted outside The Pit & 1v1; new Heavy Slaps Shotgun heals +20 HP (overflowing to Shield) on every elimination.\n- **Zero-Slot Traps & Clean HUD**: Spike Traps, Bounce Pads & Campfires auto-pickup straight into Build Mode with 0 inventory slots used; hold/charge HUD overlays removed.\n- **Battle Pass & Shop Upgrades + FFWC Dec 24**: Fixed Battle Pass Buy Tiers, added the 1,800 BB 25-Tier Bundle (1/season), added FortFlix Crew+ (Crew Pack + 3 Rare Item Quests), and rescheduled FFWC to Thursday, December 24, 2026.",
+    "apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-v21.0.14.apk",
+    "windows": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-Windows-v21.0.14.zip",
+    "ios_web": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-iOS-Web-v21.0.14.zip",
+    "test_apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-TEST-v21.0.14.apk",
+    "assets": {
+      "FortFlix-io-v21.0.14.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-v21.0.14.apk",
+      "FortFlix-io-Windows-v21.0.14.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-Windows-v21.0.14.zip",
+      "FortFlix-io-iOS-Web-v21.0.14.zip": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-iOS-Web-v21.0.14.zip",
+      "FortFlix-io-TEST-v21.0.14.apk": "https://github.com/crimsonmystique9-lang/crimsonmystique9-lang.github.io/releases/download/v21.0.14/FortFlix-io-TEST-v21.0.14.apk"
+    }
+  },
+  {
     "version": "21.0.13",
     "tag": "v21.0.13",
     "tag_name": "v21.0.13",
