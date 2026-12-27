@@ -31,7 +31,13 @@ def clean_notes(body):
     out=[]
     for ln in body.splitlines():
         t=ln.strip().lstrip('-*• ').strip()
-        if not t or t.lower().startswith(('season:','fortflix.io v')) or BAN.search(t): continue
+        t=re.sub(r'^#+\s*','',t).replace('**','').strip()
+        if re.match(r"^what's new in v[\d.]+:?$",t,re.I): continue
+        if not t or t.lower().startswith('season:') or BAN.search(t): continue
+        if t.lower().startswith('fortflix.io v'):
+            rest=re.sub(r'^FortFlix\.io\s*v[\d.]+\s*(\(versionCode\s*\d+\))?\s*[-–:—:]*\s*','',t,flags=re.I).strip()
+            if not rest: continue
+            t=rest
         out.append(t)
     return out
 # ---- season: calendar from site-data, overridable by a "season:" line in a release body
@@ -84,7 +90,7 @@ def pic(n,alt,cap=None,eager=False):
     return s+'</figure>'
 def gallery(*items): return '<div class="gal">'+''.join(pic(*i) for i in items)+'</div>'
 
-NAV=[('/','Home'),('/modes/','Modes'),('/item-shop/','Item Shop'),('/arsenal-ship/','The Ship'),('/weapons/','Weapons'),('/battle-pass/','Battle Pass'),('/patch-notes/','Patch Notes'),('/codes/','Codes'),('/faq/','FAQ')]
+NAV=[('/','Home'),('/modes/','Modes'),('/item-shop/','Item Shop'),('/arsenal-ship/','The Agency'),('/weapons/','Weapons'),('/battle-pass/','Battle Pass'),('/patch-notes/','Patch Notes'),('/codes/','Codes'),('/faq/','FAQ')]
 CSS='''*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d0b24;color:#e9e7ff}
 a{color:#8fd3ff}header{position:sticky;top:0;z-index:5;background:rgba(17,14,48,.96);border-bottom:1px solid #2c2766}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:1100px;margin:auto}.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:19px}.brand img{width:34px;height:34px;border-radius:8px}.brand b{color:#ffc93c}
@@ -122,12 +128,12 @@ def dlbtns():
 <p style="font-size:13.5px;color:#9c97d0;margin-top:-4px">Current version: <b class="ver">{VER}</b>. Already have it? Install the new one right over the old app. Your locker stays. <a href="/faq/">Help</a></p>'''
 
 GAME={"@context":"https://schema.org","@type":"VideoGame","name":"FortFlix.io","url":BASE+"/","image":BASE+"/img/og.jpg",
- "description":"FortFlix.io is an original free-to-play battle royale and shooter with building, editing, a space-station hub, an open-world planet, raids, a gunsmith and hundreds of original skins. It plays on Android, Windows, iPhone and the web.",
+ "description":"FortFlix.io is an original free-to-play battle royale with building and editing. Season 3 adds Slap Swamp, the Agency base, a faction storyline, Sky Ramp 1v1 and hundreds of original skins. It plays on Android, Windows, iPhone and the web.",
  "genre":["Battle royale","Shooter","Action"],"gamePlatform":["Android","Windows","iOS","Web browser"],"operatingSystem":"Android, Windows, iOS",
  "applicationCategory":"Game","playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":100},
  "softwareVersion":VER.lstrip('v'),"dateModified":UPDATED,"inLanguage":"en","isFamilyFriendly":True,
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":REL},
- "author":{"@type":"Organization","name":"FortFlix.io team","url":BASE+"/"},"downloadUrl":[APK,WIN,IOS]}
+ "author":{"@type":"Organization","name":"MAXCOM ENTERPRISES","url":BASE+"/"},"downloadUrl":[APK,WIN,IOS]}
 
 PAGES=[]
 def page(path,title,desc,body,ogimg='og',extra_ld=None,h1=None):
@@ -200,53 +206,96 @@ for r in reversed(RELEASES):
     if r['tag'] not in known:
         t=re.sub(r'^FortFlix\.io\s*v[\d.]+\s*[-–:]\s*','',r['name']); REL_NOTES.insert(0,(r['tag'],nydate(r['date']),t,clean_notes(r['body'])))
 REL_NOTES.sort(key=lambda x:[int(p) for p in re.findall(r'\d+',x[0])],reverse=True)
+REL_TITLES={'v21.0.38':'Slap Swamp, Slushlie, the Agency and the faction storyline','v21.0.39':'New Sky Ramp 1v1 Arena and map polish','v21.0.40':'OG island terrain restored','v21.0.42':'Rivers, the Agency and the Slap Works vault','v21.0.44':'Water, OG trees, cliff supports and bridge fixes','v21.0.45':'Breakable trucks, trailers, signs, camps and lamps','v21.0.46':'Haunting Hollow, dark roads, OG pines and the Magmaw Quarry bridge','v21.0.47':'Seamless water at the inland pools'}
+_fixed=[]
+for v,d,t,li in REL_NOTES:
+    t=re.sub(r'^FortFlix\.io\s*v?[\d.]+\s*[-–:]?\s*','',t.strip()).strip()
+    if not t or re.fullmatch(r'v?[\d.]+',t) or t.lower().startswith("what's new"):
+        t=REL_TITLES.get(v) or (re.split(r'(?<=[.!])\s',li[0])[0].rstrip('.') if li else 'Update')
+        if len(t)>90: t=t[:87].rstrip()+'...'
+    _fixed.append((v,d,t,li))
+REL_NOTES=_fixed
 LATEST_SUMMARY=(REL_NOTES[0][2]+'.') if REL_NOTES else ''
 cl=''.join(f'<article class="rel" id="{v.replace(".","-")}"><h3>{v}: {t}</h3><time datetime="{d}">{d}</time><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></article>' for v,d,t,li in REL_NOTES)
 # ---------- HOME
-page('/', 'FortFlix.io – Free Battle Royale & Space Shooter for Android, PC and iPhone',
- 'FortFlix.io is an original free battle royale with building and editing, the Arsenal starship, the open-world planet Varuun, raids, a gunsmith and hundreds of skins. Download for Android, Windows or iPhone.',
- f'''<div class="hero">{pic('hero-planet','A player lands on the orange canyons of planet Varuun in FortFlix.io',eager=True)}<div class="txt"><p class="season" id="season" style="--a:{SEASON['pal'][1]};--b:{SEASON['pal'][2]}"><b>{html.escape(SEASON['name'])}</b> · <span>{html.escape(SEASON.get('sub',''))}</span></p><h1>FortFlix.io</h1><p class="lead">An original battle royale and space shooter made for phones. Build, edit, drop in, then take the Arsenal starship to an alien planet.</p></div></div>
+page('/', 'FortFlix.io – Free Battle Royale for Android, PC and iPhone | Season 3',
+ 'FortFlix.io is an original free battle royale with building and editing. Season 3 adds Slap Swamp, the Agency base, the faction storyline, the Runners\' Pass, Sky Ramp 1v1 and Haunting Hollow. Download for Android, Windows or iPhone.',
+ f'''<div class="hero">{pic('s3-hollow-gate','The entrance gate and road into Haunting Hollow, the new Season 3 cemetery in FortFlix.io',eager=True)}<div class="txt"><p class="season" id="season" style="--a:{SEASON['pal'][1]};--b:{SEASON['pal'][2]}"><b>{html.escape(SEASON['name'])}</b> · <span>{html.escape(SEASON.get('sub',''))}</span></p><h1>FortFlix.io</h1><p class="lead">An original battle royale made for phones. Build, edit and drop in. Season 3 brings Slap Swamp, a secret Agency base, three factions with a storyline and the new Haunting Hollow cemetery.</p></div></div>
 {dlbtns()}
-<h2>What's in the game</h2>
+<h2>What's new in Season 3</h2>
 <div class="cards">
-<div class="card"><h3>Battle Royale</h3><p>Solo, Duos, Trios and Squads with up to 100 players. Build ramps and walls, edit fast with touch controls and be the last one standing.</p><a href="/modes/">All modes →</a></div>
-<div class="card"><h3>Arsenal Starship</h3><p>A huge space station with labs, a medbay, hydroponics, an aim trainer, a gunsmith armory and an observation deck. Every room does something.</p><a href="/arsenal-ship/">Tour the ship →</a></div>
-<div class="card"><h3>Planet Varuun</h3><p>An open-world planet with canyons, acid and lava pools, crawlers and Gloomwings. Scan sites, mine ore and recover ship parts.</p><a href="/modes/#varuun">Explore Varuun →</a></div>
-<div class="card"><h3>Raids</h3><p>Squad up 5 against Mawgrave, the Hollow Tide. It's a 3-phase boss fight that drops keycards and ship parts.</p><a href="/modes/#raids">Raid guide →</a></div>
-<div class="card"><h3>Gunsmith</h3><p>Turn your gun in 3D, fit scopes and grips, level it up and add animated wraps.</p><a href="/weapons/">Weapons →</a></div>
-<div class="card"><h3>Item Shop and Skins</h3><p>Hundreds of original outfits, Glow Sets, Flux Vault items, gliders, pickaxes and a weekly Glow Skin drop.</p><a href="/item-shop/">Item Shop →</a></div>
+<div class="card"><h3>Slap Swamp and Slap Works</h3><p>Glowing green swamp water that heals you while you swim. Break a Slap Barrel with your pickaxe and the goo heals 10 HP. The Slap Works factory has a healing pool you jump into.</p><a href="/modes/#season3">Season 3 map →</a></div>
+<div class="card"><h3>Slushlie and the Slap Vault</h3><p>Slushlie is the swamp boss. Beat it and it drops the Slap Keycard, which opens the Slap Works Vault. The vault has a big OPEN VAULT button that works on phones.</p><a href="/modes/#season3">More →</a></div>
+<div class="card"><h3>The Agency</h3><p>The Directorate base sits on the Golden Acres hilltop. Go in through the front and look around the atrium, briefing room, server room and armory, or crawl through the air vents.</p><a href="/arsenal-ship/">Inside the Agency →</a></div>
+<div class="card"><h3>Three factions</h3><p>The Agency, the Runners and the Recon Rebuilders. Phase 1 of the storyline is on the map now, with Agency outposts, the Runners' Base and Rebuilder camps.</p><a href="/arsenal-ship/#factions">The storyline →</a></div>
+<div class="card"><h3>Runners' Pass</h3><p>A second pass inside the Battle Pass tab. Pick it from the dropdown at the top. It runs for 2 seasons, and Director Aurelius is one of the rewards.</p><a href="/battle-pass/">Battle Pass →</a></div>
+<div class="card"><h3>Sky Ramp 1v1</h3><p>A new 1v1 arena up in the sky with ramps on both sides and a build-fight bot. The old 1v1 map is still there too.</p><a href="/modes/#ramp1v1">Sky Ramp 1v1 →</a></div>
 </div>
 <h2>Screenshots</h2>
-{gallery(('br-build','Building a ramp on Warm-Up Island before the battle bus launches','Building on Warm-Up Island'),('ship-obs','The observation deck of the Arsenal starship looking out at a ringed planet','Arsenal starship observation deck'),('raid-p3','Raid boss Mawgrave in phase 3','Raid: Mawgrave, phase 3'),('shop-flux','Item Shop with the Flux Vault and featured outfits','Item Shop'))}
-<h2>Latest update: <span class="ver">{VER}</span></h2><p>{html.escape(LATEST_SUMMARY)} <a href="/patch-notes/">Read the patch notes →</a></p>
+{gallery(('s3-hollow-wide','Haunting Hollow from above, with gravestones, a crypt and broken ruins around the cemetery','Haunting Hollow cemetery'),('s3-bridge','Small wooden bridge across the river at Magmaw Quarry, leading to the open factory gate','Wooden bridge at Magmaw Quarry'),('s3-roads','Dark grey roads with yellow center lines running through town','Dark roads with yellow lines'),('s3-pines','OG pine trees along a road on the Season 3 island','OG pine trees'))}
+<h2>Latest update: <span class="ver">{VER}</span></h2><p>Seamless water at the inland pools. The canyon pond near Sunburst Strip and all 3 inland pools now join their rivers as one smooth surface, with no line where they meet. <a href="/patch-notes/">Read the patch notes →</a></p>
 <h2>{html.escape(SEASON['name'])}: {html.escape(SEASON.get('sub',''))}</h2><p>{html.escape(SEASON.get('blurb',''))} <a href="/codes/">Today's codes →</a></p>''')
 
 # ---------- MODES
-page('/modes/','Game Modes – Battle Royale, Arsenal 5v5, Raids, Planet Varuun | FortFlix.io',
- 'Every FortFlix.io game mode: Solo, Duos, Trios, Squads, First Person, Arsenal 5v5, 1v1 Duel, Team Rumble, Ranked, raids, the open-world planet Varuun, Pillars, Skystack, Edit Course and more.',
- f'''<h1>Game Modes</h1><p class="lead">FortFlix.io has a mode for every mood, from 100-player Battle Royale to 5v5 space fights and an open-world planet.</p>
+page('/modes/','Game Modes – Battle Royale, Sky Ramp 1v1, Creative | FortFlix.io Season 3',
+ 'Every FortFlix.io game mode: Solo, Duos, Trios, Squads, First Person, the new Sky Ramp 1v1 arena, Creative on the Season 3 island, Pillars, Skystack, Edit Course and more.',
+ f'''<h1>Game Modes</h1><p class="lead">FortFlix.io has a mode for every mood, from 100-player Battle Royale on the Season 3 island to the new Sky Ramp 1v1 arena.</p>
 {pic('mode-grid','The Select Mode screen in FortFlix.io','The Select Mode screen')}
 <h2 id="br">Battle Royale</h2><p>Ride the Sky Bus, drop onto the island, loot and build. Then be the last one standing as the storm closes in. Bots fill empty spots so a match always starts fast.</p>
 <div class="cards"><div class="card"><h3>Solo</h3><p>Every player for themselves, up to 100 players.</p></div><div class="card"><h3>Duos · Trios · Squads</h3><p>Teams of 2, 3 or 4. Revive and reboot your teammates.</p></div><div class="card"><h3>First Person Solo</h3><p>The same Battle Royale, seen through your own eyes.</p></div></div>
-<p>The map has named spots like <b>Mirrormere</b>, <b>Skyneedle Square</b>, <b>Duskwhistle Manor</b>, <b>Prism Plaza</b>, <b>Glintdeep Mine</b> and <b>Thunderhead Castle</b>.</p>
+<p>Battle Royale and Creative both use the Season 3 island. They are still separate modes.</p>
+<h2 id="move">Sprint, slide and movement</h2><div class="cards">
+<div class="card"><h3>Sprint</h3><p>On a phone, push the movement stick all the way forward to sprint. On PC, hold Shift.</p></div>
+<div class="card"><h3>Slide</h3><p>Press crouch while you're running to slide. There's no separate slide button.</p></div>
+<div class="card"><h3>Jump over short obstacles</h3><p>Short obstacles like rocks and low walls can be jumped over.</p></div>
+</div>
 {gallery(('br-bus','Players waiting on Warm-Up Island for the Sky Bus','Warm-Up Island before the Sky Bus'),('br-edit','Editing a build piece with touch controls','Editing with touch controls'),('br-forest','Running through a forest during a match','Forest run'),('br-sunset','A match at sunset','Sunset match'))}
-<h2 id="arsenal">Arsenal</h2><p>Arsenal is the space side of FortFlix.io. You pick a class kit (Striker, Pathfinder, Breaker, Lifeline, Warden or Phantom) and fight in fast arenas. Mobile controls include an AIM toggle, CROUCH and SLIDE. Party up and your friends join the same match.</p>
-<div class="cards"><div class="card"><h3>Base Assault 5v5</h3><p>Defend your Generator and break theirs. Each side has 3 lives (15 per team).</p></div><div class="card"><h3>1v1 Duel</h3><p>Small maps, first to 3 rounds.</p></div><div class="card"><h3>Team Rumble</h3><p>Big teams with respawns. The first team to 50 eliminations wins.</p></div><div class="card"><h3>Ranked</h3><p>Climb ranks from Iron upward.</p></div><div class="card"><h3>Co-op and Story</h3><p>Play with bots or friends against the Alien side.</p></div></div>
-{gallery(('gun-inmatch','Humans vs Aliens Base Assault match','Base Assault: Humans vs Aliens'),('victory','Victory screen with ship drops and quest rewards','Victory with ship drops'))}
-<h2 id="raids">Raids</h2><p>Five players take on <b>Mawgrave, the Hollow Tide</b>. In Phase 2 the tide rises and Hollow Spawn join in. In Phase 3 Mawgrave is enraged: shoot the glowing maw when it opens for double damage. Clear it for keycards, hull plates and ship crates.</p>
-{gallery(('raid-boss','Raid start against Mawgrave','The raid begins'),('raid-win','Raid cleared screen with loot','Raid cleared'))}
-<h2 id="varuun">Planet Varuun (Open World)</h2><p>Land the dropship on Varuun, a huge open world with canyons, lakes, acid and lava pools. Crawlers hunt you, and brood eggs hatch into Gloomwings that fly at you and shoot. Expedition goals: scan survey sites, mine Varuun ore, recover ship parts and burn out brood nests, then fly home.</p>
-{gallery(('planet-ramp','Building a ramp on Varuun','Building on Varuun'),('planet-crawler','A crawler attacks on Varuun','Crawler attack'),('planet-gloomwing','A Gloomwing hatches from a brood egg','Gloomwing incoming'),('planet-scanned','A survey site scanned at the Shattered Arch','Site scanned'),('planet-end','Expedition complete screen','Expedition complete'),('mission-kiosk','Mission Kiosk listing Planet Varuun and Arsenal modes','The Mission Kiosk'))}
+<h2 id="season3">The Season 3 island</h2><p>Season 3 has a big island with a lot of new places to land. These are the main ones.</p>
+<div class="cards">
+<div class="card"><h3>Slap Swamp</h3><p>Glowing green water that heals you while you swim in it. Slap Barrels are spread around the swamp and the island.</p></div>
+<div class="card"><h3>Slap Works</h3><p>The factory next to the swamp, with a healing pool inside. The Slap Works Vault only opens with Slushlie's Slap Keycard.</p></div>
+<div class="card"><h3>The Agency</h3><p>The Directorate secret base on the Golden Acres hilltop. Only the front is open. Inside there are agent rooms, story dossiers and vents you can crawl through.</p></div>
+<div class="card"><h3>Runners' Base</h3><p>The Runners' hideout, with outlaw banners, a watchtower, gear benches and loot.</p></div>
+<div class="card"><h3>Trailer Park and Gas Station</h3><p>A trailer park with a wood fence and a tall motel sign, and a gas station across the road. The trailers, trucks, pumps and signs can all be broken for materials.</p></div>
+<div class="card"><h3>Haunting Hollow</h3><p>A new cemetery by the coast, with rows of graves, a crypt, broken ruins around it and an iron gate at the entrance. It has 3 chests, and everything there can be broken.</p></div>
+<div class="card"><h3>Magmaw Quarry bridge</h3><p>A small wooden bridge crosses the river by the quarry fence, and the gate into the factory area is open.</p></div>
+<div class="card"><h3>Starwatch Bay Bridge</h3><p>A bridge over the northern coastal water where the road used to go under. It has 3 chests.</p></div>
+</div>
+{gallery(('s3-hollow-gate','The Haunting Hollow gate with the cemetery behind it','Haunting Hollow gate'),('s3-bridge','The wooden bridge and open factory gate at Magmaw Quarry','Magmaw Quarry bridge and factory gate'),('s3-roads','Dark grey roads with yellow lines','Dark roads with yellow lines'),('s3-pines','OG pine trees on the island','OG pine trees'))}
+<h2>Map fixes</h2><ul>
+<li>Paved roads are dark grey with yellow center lines. Dirt paths stay dirt.</li>
+<li>The puffy round trees are gone. Trees are the OG pines and oaks again.</li>
+<li>All water is the same normal blue and flows as one surface. Rivers end in clean shapes at the ocean, and inland ends open into round pools.</li>
+<li>Trucks, trailers, signs, billboards, camp gear and street lamps can be broken, and they drop materials.</li>
+<li>The minimap and full map show POI shapes and water.</li>
+</ul>
+<h2 id="ramp1v1">Sky Ramp 1v1</h2><p>Sky Ramp 1v1 is a new arena mode, separate from the old 1v1 map. The arena floats in the sky, with a dark metallic grid floor and a ramp on each side. You fight a build-fight bot. There are boards for the score and settings, a loadout you can change, and a Reset Builds button.</p>
 <h2 id="more">More Modes</h2><div class="cards">
+<div class="card"><h3>1v1</h3><p>The original 1v1 map, unchanged.</p></div>
 <div class="card"><h3>Pillars</h3><p>Fight on top of pillars, with a random item every 10 seconds.</p></div>
 <div class="card"><h3>Skystack</h3><p>A long climb through themed zones, with checkpoints, a height meter and a timer.</p></div>
 <div class="card"><h3>Zone Wars</h3><p>Late-game practice with fast moving zones.</p></div>
 <div class="card"><h3>Edit Course and Aim Training</h3><p>Sharpen your edits and your aim against the clock.</p></div>
 <div class="card"><h3>Tycoons and Adventure Maps</h3><p>Build up a base, or explore a frozen temple and sky islands.</p></div>
-<div class="card"><h3>Creative</h3><p>Build your own island on maps like Grassy Hills, Desert, Snowy, Tropical Beach and Sky Void.</p></div>
+<div class="card"><h3>Creative</h3><p>Build your own island. Creative uses the same Season 3 island as Battle Royale, and the Season 1 and Season 2 islands are still there to pick.</p></div>
 <div class="card"><h3>Mic Up</h3><p>A social hangout mode with paintball blasters.</p></div>
 <div class="card"><h3>Tournament Practice and Cups</h3><p>Practice for FFWC cups and climb the leaderboard.</p></div>
-</div>''','mode-grid')
+</div>''','s3-roads')
+
+# ---------- SHIP -> THE AGENCY
+agency_rooms=[('Atrium','The main hall just inside the front entrance.'),('Briefing Room','A hologram map of the island on the table.'),("Director's Office","The Director's desk with two computer monitors."),('Server Room','Racks of Agency servers. A vent leads out of here.'),('Armory','Where the Agency keeps its gear.'),('Air Vents','Metal ducts you can crawl through between the server room, atrium, office and vault corridor.'),('Story Dossiers','Four dossiers and terminals with pieces of the faction storyline.'),('Directorate Vault','The Golden Vault is sealed for now. It stays shut until Golden Clearance arrives.')]
+page('/arsenal-ship/','The Agency (The Directorate) – Secret Base, Vents and Factions | FortFlix.io Season 3',
+ 'Inside the FortFlix.io Agency base, The Directorate: the atrium, briefing room, server room, armory, crawlable air vents, story dossiers and the sealed vault, plus the Agency, Runners and Recon Rebuilders storyline.',
+ f'''<h1>The Agency</h1><p class="lead">The Agency, also called The Directorate, is a secret base on the dry Golden Acres hilltop. Only the front is open, so you go in through the main entrance. Once you're inside you can walk every room.</p>
+<h2>Rooms</h2><div class="cards">{''.join(f'<div class="card"><h3>{n}</h3><p>{d}</p></div>' for n,d in agency_rooms)}</div>
+<h2>Keycards and Vaults</h2><ul><li><b>Slap Keycard</b>: dropped by Slushlie, the swamp boss. It opens the Slap Works Vault at the factory.</li><li><b>Slap Works Vault</b>: walk up to it and tap the big OPEN VAULT button. It works on phones.</li><li><b>Directorate Golden Vault</b>: sealed for now.</li></ul>
+<h2 id="factions">The factions</h2><p>Season 3 starts a storyline between three groups. Phase 1 is live.</p>
+<div class="cards">
+<div class="card"><h3>The Agency (The Directorate)</h3><p>Tall Agency banners fly at the base, and four small Agency outposts are spread around the island.</p></div>
+<div class="card"><h3>The Runners</h3><p>Outlaws with their own base, marked with graffiti banners. It has a watchtower, gear benches and loot.</p></div>
+<div class="card"><h3>Recon Rebuilders</h3><p>Builders keeping the island standing. They have three maintenance camps with cranes and rebuilding machines near the towns.</p></div>
+</div>
+<p>The story continues in later updates.</p>''','s3-hollow-gate')
 
 # ---------- ITEM SHOP
 page('/item-shop/','Item Shop & Skins Gallery – Outfits, Glow Sets, Wraps | FortFlix.io',
@@ -259,19 +308,8 @@ page('/item-shop/','Item Shop & Skins Gallery – Outfits, Glow Sets, Wraps | Fo
 <h2>Glow Skin of the Week</h2><p>Every Saturday, one Glow Skin shows up in the Item Shop for the whole day (New York time). Then it's gone until its next turn.</p>
 <h2>Flux Vault</h2><p>FortFlix's own rarity, above Legendary. You'll find Flux gliders, contrails and more here.</p>
 <h2>Free and Event Items</h2><p>Free gifts and seasonal items come during events like Frostfall (winter), Hallow Veil and Heartbound Week. <b>Rainbow Raider</b>, a rainbow-glow outfit, was free for every account that opened the game by Sunday, Dec 13, 2026.</p>
+<h2>Slap Legends Pack</h2><p>The Slap Legends Pack is a Season 3 bundle in the Item Shop. It comes with the Slushlie outfit, Slap Commando, Slap Striker, Slap Brawler, the Slap Keg Crusher pickaxe, the Slap Co. Dropwing glider and 3 animated Slap wraps: Slap Co. Drip, Toxic Slap Glow and Slushlie Splash.</p>
 <h2>Weapon Wraps</h2><p>Animated wraps like Vine Camo, Liquid Surge, Glitterstorm, Hexcore, Glitch Camo, Drakescale and Crimson Vein. Put one on every weapon or on one at a time. Other players see them too.</p>''','shop-flux')
-
-# ---------- SHIP
-rooms=[('Command Bridge','Take the helm for the Hyper Jump mission and land on Planet Varuun.'),('Xeno-Science Lab (Kit Lab)','Spend Rift Coins to upgrade your class kit: lower ability cooldowns and more ability power.'),('Holo-Training Deck','Aim trainer. Hit targets for a score and beat your personal best.'),('Armory (Gunsmith)','Level up guns, fit attachments and preview them in 3D.'),('Medbay','Get patched up and grab healing gear.'),('Hydroponics Garden','Grow plants and craft consumables at the grow bench.'),('Engineering and Reactor','Ship upgrades and the Reset Electric Power mission.'),('Fuel Bay','The Fuel the Ship mission.'),('Comms Array','Daily missions like "Land 10 headshots" and "Clear a Raid".'),('Observation Deck','Chart the constellations with the telescope and watch the planets go by.'),('Evidence Lab','Look over the evidence table and decode intel.'),('Security Office','Watch the security cameras around the ship.'),('The Brig','Question the prisoner. Needs a security keycard.'),('Cargo Bay','Open the crates you win.'),('Mess Hall','Crew quarters and food.')]
-page('/arsenal-ship/','The Arsenal Starship – Rooms, Missions and Keycards | FortFlix.io',
- 'Tour the FortFlix.io Arsenal starship: the bridge, Xeno-Science Lab, Holo-Training aim trainer, Armory gunsmith, medbay, hydroponics, observation deck, brig and the Hyper Jump, Fuel and Power missions.',
- f'''<h1>The Arsenal Starship</h1><p class="lead">The Arsenal hub is a whole space station drifting through the Lantern Drift nebula. Walk the halls, look out the windows into space and open locked rooms with keycards and tools you win in 5v5 matches.</p>
-{gallery(('ship-bridge','Command bridge with a view of a nebula','The bridge'),('ship-obs','Observation deck window with a ringed planet','Observation deck'))}
-<h2>Rooms</h2><div class="cards">{''.join(f'<div class="card"><h3>{n}</h3><p>{d}</p></div>' for n,d in rooms)}</div>
-{gallery(('ship-science','Xeno-Science Lab with glowing crystal tanks','Xeno-Science Lab'),('ship-hydro','Hydroponics garden','Hydroponics'),('ship-holo','Holo-Training Deck aim trainer','Holo-Training Deck'),('trainer','Aim trainer target','Aim trainer run'),('ship-armory','Armory gunsmith station','Armory'),('ship-window','Hallway window looking into space','Hallway window'))}
-<h2>Missions</h2><ul><li><b>Fuel the Ship</b>: bring fuel rods to the Fuel Bay.</li><li><b>Reset Electric Power</b>: bring the reactor back online.</li><li><b>Hyper Jump</b>: take the helm and jump. Then land on Planet Varuun.</li></ul>
-<h2>Keycards, Tools and Ship Parts</h2><p>Winning 5v5 matches drops power cells, ship crates, hull plates and keycards. Some rooms need a certain keycard or tool before they open. Check Ship Ops for the deck map, your inventory, missions, the log and today's daily drop.</p>
-{gallery(('ship-ops','Ship Ops deck map','Ship Ops deck map'),('ship-kitlab','Kit Lab upgrade screen','Kit Lab upgrades'),('ship-comms','Comms Array daily missions','Comms Array daily missions'),('ship-hyperjump','The helm for the Hyper Jump mission','Hyper Jump at the helm'))}''','ship-bridge')
 
 # ---------- WEAPONS
 SRCF='/workspace/fortnite/src/js/02_data.js'
@@ -283,17 +321,14 @@ def dmg(s):
     v=[x.strip() for x in s.split(',') if x.strip()!='null']; return v[0] if len(v)==1 else f'{v[0]}–{v[-1]}'
 trs=''.join(f'<tr><td>{n}</td><td>{AM[a]}</td><td>{dmg(d)}</td><td>{m if m!="0" else "∞"}</td></tr>' for k,n,c,a,d,m in wrows)
 items=['Patch Kit','Med Case','Mini Shield Vial','Big Shield Jug','Fizz Pop','Fizz Barrel','Splash Fish','Glow Shroom','Frag Grenade','Sticky Bomb','Bounce Burst','Groove Bomb','Shockwave Grenade','Spike Trap','Bounce Pad','Comfy Fire Pit']
-page('/weapons/','Weapons, Items & Gunsmith Guide | FortFlix.io',
- 'Every FortFlix.io Battle Royale weapon with damage and magazine size, plus healing items, throwables, the Arsenal Gunsmith, attachments, gun levels and animated wraps.',
- f'''<h1>Weapons &amp; Gunsmith</h1><p class="lead">Battle Royale weapons come in rarities from Common to Legendary. Higher rarity means more damage. Arsenal has its own guns, which you upgrade at the Gunsmith.</p>
+page('/weapons/','Weapons & Items Guide | FortFlix.io Season 3',
+ 'Every FortFlix.io Battle Royale weapon with damage and magazine size, plus healing items, throwables, the Season 3 faction weapons and animated wraps.',
+ f'''<h1>Weapons &amp; Items</h1><p class="lead">Battle Royale weapons come in rarities from Common to Legendary. Higher rarity means more damage.</p>
 <h2>Battle Royale Weapons</h2><p>{len(wrows)} weapons. Damage is per shot (per full blast for shotguns) across the rarities the gun comes in.</p>
 <div class="tw"><table><thead><tr><th>Weapon</th><th>Ammo</th><th>Damage</th><th>Mag</th></tr></thead><tbody>{trs}</tbody></table></div>
 <h2>Healing, Throwables and Traps</h2><p>{', '.join(items)}.</p>
-<h2 id="gunsmith">Arsenal Gunsmith</h2><p>Visit the Armory on the starship. Drag to turn your gun in 3D, fit scopes, muzzles, barrels, grips, mags and handles, then spend Rift Coins to level it up. Each part changes both the look and the stats (damage, range, accuracy, stability, magazine, reload).</p>
-<p>Arsenal guns: <b>Pulse Carbine</b>, <b>Stinger SMG</b>, <b>Breacher</b>, <b>Longshot Lance</b>, <b>Starfall Requiem</b>, <b>Wraithmaw Repeater</b> and <b>Tempest Howler</b>.</p>
-{pic('gunsmith','Armory Gunsmith screen showing the Pulse Carbine with stats and attachments','Gunsmith: Pulse Carbine, level 1')}
-<h2>Ability Wraps</h2><p>Ability wraps power up your weapon's ability for a few seconds, with a cooldown. They're capped against real players so fights stay fair. Examples: Solar Pulse (Deadeye), Hollow Crown (Surge) and Ghostline (headshot bonus). Every day the Daily Drop gives a free wrap and attachments.</p>
-{pic('vault-wraps','The Vault wraps tab','The Vault: wraps, guns, blades, caches and more')}''','gunsmith')
+<h2 id="season3-weapons">Season 3 weapons</h2><p>Season 3 added faction weapons that unlock week by week. Week 1 brought the <b>Agency Suppressed AR</b>, the <b>Runners' Burst SMG</b> and the <b>Agency Recon Scanner</b>, which pulses a golden radar ring that shows nearby enemies, bosses and loot. Slushlie, the swamp boss, drops the <b>Mythic Heavy Slaps Shotgun</b>.</p>
+<h2>Weapon Wraps</h2><p>Animated wraps go on your guns, and other players can see them. The Slap Legends Pack comes with 3 Slap wraps: Slap Co. Drip, Toxic Slap Glow and Slushlie Splash.</p>''','gunsmith')
 
 # ---------- BATTLE PASS
 page('/battle-pass/','Battle Pass, Perks & Win Rewards | FortFlix.io',
@@ -305,8 +340,8 @@ page('/battle-pass/','Battle Pass, Perks & Win Rewards | FortFlix.io',
 <h2 id="perks">Win Pass Perks</h2><p>Every Battle Royale win unlocks a perk in the PERKS tab, plus a wrap, vouchers or Battle Bucks. Arm a perk and it works in your next match. Perks include:</p>
 <div class="cards"><div class="card"><h3>Fleet Feet</h3><p>Move faster for your whole next match.</p></div><div class="card"><h3>Double Down</h3><p>Double XP if you win your next match.</p></div><div class="card"><h3>Treasure Sense</h3><p>Chests drop better loot in your next match.</p></div><div class="card"><h3>Jackpot</h3><p>Big XP if you win your next match.</p></div></div>
 {gallery(('perks-pick','Perks tab with perks to pick','Pick a perk'),('perks-armed','A perk armed for the next match','Perk armed'))}
-<h2>Arsenal Rewards</h2><p>In Arsenal you earn Advent Tier XP, Rift Coins and ship drops. Quests unlock attachments, wraps and banners. Ranked climbs from Iron upward.</p>
-<h2>Daily Rewards</h2><p>Log in for the daily calendar, check the Comms Array for daily missions and claim the Daily Drop in Ship Ops.</p>''','perks-pick')
+<h2 id="runners">Runners' Pass</h2><p>The Runners' Pass is inside the Battle Pass tab. Use the SELECT PASS dropdown at the top to switch to it. It uses the same tier track layout as the Battle Pass and runs for 2 seasons. Rewards include Outlaw Runner, Recon Rebuilder, Agency Recon, Directorate Enforcer, the Gilded Verdict pickaxe and Director Aurelius.</p>
+<h2>Daily Rewards</h2><p>Log in for the daily calendar and claim your daily rewards.</p>''','perks-pick')
 
 # ---------- PATCH NOTES page
 page('/patch-notes/','Patch Notes & Changelog | FortFlix.io',
@@ -321,7 +356,7 @@ faqs=[('Is FortFlix.io free?','Yes. The game is free to download and play. Battl
 ('How do I play on Windows?','Download the Windows zip, right-click it, choose Extract All, then run "Play FortFlix.io". If Windows SmartScreen shows a warning, tap More info, then Run anyway. It has a 240 FPS mode, and the graphics start on low so it runs on weaker PCs.'),
 ('How do I play on iPhone, iPad or a browser?','Download the iOS/Web zip and follow HOW TO INSTALL.txt inside.'),
 ('Which phones does it run on?',"It's made to run smoothly on budget Android phones like the Samsung Galaxy A16. Graphics settings (Quality Preset, Render Scale, View Distance, Battery Saver) let you trade looks for speed."),
-('Can I play with friends?','Yes. Make a party, then ready up. Friends join your Battle Royale or Arsenal match. There is party voice chat and game voice chat.'),
+('Can I play with friends?','Yes. Make a party, then ready up. Friends join your Battle Royale match. There is party voice chat and game voice chat.'),
 ('Is FortFlix.io related to other battle royale games?','No. FortFlix.io is its own original game. Its characters, maps, items and names are all made for FortFlix.io.'),
 ('Is it safe for kids?','The game has cartoon-style action and no adult content. Voice and text chat can be muted in the settings.')]
 fl={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
